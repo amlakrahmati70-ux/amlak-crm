@@ -3232,6 +3232,107 @@ html[data-theme="dark"] [style*="color:#c0392b"],html[data-theme="dark"] [style*
 html[data-theme="dark"] .btn-wa{background:linear-gradient(135deg,#17794a,#0d5f36)}
 html[data-theme="dark"] .jdate-input{background:#101a24;color:var(--ink);border-color:var(--line)}
 </style>
+<style id="pf283">
+/* ورود صوتی جمع‌شونده */
+.vc-fold{margin:0 0 10px;border:1px dashed var(--line);border-radius:12px;background:var(--bg)}
+.vc-fold>summary{list-style:none;cursor:pointer;padding:9px 12px;font-size:13px;font-weight:700;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+.vc-fold>summary::-webkit-details-marker{display:none}
+.vc-fold>summary::after{content:'▾';color:var(--muted);transition:transform .2s}
+.vc-fold[open]>summary::after{transform:rotate(180deg)}
+.vc-fold .vc-box{margin:0;border:0;border-top:1px dashed var(--line);border-radius:0 0 12px 12px;background:transparent;padding:8px 12px 10px}
+.vc-fold .vc-head{display:none}
+.vc-fold .vc-row .f-hint{font-size:11px;flex:1 1 180px}
+/* نوار تکمیل فشرده */
+.pf-bar{padding:8px 12px;margin:0 0 10px}
+button.pf-bar-top{all:unset;box-sizing:border-box;display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;cursor:pointer;font-size:12.5px;color:var(--ink);margin-bottom:6px}
+.pf-more{font-size:11px;color:var(--muted)}
+.pf-bar.open .pf-more{color:var(--gold-600)}
+.pf-missing{display:none}
+.pf-bar.open .pf-missing{display:flex}
+.pf-bar:has(.pf-missing:empty) .pf-more{display:none}
+/* چیدمان فشردهٔ فیلدهای اصلی: دو ستون حتی در موبایل */
+.pf-main{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2px 10px!important}
+.pf-main>div:not(.full){min-width:0}
+.pf-main>.entity-field.full,.pf-main>.hood-picker{grid-column:1/-1}
+.pf-main .f-label{margin-top:6px}
+#pfRoot.pf-quick .pf-main{gap:4px 10px!important}
+#pfRoot.pf-quick .pf-main .f-label{margin-top:8px}
+.pf-main .entity-field{position:relative}
+.pf-main .entity-field input{width:100%;box-sizing:border-box}
+.pf-qhint{font-size:11.5px;color:var(--muted);margin:10px 0 0}
+/* کد فایل + دکمه جدید */
+.pf-code{display:flex;gap:8px;align-items:stretch}
+.pf-code input{flex:1 1 auto;min-width:0}
+.pf-code .pf-code-btn{flex:0 0 auto;height:auto;min-height:0;align-self:stretch;margin:0;padding:0 14px;border-radius:var(--radius-sm,10px);border:1.5px solid var(--line);font-size:12.5px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;box-shadow:none}
+/* انتخابگر محله */
+.hp{position:relative}
+.hp-btn{all:unset;box-sizing:border-box;width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:var(--hp-h,42px);padding:0 12px;border:1.5px solid var(--line);border-radius:var(--radius-sm,10px);background:#fcfdff;color:var(--muted);font-size:14px;cursor:pointer}
+.hp-btn.has{color:var(--ink);font-weight:700}
+.hp-btn i{font-style:normal;color:var(--muted);font-size:12px}
+.hp-btn[aria-expanded="true"]{border-color:var(--gold-500)}
+.hp-btn[aria-expanded="true"] i{transform:rotate(180deg)}
+.hp-panel{margin-top:6px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);overflow:hidden}
+.hp-panel[hidden]{display:none}
+.hp-q{display:block;width:calc(100% - 16px);margin:8px;box-sizing:border-box}
+.hp-list{max-height:190px;overflow-y:auto;padding:4px 6px}
+.hp-item{all:unset;box-sizing:border-box;display:block;width:100%;padding:9px 10px;border-radius:8px;font-size:13.5px;color:var(--ink);cursor:pointer}
+.hp-item:hover{background:var(--bg)}
+.hp-item.on{background:var(--navy-900);color:#fff;font-weight:700}
+.hp-empty{padding:10px;font-size:12px;color:var(--muted);text-align:center}
+.hp-foot{display:flex;gap:6px;padding:6px;border-top:1px solid var(--line)}
+.hp-act{all:unset;box-sizing:border-box;flex:1;text-align:center;padding:8px 6px;border-radius:8px;font-size:12.5px;color:var(--muted);cursor:pointer;border:1px solid var(--line)}
+.hp-act.add{color:var(--gold-600);border:1px dashed var(--gold-400);font-weight:700}
+.hp-btn:focus-visible,.hp-item:focus-visible,.hp-act:focus-visible,button.pf-bar-top:focus-visible,.vc-fold>summary:focus-visible{outline:2px solid var(--gold-500);outline-offset:2px}
+html[data-theme="dark"] .hp-btn{background:#14202b;color:#a9b8c6;border-color:#2c3d4d}
+html[data-theme="dark"] .hp-btn.has{color:#eef3f8}
+html[data-theme="dark"] .hp-panel{background:#182430;border-color:#2c3d4d}
+html[data-theme="dark"] .hp-item{color:#dbe5ee}
+html[data-theme="dark"] .hp-item:hover{background:#21303f}
+html[data-theme="dark"] .hp-item.on{background:var(--gold-500);color:#1a1204}
+html[data-theme="dark"] .hp-act{border-color:#2c3d4d;color:#a9b8c6}
+html[data-theme="dark"] .hp-act.add{color:#e3bf62;border-color:#6b5619}
+html[data-theme="dark"] .vc-fold{background:#14202b;border-color:#2c3d4d}
+html[data-theme="dark"] .vc-fold>summary{color:#eef3f8}
+html[data-theme="dark"] .pf-code .pf-code-btn{border-color:#2c3d4d;color:#dbe5ee}
+</style>
+<style id="pf284">
+.pf-acc{width:100%;box-sizing:border-box}
+.pf-acc .accordion-body{box-sizing:border-box}
+.pf-acc .f-grid{width:100%}
+.pf-acc .f-grid input,.pf-acc .f-grid select,.pf-acc .f-grid textarea{width:100%;box-sizing:border-box;min-width:0}
+.pf-acc[data-pf="building"] .f-grid,.pf-acc[data-pf="src"] .f-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:2px 10px!important}
+.pf-acc[data-pf="building"] .f-grid>div:not(.full),.pf-acc[data-pf="src"] .f-grid>div:not(.full){min-width:0}
+.pf-acc[data-pf="src"] .f-grid>div:nth-child(n+4){grid-column:1/-1}
+.pf-acc .f-label{margin-top:6px}
+.pf-acc input::placeholder,.pf-acc textarea::placeholder{font-size:13px;overflow:hidden;text-overflow:ellipsis}
+</style>
+<style id="pf285">
+#printArea .of3 .tb3 th.dk,#printArea .of3 .tb3 td.dk{text-align:center;padding-left:4px;padding-right:4px;white-space:nowrap}
+#printArea .of3 .tb3 td.dk{border-left:1px solid #e1e8ee;border-right:1px solid #e1e8ee}
+#printArea .of3 .bd{display:block;width:max-content;min-width:64px;margin:2px auto;padding:1px 9px;border-radius:9px;border:1px solid;font-size:11px;font-weight:800;line-height:1.6;text-align:center}
+#printArea .of3 .bd.s{color:#14663a;background:#e8f6ee;border-color:#1f8a4c}
+#printArea .of3 .bd.r{color:#7a4300;background:#fff0dc;border-color:#c77a1a}
+#printArea .of3 .bd.n{color:#555;background:#eee;border-color:#999;font-weight:700}
+#printArea .of3 .pp{padding-right:14px;padding-left:6px}
+#printArea .of3 .pp .pg+.pg{margin-top:4px;padding-top:4px;border-top:1px dashed #b8c4d0}
+#printArea .of3 .pp .pl{display:flex;flex-direction:row;align-items:baseline;gap:6px;margin-top:1px;white-space:nowrap}
+#printArea .of3 .pp .pl small{flex:0 0 58px;font-size:10.5px;color:#5d6f82;line-height:1.5}
+#printArea .of3 .pp .pl b{font-size:13.5px;font-weight:800;color:#0f2a43;white-space:nowrap}
+#printArea .of3 .pp .pl.pm span{font-size:11px;color:#5d6f82;white-space:nowrap}
+#printArea .of3.dense .pp .pl b{font-size:12.5px}
+#printArea .of3.dense .bd{font-size:10.5px;margin:1px auto}
+#printArea .of3.bw .tb3 td.dk{border-left:1px solid #555;border-right:1px solid #555}
+#printArea .of3.bw .bd{background:#fff!important;color:#000!important;border:1.5px solid #000}
+#printArea .of3.bw .bd.r{border-style:dashed}
+#printArea .of3.bw .pp .pg+.pg{border-top:1px dashed #000}
+#printArea .of3.bw .pp .pl.pm span{color:#333!important}
+</style>
+<style id="pf287">
+#printArea .of3 .tb3 td.st3{text-align:center;font-size:11.5px;font-weight:700;color:#27394b;white-space:nowrap;padding-left:4px;padding-right:4px}
+#printArea .of3 .tb3 td.ph3{padding:4px;text-align:center}
+#printArea .of3.bw .tb3 td.st3{color:#000}
+#printArea .of3 .tb3 td.st3,#printArea .of3 .tb3 th.dk{border-right:0}
+</style>
 </head>
 <body>
   <!-- صفحه قفل ورود (افزونه v17) -->
@@ -4070,10 +4171,16 @@ if(!window.CanvasRenderingContext2D || typeof CanvasRenderingContext2D.prototype
 const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
-const APP_VERSION = 'v282 — ۱۴۰۵/۰۹/۱۴ ساعت ۰۹:۱۵';
+const APP_VERSION = 'v288 — ۱۴۰۵/۰۹/۱۴ ساعت ۲۰:۰۰';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v288', date:'۱۴۰۵/۰۹/۱۴ — ۲۰:۰۰', items:['«لیست مشتری‌پسند» هم ستون «کد فایل» دارد (مثل لیست همکاری). فوتر لیست‌های چاپی دیگر به صفحهٔ دوم سرریز نمی‌شود (فشرده‌سازی دقیق‌تر برای جا شدن کل جدول و فوتر در یک برگ A4). در «لیست فایل‌های ملکی» امضای «شاهد ۱» و «شاهد ۲» حذف شد.'] },
+  { v:'v287', date:'۱۴۰۵/۰۹/۱۴ — ۱۹:۱۵', items:['«🖨 چاپ لیست» در ابزارهای فایلینگ هم‌طرح لیست همکاری شد: ستون «نوع معامله» با برچسب یکدست، قیمت‌های تک‌خطی و هم‌تراز، ستون وضعیت، فشرده‌سازی خودکار در یک برگ A4 و بدون شکستن ردیف بین صفحه‌ها. حالا هر سه لیست ابزارها (چاپ لیست، مشتری‌پسند، همکار) یک ظاهر دارند.'] },
+  { v:'v286', date:'۱۴۰۵/۰۹/۱۴ — ۱۸:۳۰', items:['چاپ/PDF «🤝 لیست همکار» (ابزارها): همان جدول جدید لیست همکاری — ستون جدای «نوع معامله» و قیمت‌های تک‌خطی و هم‌تراز؛ ردیف‌ها بین دو صفحه نمی‌شکنند و لیست تا جای ممکن در یک برگ A4 جا داده می‌شود (فشرده‌سازی خودکار).'] },
+  { v:'v285', date:'۱۴۰۵/۰۹/۱۴ — ۱۷:۰۰', items:['PDF/چاپ «لیست فایل‌های همکاری»: ستون جدای «نوع معامله» با برچسب یکدست (فروش / رهن و اجاره / هر دو زیر هم / توافقی)؛ قیمت‌ها در ردیف‌های تک‌خطی و هم‌تراز (برچسب سمت راست، مبلغ کنارش)، فروش و رهن/اجاره با خط جداکننده؛ دیگر مبلغ‌ها چندخطه و درهم نمی‌شوند. نسخهٔ سیاه‌وسفید هم هماهنگ شد.'] },
+  { v:'v284', date:'۱۴۰۵/۰۹/۱۴ — ۱۶:۱۵', items:['فرم ثبت ملک: آکاردئون‌ها (جزئیات ساختمان، امکانات، سند، مستأجر و ...) دوباره تمام‌عرض باز می‌شوند و در ستون باریک جمع نمی‌شوند؛ فیلدهای «جزئیات ساختمان» و «مشاور و منبع» در موبایل دو ستونه و آدرس تمام‌عرض است.'] },
+  { v:'v283', date:'۱۴۰۵/۰۹/۱۴ — ۱۵:۴۵', items:['فرم «ثبت ملک جدید» خلوت و سبک شد. «ثبت سریع»: فقط نوع معامله، نوع ملک، محله، متراژ، خواب، قیمت و نام و شماره مالک (دو ستونه، بدون آکاردئون؛ عنوان خودکار ساخته می‌شود). «ثبت کامل»: ورود صوتی و نوار تکمیل جمع‌شونده شدند؛ فیلدهای کوتاه کنار هم قرار گرفتند.','انتخاب محله: به‌جای ردیف بلند دکمه‌ها، یک انتخابگر جمع‌وجور با جست‌وجو، «محلهٔ جدید» و «مدیریت».','دکمهٔ «جدید» کنار کد فایل هم‌ارتفاع و هم‌تراز کادر شد.'] },
   { v:'v282', date:'۱۴۰۵/۰۹/۱۴ — ۰۹:۱۵', items:['ارسال پشتیبان: اگر مرورگر ارسال مستقیم فایل را رد کند (خطای NotAllowedError)، قالب‌های دیگر امتحان می‌شود و در نهایت فایل دانلود می‌شود تا دستی در تلگرام یا ایمیل پیوست کنید؛ به‌جای فقط پیام خطا.'] },
   { v:'v281', date:'۱۴۰۵/۰۹/۱۳ — ۱۰:۱۵', items:['لیست مشتریان در موبایل: دکمهٔ «⋯» که ویرایش، حذف، سوابق و سایر عملیات پشت آن است دوباره نمایش داده می‌شود (قبلاً مخفی بود و ویرایش در دسترس نبود).'] },
   { v:'v280', date:'۱۴۰۵/۰۹/۱۳ — ۰۹:۳۰', items:['تم تیره بازبینی کامل شد: صدها رنگ ثابت قدیمی (متن تیره روی زمینهٔ تیره، پنل‌ها و کادرهای سفید، حاشیه‌ها، لینک‌ها، بج‌ها، چیپ‌ها و دکمه‌های رنگی) با رنگ‌های هم‌خوان تم تیره جایگزین شد تا همه‌جا کنتراست استاندارد باشد','بازبینی در داشبورد، فایل‌ها، مشتریان (و دائمی‌ها)، مچینگ، قراردادها و زونکن، تنظیمات، منوی همه بخش‌ها، فرم‌ها و پنجره‌ها — تم روشن بدون تغییر ماند'] },
@@ -7769,16 +7876,39 @@ function propRegionName(p){
 function hoodPickerHTML(p){
   const regs = DB.atlasRegions || [];
   const sel = `<select id="f_atlasRegionId" style="display:none"><option value=""></option>${regs.map(r => `<option value="${r.id}" ${String(p.atlasRegionId) === String(r.id) ? 'selected' : ''}>${esc(r.name)}</option>`).join('')}</select>`;
-  return `<div class="full hood-picker" id="hoodPicker"><label class="f-label">📍 محله</label>${sel}<div id="hoodChips" class="hood-chips"></div></div>`;
+  return `<div class="full hood-picker" id="hoodPicker"><label class="f-label">📍 محله</label>${sel}<div id="hoodChips" class="hp"></div></div>`;
 }
+window._hpOpen = false;
 function hoodPickerRender(){
   const box = $('hoodChips'), sel = $('f_atlasRegionId'); if(!box || !sel) return;
   const cur = sel.value;
   const regs = DB.atlasRegions || [];
-  box.innerHTML = regs.map(r => `<button type="button" class="hood-chip ${String(r.id) === String(cur) ? 'on' : ''}" onclick="hoodPick('${r.id}')">${esc(r.name)}</button>`).join('')
-    + `<button type="button" class="hood-chip add" onclick="hoodAdd()">＋ محلهٔ جدید</button>`
-    + (regs.length ? `<button type="button" class="hood-chip mgr" onclick="hoodManage()" title="تغییر نام یا حذف محله‌ها">⚙️ مدیریت</button>` : '');
+  const curR = regs.find(r => String(r.id) === String(cur));
+  const open = !!window._hpOpen;
+  const items = regs.map(r => `<button type="button" class="hp-item ${String(r.id) === String(cur) ? 'on' : ''}" data-n="${esc(r.name)}" onclick="hpPick('${r.id}')">${esc(r.name)}</button>`).join('');
+  box.innerHTML = `<button type="button" class="hp-btn ${curR ? 'has' : ''}" onclick="hpToggle()" aria-expanded="${open}"><span>${curR ? esc(curR.name) : 'انتخاب محله…'}</span><i>▾</i></button>`
+    + `<div class="hp-panel" ${open ? '' : 'hidden'}>`
+    + (regs.length > 6 ? `<input type="search" class="hp-q" id="hp_q" placeholder="جست‌وجوی محله…" autocomplete="off" oninput="hpFilter(this.value)">` : '')
+    + `<div class="hp-list" id="hp_list">${items || '<div class="hp-empty">هنوز محله‌ای ثبت نشده است.</div>'}<div class="hp-empty" id="hp_none" hidden>موردی پیدا نشد.</div></div>`
+    + `<div class="hp-foot"><button type="button" class="hp-act add" onclick="hoodAdd()">＋ محلهٔ جدید</button>`
+    + (regs.length ? `<button type="button" class="hp-act" onclick="hoodManage()" title="تغییر نام یا حذف محله‌ها">⚙️ مدیریت</button>` : '') + `</div></div>`;
   if(typeof pfRefresh === 'function') pfRefresh();
+}
+function hpToggle(){
+  window._hpOpen = !window._hpOpen; hoodPickerRender();
+  if(window._hpOpen){ setTimeout(() => { const q = $('hp_q'); if(q) q.focus(); }, 30); }
+}
+function hpFilter(v){
+  const q = toEnDigits(String(v || '')).trim().toLowerCase();
+  let n = 0;
+  document.querySelectorAll('#hp_list .hp-item').forEach(b => { const ok = !q || b.dataset.n.toLowerCase().includes(q); b.style.display = ok ? '' : 'none'; if(ok) n++; });
+  const none = $('hp_none'); if(none) none.hidden = n > 0;
+}
+function hpPick(id){
+  const sel = $('f_atlasRegionId'); if(!sel) return;
+  window._hpOpen = false;
+  if(String(sel.value) === String(id)){ hoodPickerRender(); return; }
+  hoodPick(id);
 }
 function hoodPick(id, auto){
   const sel = $('f_atlasRegionId'); if(!sel) return;
@@ -7788,6 +7918,7 @@ function hoodPick(id, auto){
   hoodPickerRender();
 }
 async function hoodAdd(){
+  window._hpOpen = false;
   const name = await crmPrompt('نام محلهٔ جدید را وارد کنید:', { placeholder:'مثلاً اندیشه، ولیعصر، منظریه', okText:'ذخیره و انتخاب' });
   if(!name) return;
   DB.atlasRegions = Array.isArray(DB.atlasRegions) ? DB.atlasRegions : [];
@@ -8051,34 +8182,33 @@ function openPropertyForm(id, prefill, mode){
       <button class="btn btn-sm ${isQuick?'':'btn-ghost'}" onclick="openPropertyForm(null,${JSON.stringify(prefill||null)},'quick')">⚡ ثبت سریع</button>
       <button class="btn btn-sm ${isQuick?'btn-ghost':''}" onclick="openPropertyForm(null,${JSON.stringify(prefill||null)},'full')">📋 ثبت کامل</button>
     </div>` : ''}
-    ${vcBoxHTML('property')}
-    <div id="pfRoot">
-    <div class="pf-bar"><div class="pf-bar-top"><b id="pfBarTxt"></b></div><div class="pf-track"><i id="pfFill"></i></div><div id="pfMissing" class="pf-missing"></div></div>
+    <details class="vc-fold"><summary>🎙 ورود صوتی — بگویید، فرم پر می‌شود</summary>${vcBoxHTML('property')}</details>
+    <div id="pfRoot" class="${isQuick ? 'pf-quick' : 'pf-full'}">
+    ${isQuick ? '' : `<div class="pf-bar" id="pfBar"><button type="button" class="pf-bar-top" onclick="document.getElementById(\'pfBar\').classList.toggle(\'open\')"><b id="pfBarTxt"></b><span class="pf-more">موارد ناقص ▾</span></button><div class="pf-track"><i id="pfFill"></i></div><div id="pfMissing" class="pf-missing"></div></div>`}
     <input type="hidden" id="f_leadId" value="${esc(p.leadId || '')}">
     ${p.leadId ? `<div class="alert-box info" style="margin-bottom:10px"><div>🔗 این فایل از یک لید ثبت شده — با ذخیره لید همگام نمی‌شود، ولی به آن لینک باقی می‌ماند.</div></div>` : ''}
     ${!isQuick ? photosHTML : ''}
-    <div class="f-grid">
-      ${!isQuick ? `<div><label class="f-label">کد فایل</label><div style="display:flex;gap:6px"><input id="f_codeFile" value="${esc(suggestedCode)}" placeholder="مثلاً F-0001"><button type="button" class="btn btn-xs btn-ghost" onclick="$('f_codeFile').value=generateFileCode($('f_dealType')?.value||'sale')">🔄 جدید</button></div></div>` : ''}
-      <div><label class="f-label">عنوان ملک *</label><input id="f_title" value="${esc(p.title)}" placeholder="مثلاً آپارتمان ۱۲۰ متری"></div>
-      <div><label class="f-label">نوع ملک</label><select id="f_type">${['apartment','villa','shop','land','office'].map(t => `<option value="${t}" ${(p.type||'apartment')===t?'selected':''}>${PTYPES[t]}</option>`).join('')}</select></div>
+    <div class="f-grid pf-main">
+      ${!isQuick ? `<div class="full"><label class="f-label">کد فایل</label><div class="pf-code"><input id="f_codeFile" value="${esc(suggestedCode)}" placeholder="مثلاً F-0001"><button type="button" class="btn btn-ghost pf-code-btn" onclick="$('f_codeFile').value=generateFileCode($('f_dealType')?.value||'sale')">🔄 جدید</button></div></div>` : ''}
+      ${isQuick ? `<input type="hidden" id="f_title" value="${esc(p.title||'')}">` : `<div class="full"><label class="f-label">عنوان ملک *</label><input id="f_title" value="${esc(p.title)}" placeholder="مثلاً آپارتمان ۱۲۰ متری"></div>`}
       <div><label class="f-label">نوع معامله</label><select id="f_dealType" onchange="pfRefresh()">
         <option value="sale" ${(p.dealType||'sale')==='sale'?'selected':''}>فروش</option>
         <option value="rent" ${p.dealType==='rent'?'selected':''}>رهن و اجاره</option>
         <option value="both" ${p.dealType==='both'?'selected':''}>هر دو</option>
       </select></div>
-      <div><label class="f-label">متراژ (مترمربع)</label><input id="f_area" value="${esc(p.area||'')}" placeholder="مثلاً ۱۲۰"></div>
+      <div><label class="f-label">نوع ملک</label><select id="f_type">${['apartment','villa','shop','land','office'].map(t => `<option value="${t}" ${(p.type||'apartment')===t?'selected':''}>${PTYPES[t]}</option>`).join('')}</select></div>
       ${hoodPickerHTML(p)}
-      ${entityInputHTML('f_street','خیابان','street',p.streetName||'')}
+      <div><label class="f-label">متراژ (مترمربع)</label><input id="f_area" inputmode="numeric" value="${esc(p.area||'')}" placeholder="مثلاً ۱۲۰"></div>
+      <div><label class="f-label">تعداد خواب</label><input id="f_beds" inputmode="numeric" value="${esc(p.beds||'')}"></div>
+      ${!isQuick ? `${entityInputHTML('f_street','خیابان','street',p.streetName||'')}
       ${pfKindHTML(p)}
       <div class="entity-field full" id="pfTowerWrap"><label class="f-label">نام مجتمع / برج (اختیاری)</label><input id="f_towerSearch" value="${esc((DB.atlasTowers||[]).find(t=>t.id===p.atlasTowerId)?.name||p.buildingName||'')}" placeholder="چند حرف اول برج یا مجتمع را بنویسید" autocomplete="off"><div id="f_towerSearch_suggestions" class="entity-suggestions" style="display:none"></div></div>
-      <input type="hidden" id="f_atlasTowerId" value="${esc(p.atlasTowerId||'')}">
-      <div><label class="f-label">تعداد خواب</label><input id="f_beds" value="${esc(p.beds||'')}"></div>
-      <div data-pf-deal="sale"><label class="f-label">قیمت کل فروش (تومان)</label><input id="f_priceSale" value="${p.priceSale ? fa(p.priceSale) : ''}" placeholder="برای فروش"></div>
-      <div data-pf-deal="rent"><label class="f-label">مبلغ رهن (تومان)</label><input id="f_deposit" value="${p.deposit ? fa(p.deposit) : ''}" placeholder="برای رهن"></div>
-      <div data-pf-deal="rent"><label class="f-label">اجاره ماهانه (تومان)</label><input id="f_priceRent" value="${p.priceRent ? fa(p.priceRent) : ''}" placeholder="برای اجاره"></div>
+      <input type="hidden" id="f_atlasTowerId" value="${esc(p.atlasTowerId||'')}">` : ''}
+      <div class="full" data-pf-deal="sale"><label class="f-label">قیمت کل فروش (تومان)</label><input id="f_priceSale" inputmode="numeric" value="${p.priceSale ? fa(p.priceSale) : ''}" placeholder="برای فروش"></div>
+      <div data-pf-deal="rent"><label class="f-label">مبلغ رهن (تومان)</label><input id="f_deposit" inputmode="numeric" value="${p.deposit ? fa(p.deposit) : ''}" placeholder="برای رهن"></div>
+      <div data-pf-deal="rent"><label class="f-label">اجاره ماهانه (تومان)</label><input id="f_priceRent" inputmode="numeric" value="${p.priceRent ? fa(p.priceRent) : ''}" placeholder="برای اجاره"></div>
       <div><label class="f-label">نام مالک</label><input id="f_ownerName" value="${esc(p.ownerName||'')}"></div>
       <div><label class="f-label">شماره مالک</label><input id="f_ownerPhone" value="${esc(p.ownerPhone||'')}" inputmode="tel" dir="ltr" style="text-align:right" placeholder="۰۹۱۲…"></div>
-      ${isQuick ? loanDetailHTML : ''}
     </div>
     ${(() => {
       const occBody = `<div class="f-grid">
@@ -8125,13 +8255,8 @@ function openPropertyForm(id, prefill, mode){
         pfAcc('atlas','🗺 اطلس بازار و نقشه', atlasAccHTML, false),
         pfAcc('mgr','🏗 مدیران مجتمع / سازنده', managersAccHTML, false),
         pfAcc('notes','📝 یادداشت و لینک ۳۶۰°', notesBody, notesOpen)
-      ] : [
-        pfAcc('occ','🔑 تصرف و مستأجر فعلی', occBody, occOpen),
-        pfAcc('legal','📜 مشخصات سند و وکالت‌نامه', legalAccHTML, true),
-        pfAcc('src','🤝 مشاور و منبع فایل', srcBody, false),
-        pfAcc('notes','📝 یادداشت و لینک ۳۶۰°', notesBody, notesOpen)
-      ];
-      return `<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${groups.join('')}</div>` + (isQuick ? `<p style="font-size:11.5px;color:var(--muted);margin-top:10px">💡 جزئیات ساختمان، امکانات و نقشه را می‌توانید بعداً از دکمه «تکمیل اطلاعات فایل» کامل کنید.</p>` : '');
+      ] : [];
+      return isQuick ? `<p class="pf-qhint">مشخصات ساختمان، سند، مستأجر و نقشه را بعداً با «تکمیل اطلاعات» یا ویرایش فایل اضافه کنید.</p>` : `<div style="display:flex;flex-direction:column;gap:8px;margin-top:12px">${groups.join('')}</div>`;
     })()}
     <div class="btn-row" style="margin-top:12px">
       <button class="btn" onclick="saveProperty()">💾 ذخیره ملک</button>
@@ -8323,7 +8448,13 @@ async function saveProperty(){
   // هنگام ساخت محدوده جدید، پنجره ورود مستقل باز است و نباید فرم اصلی با مقدار
   // موقت «__new__» ذخیره شود یا هم‌زمان دوباره رندر/بسته شود.
   if(window._atlasRegionPromptBusy){ toast('لطفاً ابتدا نام محدوده جدید را ثبت یا لغو کنید', true); return; }
-  const title = $('f_title').value.trim();
+  let title = $('f_title').value.trim();
+  if(!title && $('f_title').type === 'hidden'){
+    const _rid = $('f_atlasRegionId') ? $('f_atlasRegionId').value : '';
+    const _rr = _rid ? (DB.atlasRegions||[]).find(x => String(x.id) === String(_rid)) : null;
+    const _ar = $('f_area') ? clean($('f_area').value) : 0;
+    title = [PTYPES[$('f_type').value] || 'ملک', _ar ? faNum(_ar) + ' متری' : '', _rr ? _rr.name : ''].filter(Boolean).join(' ');
+  }
   const formPrefill = window._propertyFormPrefill || {};
   if(!title){ toast('عنوان ملک الزامی است', true); return; }
   const old = editProp ? DB.properties.find(p => p.id === editProp) : null;
@@ -8337,7 +8468,7 @@ async function saveProperty(){
   const streetId = $('f_street')?.dataset.entityId || old?.streetId || formPrefill.streetId || canonicalEntityIdFromInput('street', streetName);
   // ساده‌سازی فرم ثبت: فیلد جدا برای «منطقه» و «محله» گرفته نمی‌شود؛ خیابان به‌عنوان محل اصلی
   // برای نمایش و مچ‌شدن با اطلس بازار استفاده می‌شود (سازگار با کدهای قدیمی‌ای که p.neighborhood می‌خوانند)
-  const neighborhood = streetName || (old?.neighborhood || '');
+  const neighborhood = streetName || (old?.neighborhood || '') || (!$('f_street') && $('f_atlasRegionId') ? ((DB.atlasRegions||[]).find(x => String(x.id) === String($('f_atlasRegionId').value))?.name || '') : '');
   const neighborhoodId = old?.neighborhoodId || formPrefill.neighborhoodId || canonicalEntityIdFromInput('neighborhood', neighborhood);
   // اگر کاربر متن نام برج/مجتمع را ویرایش کند بدون اینکه از لیست پیشنهادها یک گزینه را کلیک کند (مثلاً صرفاً برای اصلاح یک غلط املایی)،
   // شناسه پنهانِ برج (f_atlasTowerId) خودش‌به‌خود به‌روزرسانی نمی‌شود و همچنان به برجِ قبلی/اشتباه اشاره می‌کند —
@@ -8449,7 +8580,7 @@ async function saveProperty(){
     advisorPhone: $('f_advisorPhone') ? toEnDigits($('f_advisorPhone').value.trim()) : (old?.advisorPhone || ''),
     agencyName: $('f_agencyName') ? $('f_agencyName').value.trim() : (old?.agencyName || ''),
     tour360: $('f_tour360') ? $('f_tour360').value.trim() : (old?.tour360 || ''),
-    notes: $('f_notes').value.trim(),
+    notes: $('f_notes') ? $('f_notes').value.trim() : (old?.notes || ''),
     photos: editPropPhotos.slice(),
     jamCode: $('f_jamCode') ? toEnDigits($('f_jamCode').value).replace(/[^0-9]/g,'') : (old?.jamCode || ''),
     lat: $('f_lat') && $('f_lat').value ? parseFloat($('f_lat').value) : (old?.lat ?? null),
@@ -16753,12 +16884,11 @@ function printBrandHeaderHtml(title){
   </div>`;
 }
 // ---------- بلوک امضاء و پاورقی مشترک برای همه خروجی‌های چاپی (مطابق فرم مبایعه‌نامه/اجاره‌نامه) ----------
-function printSignBlockHtml(labelA, labelB){
+function printSignBlockHtml(labelA, labelB, noWitness){
   return `<div class="p-sign">
     <div class="sig">${esc(labelA)}</div>
     <div class="sig">${esc(labelB)}</div>
-    <div class="sig">شاهد ۱</div>
-    <div class="sig">شاهد ۲</div>
+    ${noWitness ? '' : '<div class="sig">شاهد ۱</div><div class="sig">شاهد ۲</div>'}
     <div class="sig" style="width:100%">مهر و امضاء مشاور املاک</div>
   </div>`;
 }
@@ -16930,7 +17060,7 @@ function printPropertiesOfficeSheet(style, mode, onlyOwn, skipCheck){
   fillPrintArea(html);
   ofFitOnePage();
   try{ DB.settings = DB.settings || {}; if(!DB.settings.onboardPrinted){ DB.settings.onboardPrinted = true; saveDB(); setTimeout(() => { try{ renderDashOnboard(); }catch(e){} }, 1500); } }catch(e){}
-  setTimeout(() => window.print(), 120);
+  ofPrintSoon();
 }
 function ofChoose(style){
   const r = document.querySelector('input[name=ofMode]:checked'), mode = r ? r.value : 'customer', own = !($('ofOnlyOwn') && !$('ofOnlyOwn').checked);
@@ -16960,7 +17090,7 @@ function ofIncompleteGo(how){
 let _ofExclude = null;
 // جا دادن لیست در یک برگ A4: ابتدا فشرده‌سازی فاصله‌ها، سپس در صورت نیاز کوچک‌کردن تناسبی
 function ofFitOnePage(){
-  const area = $('printArea'); const root = area && area.querySelector('.of2,.of-sheet'); if(!root) return;
+  const area = $('printArea'); const root = area && area.querySelector('.of2,.of-sheet,.clx'); if(!root) return;
   let frame = null;
   try{
     const mm = v => v * 96 / 25.4;
@@ -16971,7 +17101,7 @@ function ofFitOnePage(){
     const st = d.createElement('style'); st.textContent = printFlatCss() + '\nbody{margin:0!important;background:#fff!important;display:block!important}#printArea{display:block!important;width:100%!important}'; d.head.appendChild(st);
     d.body.innerHTML = '<div id="printArea">' + area.innerHTML + '</div>';
     const r = d.getElementById('printArea').firstElementChild;
-    const avail = PRINT_AVAIL_PX * 0.97;
+    const avail = PRINT_AVAIL_PX * 0.94;
     const measure = dense => { r.classList.toggle('dense', dense); r.style.zoom = ''; return r.getBoundingClientRect().height; };
     let h = measure(false), dense = false;
     if(h > avail){ dense = true; h = measure(true); }
@@ -16979,6 +17109,13 @@ function ofFitOnePage(){
     if(h > avail) root.style.zoom = String(Math.max(0.45, avail / h).toFixed(3));
   }catch(e){}
   finally{ if(frame && frame.parentNode) frame.parentNode.removeChild(frame); }
+}
+// قبل از چاپ صبر می‌کنیم فونت‌ها کامل بارگذاری شوند، سپس دوباره اندازه‌گیری می‌کنیم؛ وگرنه فونت جایگزین ارتفاع را کمتر نشان می‌داد و فوتر به صفحهٔ دوم می‌افتاد
+function ofPrintSoon(){
+  let done = false;
+  const go = () => { if(done) return; done = true; try{ ofFitOnePage(); }catch(e){} setTimeout(() => window.print(), 120); };
+  try{ if(document.fonts && document.fonts.ready){ document.fonts.ready.then(go); setTimeout(go, 1500); return; } }catch(e){}
+  go();
 }
 function officeContactBits(){
   const st = DB.settings || {};
@@ -17073,19 +17210,18 @@ function officeSheetTableHtml(list, mode, bw){
     const x = { sale: dt0 !== 'rent' ? x0.sale : '', dep: dt0 !== 'sale' ? x0.dep : '', rent: dt0 !== 'sale' ? x0.rent : '' }; x.none = !x.sale && !x.dep && !x.rent;
     const wSale = cardMoney(p.priceSale), wDep = cardMoney(p.deposit), wRent = cardMoney(p.priceRent), wPpm = dt0 !== 'rent' ? cardPpm(p) : '';
     const hasRent = x.dep || x.rent;
-    const deal = x.none ? 'توافقی' : (x.sale && hasRent ? 'فروش و رهن / اجاره' : (x.sale ? 'فروش' : 'رهن و اجاره'));
+    const deal = x.none ? '<span class="bd n">توافقی</span>' : ((x.sale ? '<span class="bd s">فروش</span>' : '') + (hasRent ? '<span class="bd r">رهن و اجاره</span>' : ''));
     let pr = '';
-    if(x.sale) pr += `<div class="pl"><small>${hasRent ? 'قیمت فروش' : 'قیمت کل'}</small><b>${wSale} تومان</b>${wPpm ? `<small>متری ${wPpm} تومان</small>` : ''}</div>`;
-    if(x.dep) pr += `<div class="pl"><small>مبلغ رهن</small><b>${wDep} تومان</b></div>`;
-    if(x.rent) pr += `<div class="pl"><small>اجارهٔ ماهانه</small><b>${wRent} تومان</b></div>`;
-    return `<tr>${colleague ? `<td class="kd">${p.codeFile ? LTRN(esc(p.codeFile)) : '—'}</td>` : ''}<td class="sp"><div class="l1"><span class="tx">${esc(l1)}</span></div><div class="l2">${t2.join(' <i>|</i> ')}</div><div class="l3">${t3.map(esc).join(' <i>·</i> ')}</div></td>
-      <td class="pp"><div class="dl">${deal}</div>${pr}</td></tr>`;
+    if(x.sale) pr += `<div class="pg"><div class="pl"><small>${hasRent ? 'قیمت فروش' : 'قیمت کل'}</small><b>${wSale} تومان</b></div>${wPpm ? `<div class="pl pm"><small>هر متر</small><span>${wPpm} تومان</span></div>` : ''}</div>`;
+    if(hasRent) pr += `<div class="pg">${x.dep ? `<div class="pl"><small>مبلغ رهن</small><b>${wDep} تومان</b></div>` : ''}${x.rent ? `<div class="pl"><small>اجارهٔ ماهانه</small><b>${wRent} تومان</b></div>` : ''}</div>`;
+    return `<tr><td class="kd">${p.codeFile ? LTRN(esc(p.codeFile)) : '—'}</td><td class="sp"><div class="l1"><span class="tx">${esc(l1)}</span></div><div class="l2">${t2.join(' <i>|</i> ')}</div><div class="l3">${t3.map(esc).join(' <i>·</i> ')}</div></td>
+      <td class="dk">${deal}</td><td class="pp">${pr}</td></tr>`;
   }).join('');
   return `<div class="of2 of3${bw ? ' bw' : ''}">
     <div class="hdr">${logo}<div class="ti"><div class="nm">${esc(brand)}</div>${ct.name ? `<div class="sb">مشاور: ${esc(ct.name)}</div>` : ''}</div>
       <div class="ct">${(st.agentPhone && st.officePhone) ? `<span class="ph2" dir="ltr">☎ ${esc(st.officePhone)}</span>` : ''}${ct.addr ? `<small>${esc(ct.addr)}</small>` : ''}</div></div>
     <div class="sbar"><b>${ttl}</b><span>${faNum(list.length)} فایل</span>${nSale ? `<span>فروش ${faNum(nSale)}</span>` : ''}${nRent ? `<span>رهن و اجاره ${faNum(nRent)}</span>` : ''}<span class="dd">${faDate(today())}</span></div>
-    <table class="tb3"><colgroup>${colleague ? '<col style="width:9%"><col style="width:57%">' : '<col style="width:66%">'}<col style="width:34%"></colgroup><thead><tr>${colleague ? '<th class="kd">کد فایل</th>' : ''}<th>مشخصات فایل</th><th>قیمت و شرایط</th></tr></thead><tbody>${rows}</tbody></table>
+    <table class="tb3"><colgroup><col style="width:8%"><col style="width:42%"><col style="width:12%"><col style="width:38%"></colgroup><thead><tr><th class="kd">کد فایل</th><th>مشخصات فایل</th><th class="dk">نوع معامله</th><th>قیمت و شرایط</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="fo"><div class="fl">${colleague ? 'آمادهٔ همکاری با دفاتر محترم — جهت هماهنگی و بازدید تماس بگیرید' : 'جهت هماهنگی بازدید تماس بگیرید'}</div><b>${esc(name)}</b>${phone ? `<span class="ph">📱 ${esc(phone)}</span>` : ''}${ct.addr ? `<small>${esc(ct.addr)}</small>` : ''}</div>
   </div>`;
 }
@@ -17126,7 +17262,7 @@ function clParts(p, o){
   const prices = [];
   if(clMoney(p.priceSale)) prices.push('💰 فروش: ' + clMoney(p.priceSale));
   if(clMoney(p.deposit) || clMoney(p.priceRent)){ prices.push('💰 رهن: ' + (clMoney(p.deposit) || '—') + (clMoney(p.priceRent) ? ' + اجاره ماهانه: ' + clMoney(p.priceRent) : '')); }
-  return { title, spec, more, prices, code: o.code ? (p.codeFile || '') : '' };
+  return { title, head: [typeLabel(p.type), place].filter(Boolean).join(' — '), spec, more, prices, code: o.code ? (p.codeFile || '') : '' };
 }
 function clBuildText(list, o){
   const st = DB.settings || {}, brand = st.brandName || 'املاک', name = st.agentName || '', phone = st.agentPhone || st.officePhone || '';
@@ -17192,37 +17328,59 @@ function clPrint(){
   const sel = clSelected(); if(!sel.length){ toast('فایلی انتخاب نشده', true); return; }
   clSaveNote();
   const o = clOpts(), st = DB.settings || {}, note = ($('cl_note') && $('cl_note').value.trim()) || '';
+  if(o.photo && !sel.some(p => p.photos && p.photos[0])) o.photo = false; // ستون عکس فقط وقتی عکسی هست
   const rows = sel.map((p, i) => {
-    const x = clParts(p, o), img = o.photo && p.photos && p.photos[0] ? `<img src="${esc(p.photos[0])}" style="width:70px;height:52px;object-fit:cover;border-radius:4px">` : '';
-    return `<tr>${o.photo ? `<td style="width:76px">${img}</td>` : ''}<td><b>${faNum(i + 1)}- ${esc(x.title)}</b>${x.code ? ' <small>(' + esc(x.code) + ')</small>' : ''}<br>${esc(x.spec.join(' · '))}${x.more.length ? '<br><small>' + esc(x.more.join(' · ')) + '</small>' : ''}</td><td>${x.prices.map(t => esc(t.replace('💰 ', ''))).join('<br>')}</td></tr>`;
+    const x = clParts(p, o), img = o.photo && p.photos && p.photos[0] ? `<img src="${esc(p.photos[0])}" style="width:62px;height:46px;object-fit:cover;border-radius:4px;display:block">` : '';
+    const wSale = clMoney(p.priceSale), wDep = clMoney(p.deposit), wRent = clMoney(p.priceRent), hasRent = !!(wDep || wRent);
+    const deal = (!wSale && !hasRent) ? '<span class="bd n">توافقی</span>' : ((wSale ? '<span class="bd s">فروش</span>' : '') + (hasRent ? '<span class="bd r">رهن و اجاره</span>' : ''));
+    let pr = '';
+    if(wSale) pr += `<div class="pg"><div class="pl"><small>${hasRent ? 'قیمت فروش' : 'قیمت کل'}</small><b>${wSale}</b></div></div>`;
+    if(hasRent) pr += `<div class="pg">${wDep ? `<div class="pl"><small>مبلغ رهن</small><b>${wDep}</b></div>` : ''}${wRent ? `<div class="pl"><small>اجارهٔ ماهانه</small><b>${wRent}</b></div>` : ''}</div>`;
+    return `<tr>${o.photo ? `<td class="ph3">${img}</td>` : ''}${o.code ? `<td class="kd">${x.code ? LTRN(esc(x.code)) : '—'}</td>` : ''}<td class="sp"><div class="l1"><span class="tx">${faNum(i + 1)}. ${esc(x.head || x.title)}</span></div><div class="l2">${x.spec.map(esc).join(' <i>|</i> ')}</div>${x.more.length ? `<div class="l3">${x.more.map(esc).join(' <i>·</i> ')}</div>` : ''}</td><td class="dk">${deal}</td><td class="pp">${pr}</td></tr>`;
   }).join('');
   const contact = [st.agentName, st.agentPhone || st.officePhone].filter(Boolean).join(' — ');
-  const html = `${printBrandHeaderHtml('🤝 فایل‌های همکاری — ' + faNum(sel.length) + ' مورد')}
+  const cw = (o.photo ? 9 : 0) + (o.code ? 8 : 0), spw = 100 - cw - 12 - 38;
+  const html = `<div class="of3 clx">${printBrandHeaderHtml('🤝 فایل‌های همکاری — ' + faNum(sel.length) + ' مورد')}
     <div class="p-sub" style="margin-top:-8px">به‌روز تا ${faDate(today())}</div>
-    <table class="p-table"><thead><tr>${o.photo ? '<th>عکس</th>' : ''}<th>مشخصات</th><th>قیمت</th></tr></thead><tbody>${rows}</tbody></table>
+    <table class="tb3"><colgroup>${o.photo ? '<col style="width:9%">' : ''}${o.code ? '<col style="width:8%">' : ''}<col style="width:${spw}%"><col style="width:12%"><col style="width:38%"></colgroup><thead><tr>${o.photo ? '<th class="kd">عکس</th>' : ''}${o.code ? '<th class="kd">کد فایل</th>' : ''}<th>مشخصات فایل</th><th class="dk">نوع معامله</th><th>قیمت و شرایط</th></tr></thead><tbody>${rows}</tbody></table>
     ${note ? `<div class="p-notice">📌 ${esc(note)}</div>` : ''}
     ${contact ? `<div class="p-notice" style="border-style:solid">☎️ ${esc(contact)}</div>` : ''}
-    ${printPageFootHtml('لیست همکار')}`;
-  openPrintWindow(html);
+    ${printPageFootHtml('لیست همکار')}</div>`;
+  setActivePaper({ key:'A4', w:210, h:297 });
+  fillPrintArea(html);
+  ofFitOnePage();
+  ofPrintSoon();
+  return;
 }
 
 function printPropertiesList(){
   const list = currentPropertyList();
-  const SL = {free:'آزاد', reserved:'رزرو', sold:'فروخته شده', rented:'اجاره رفته', negotiating:'در حال مذاکره'};
-  const rows = list.map(p => `<tr>
-    <td>${esc(p.codeFile||'—')}</td><td>${esc(p.title||'—')}</td><td>${typeLabel(p.type)}</td>
-    <td>${p.area?faNum(p.area)+' متر':'—'}</td><td>${esc(p.region||'')} ${esc(p.neighborhood||'')}</td>
-    <td>${priceLabel(p)}</td><td>${SL[p.status]||p.status}</td></tr>`).join('');
-  const brand = (DB.settings && DB.settings.brandName) || 'املاک';
-  const html = `
+  const SL = {free:'آزاد', reserved:'رزرو', sold:'فروخته شده', rented:'اجاره رفته', negotiating:'در حال مذاکره', archived:'آرشیو'};
+  const rows = list.map((p, i) => {
+    const hood = p.neighborhood || p.region || '';
+    const l1 = faNum(i + 1) + '. ' + (p.title || [typeLabel(p.type), hood].filter(Boolean).join(' — ') || '—');
+    const t2 = [typeLabel(p.type), p.area ? faNum(p.area) + ' متر' : '', hood].filter(Boolean);
+    const x0 = officePriceInfo(p), dt0 = p.dealType === 'rent' ? 'rent' : (p.dealType === 'both' ? 'both' : 'sale');
+    const x = { sale: dt0 !== 'rent' ? x0.sale : '', dep: dt0 !== 'sale' ? x0.dep : '', rent: dt0 !== 'sale' ? x0.rent : '' };
+    const hasRent = x.dep || x.rent, none = !x.sale && !hasRent;
+    const deal = none ? '<span class="bd n">توافقی</span>' : ((x.sale ? '<span class="bd s">فروش</span>' : '') + (hasRent ? '<span class="bd r">رهن و اجاره</span>' : ''));
+    let pr = '';
+    if(x.sale) pr += `<div class="pg"><div class="pl"><small>${hasRent ? 'قیمت فروش' : 'قیمت کل'}</small><b>${cardMoney(p.priceSale)} تومان</b></div></div>`;
+    if(hasRent) pr += `<div class="pg">${x.dep ? `<div class="pl"><small>مبلغ رهن</small><b>${cardMoney(p.deposit)} تومان</b></div>` : ''}${x.rent ? `<div class="pl"><small>اجارهٔ ماهانه</small><b>${cardMoney(p.priceRent)} تومان</b></div>` : ''}</div>`;
+    return `<tr><td class="kd">${p.codeFile ? LTRN(esc(p.codeFile)) : '—'}</td><td class="sp"><div class="l1"><span class="tx">${esc(l1)}</span></div><div class="l2">${t2.map(esc).join(' <i>|</i> ')}</div></td><td class="dk">${deal}</td><td class="pp">${pr}</td><td class="st3">${esc(SL[p.status] || p.status || '—')}</td></tr>`;
+  }).join('');
+  const html = `<div class="of3 clx">
   ${printBrandHeaderHtml('🗂 لیست فایل‌های ملکی — ' + faNum(list.length) + ' مورد')}
-  <table class="p-table">
-    <thead><tr><th>کد</th><th>عنوان</th><th>نوع</th><th>متراژ</th><th>منطقه/محله</th><th>قیمت</th><th>وضعیت</th></tr></thead>
-    <tbody>${rows || '<tr><td colspan="7">فایلی یافت نشد.</td></tr>'}</tbody>
+  <table class="tb3"><colgroup><col style="width:9%"><col style="width:34%"><col style="width:12%"><col style="width:33%"><col style="width:12%"></colgroup>
+    <thead><tr><th class="kd">کد فایل</th><th>مشخصات فایل</th><th class="dk">نوع معامله</th><th>قیمت و شرایط</th><th class="dk">وضعیت</th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="5">فایلی یافت نشد.</td></tr>'}</tbody>
   </table>
-  ${printSignBlockHtml('تهیه‌کننده گزارش', 'تأیید مدیر دفتر')}
-  ${printPageFootHtml('لیست فایل‌های ملکی')}`;
-  openPrintWindow(html);
+  ${printSignBlockHtml('تهیه‌کننده گزارش', 'تأیید مدیر دفتر', true)}
+  ${printPageFootHtml('لیست فایل‌های ملکی')}</div>`;
+  setActivePaper({ key:'A4', w:210, h:297 });
+  fillPrintArea(html);
+  ofFitOnePage();
+  ofPrintSoon();
 }
 
 // ---------- چاپ لیست مشتریان (بر اساس فیلتر فعلی صفحه مشتریان) ----------
