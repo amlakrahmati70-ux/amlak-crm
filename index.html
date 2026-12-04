@@ -1840,7 +1840,7 @@ html[data-theme="dark"] .addr-dup-hint{background:#3a2e12;color:#f3d98a;border-c
   #leadsTable td[data-label="عملیات"] .btn-wa{order:2;background:#fff;color:#12703f;border-color:#b9dfca;padding:0 16px}
   #leadsTable td[data-label="عملیات"] .btn-wa::after{content:' واتساپ'}
   #leadsTable td[data-label="عملیات"] .btn-success{order:3}
-  #leadsTable td[data-label="عملیات"] .lead-more-btn{order:4;margin-inline-start:auto;font-size:18px;letter-spacing:1px}
+  #leadsTable td[data-label="عملیات"] .lead-more-btn{display:inline-flex!important;align-items:center;justify-content:center;order:4;margin-inline-start:auto;font-size:18px;letter-spacing:1px}
   #leadsTable td[data-label="عملیات"] .btn:not(.btn-tel):not(.btn-wa):not(.btn-success):not(.lead-more-btn){order:5;display:none}
   #leadsTable tr.lead-open td[data-label="عملیات"] .btn:not(.btn-tel):not(.btn-wa):not(.btn-success):not(.lead-more-btn){display:inline-flex}
   #leadsTable tr.lead-open td[data-label="عملیات"] .btn-danger{color:#b43a3a}
@@ -2613,6 +2613,625 @@ html[data-theme="dark"] .cl-var{background:rgba(200,155,44,.18);color:#f0cf7a;bo
 @media (max-width:560px){.ob-step{grid-template-columns:30px minmax(0,1fr)}.ob-step .btn,.ob-step .ob-ok{grid-column:2;justify-self:start}}
 html[data-theme="dark"] .ob-step.ok .ob-n{background:rgba(30,122,68,.3);color:#8fe0b0}
 </style>
+<style id="pf273">
+.jam-box{margin-top:10px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.jam-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.jam-row .f-input{flex:1 1 180px;min-width:0}
+.jam-row .btn{white-space:nowrap;text-decoration:none}
+.addr-list{display:flex;flex-direction:column;gap:4px;margin-top:6px;max-height:200px;overflow:auto}
+.addr-item{text-align:right;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card,#fff);color:inherit;font:inherit;font-size:12.5px;cursor:pointer}
+.addr-item:hover{border-color:var(--primary,#1e6f5c)}
+html[data-theme="dark"] .addr-item{background:rgba(255,255,255,.05)}
+</style>
+<style id="pf274">
+.vc-box{margin:0 0 12px;padding:10px 12px;border:1px dashed var(--line);border-radius:12px;background:var(--bg)}
+.vc-head{font-weight:700;font-size:13.5px;margin-bottom:6px}
+.vc-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.vc-box textarea{width:100%;min-height:54px;resize:vertical}
+.vc-res{font-size:12.5px;line-height:1.9;margin-top:4px}
+#vc_btn.listening{background:#c0392b;border-color:#c0392b;animation:vcPulse 1.2s infinite}
+@keyframes vcPulse{50%{opacity:.7}}
+.vc-filled{box-shadow:0 0 0 2px rgba(30,160,110,.45)!important;transition:box-shadow .6s}
+@media (prefers-reduced-motion:reduce){#vc_btn.listening{animation:none}}
+</style>
+<style id="pf275">
+.match-card.mc2{padding:12px 14px 10px;margin-bottom:9px}
+.match-card.mc2 .score{width:50px;height:50px;font-size:12.5px;left:12px;top:12px}
+.match-card.mc2 .score small{font-size:8px}
+.mc2 .mc-head{display:flex;align-items:baseline;gap:7px;padding-left:62px;min-height:22px;flex-wrap:wrap}
+.mc2 .mc-code{font-size:10.5px;font-weight:800;padding:1px 7px;border-radius:7px;background:var(--bg);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.mc2 .mc-title{font-size:14px;font-weight:900;line-height:1.6;color:var(--navy-800);overflow-wrap:anywhere}
+.mc2 .mc-sub{display:flex;align-items:center;gap:8px;padding-left:62px;margin-top:1px;flex-wrap:wrap}
+.mc2 .mc-stars{font-size:11.5px;color:var(--gold-600);letter-spacing:1px}
+.mc2 .mc-src{font-size:9.5px;font-weight:800;color:#fff;padding:1px 7px;border-radius:8px}
+.mc2 .mc-meta{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.8}
+.mc2 .mc-loc{white-space:nowrap;color:var(--navy-800)}
+.mc2 .mc-price{font-size:12.5px;font-weight:800;color:var(--navy-800);margin-top:2px}
+.mc2 .mc-owner{font-size:12px;color:var(--navy-800);font-weight:700;margin-top:3px}
+.mc2 .mc-am{margin-top:3px}
+.mc2 .match-more{margin-top:4px}
+.mc2 .match-more>summary{font-size:11.5px;padding:2px 0}
+.match-card.mc2 .btn-row.mc-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:8px}
+.match-card.mc2 .btn-row.mc-actions .btn{flex:none;min-width:0;width:100%;height:30px;min-height:0;padding:0 4px;font-size:11.5px;line-height:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;justify-content:center;border-radius:9px}
+.match-card.mc2 .btn-row.mc-actions .btn.is-main{grid-column:auto}
+@media (min-width:700px){.match-card.mc2 .btn-row.mc-actions{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media (max-width:380px){.match-card.mc2 .btn-row.mc-actions .btn{font-size:11px;padding:0 2px}}
+</style>
+<style id="pf276">
+#modalContent:has(.as-wrap){max-width:920px;padding-bottom:0}
+.as-wrap h3{margin-bottom:2px}
+.as-hint{margin:0 0 8px}
+.as-groups{display:flex;flex-direction:column;gap:12px}
+.as-gt{font-size:12.5px;font-weight:800;color:var(--muted);margin:0 2px 6px;text-align:right}
+.as-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.as-item{display:flex;align-items:center;gap:8px;direction:rtl;text-align:right;min-height:46px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card,#fff);color:var(--navy-800,inherit);font:inherit;font-size:13px;font-weight:700;cursor:pointer;position:relative}
+.as-item:hover{border-color:var(--gold-400,#d4a83a);background:var(--bg)}
+.as-item.on{border-color:var(--gold-500,#c9a227);box-shadow:inset 0 0 0 1px var(--gold-500,#c9a227);background:var(--gold-100,#fbf3d9)}
+.as-ic{flex:0 0 26px;width:26px;text-align:center;font-size:19px;line-height:1}
+.as-tx{flex:1 1 auto;min-width:0;line-height:1.5;overflow-wrap:anywhere}
+.as-n{flex:0 0 auto;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-size:11px;font-weight:800;line-height:18px;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}
+.as-n.hot{background:var(--danger,#d64545);border-color:var(--danger,#d64545);color:#fff}
+.as-foot{position:sticky;bottom:0;display:flex;justify-content:center;padding:8px 0 10px;margin-top:10px;background:linear-gradient(to top,var(--card,#fff) 70%,transparent)}
+.as-foot .btn{min-width:120px;height:34px;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+@media (max-width:759px){.as-item{min-height:42px;padding:5px 8px;font-size:12.5px;gap:6px}.as-groups{gap:8px}.as-gt{margin-bottom:4px}.as-grid{gap:6px}}
+@media (min-width:760px){
+  .as-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start}
+  .as-grid{grid-template-columns:1fr;gap:6px}
+  .as-group{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--bg)}
+  .as-item{background:var(--card,#fff)}
+}
+@media (min-width:1100px){ #modalContent:has(.as-wrap){max-width:1000px} }
+html[data-theme="dark"] .as-item{background:rgba(255,255,255,.05);color:inherit}
+html[data-theme="dark"] .as-item.on{background:rgba(201,162,39,.18)}
+html[data-theme="dark"] .as-foot{background:linear-gradient(to top,var(--card,#14212e) 70%,transparent)}
+</style>
+<style id="pf277">
+.zk-row{align-items:center;gap:12px;padding:11px 6px}
+.zk-main{flex:1 1 auto;min-width:0}
+.zk-name{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.6;overflow-wrap:anywhere}
+.zk-sub{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.7;overflow-wrap:anywhere}
+.zk-act{display:flex;align-items:center;gap:0;flex:none}
+.zk-act .zk-open{height:32px;padding:0 12px;white-space:nowrap}
+.zk-act .zk-del{height:32px;width:34px;padding:0;margin-inline-start:14px;border:1px solid var(--line);color:var(--danger,#c0392b);background:transparent;opacity:.8;position:relative}
+.zk-act .zk-del::before{content:"";position:absolute;inset-inline-end:100%;margin-inline-end:7px;top:5px;bottom:5px;width:1px;background:var(--line)}
+.zk-act .zk-del:hover{background:var(--danger-light,#fdecea);opacity:1}
+.zk-body{max-height:52vh}
+@media (min-width:760px){
+  .zk-body{padding:8px 16px 14px}
+  .zk-row{padding:12px 8px}
+  .zk-main{display:flex;align-items:center;gap:18px}
+  .zk-name{flex:1 1 55%;font-size:14px}
+  .zk-sub{flex:1 1 45%;margin-top:0;font-size:12px}
+}
+@media (max-width:560px){ .zk-row{flex-wrap:wrap;gap:8px 10px}.zk-main{flex:1 1 100%}.zk-name,.zk-sub{-webkit-line-clamp:3}.zk-act{flex:1 1 100%;justify-content:space-between;flex-direction:row-reverse}.zk-act .zk-open{flex:1 1 auto;height:34px;margin-inline-start:0}.zk-act .zk-del{height:34px;width:44px;margin-inline-start:0;margin-inline-end:0;border-color:rgba(192,57,43,.35)}.zk-act .zk-del::before{display:none} }
+@media (max-width:420px){ .zk-row{gap:8px}.zk-act .zk-open{padding:0 9px;font-size:11.5px}.zk-act .zk-del{margin-inline-start:12px} }
+html[data-theme="dark"] .zk-act .zk-del{color:#ff9d92}
+</style>
+<style id="pf278">
+/* ===== مچینگ هوشمند — ظاهر مینیمال و مشتری‌پسند (فقط نمایش) ===== */
+#matching{--mt-ink:#1b2733;--mt-sub:#5d6b7a;--mt-line:#e6ebf1;--mt-bg:#f6f8fa;--mt-pri:#1c3a57;--mt-ok:#1a7f57;--mt-ok-bg:#e8f6ef;--mt-no:#b4483f;--mt-no-bg:#fdeeec}
+#matching .card-header h3{font-weight:800}
+.mt-cust{grid-column:1/-1;background:#fff;border:1px solid var(--mt-line,#e6ebf1);border-radius:16px;padding:14px 16px;margin:14px 0 12px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.mt-c-top{display:flex;align-items:center;gap:12px}
+.mt-avatar{flex:0 0 42px;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#1c3a57;color:#fff;font-weight:800;font-size:17px}
+.mt-c-id{flex:1;min-width:0}
+.mt-c-name{font-size:16px;font-weight:800;color:#1b2733;line-height:1.5}
+.mt-c-need{font-size:12px;color:#5d6b7a;font-weight:500}
+.mt-print{flex:none;height:34px;padding:0 12px;border:1px solid #d8e0e8;border-radius:10px;background:#fff;color:#1c3a57;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.mt-print:hover{background:#f6f8fa}
+.mt-c-facts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.mt-fact{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 11px;border-radius:14px;background:#f2f5f8;color:#2d3b4a;font-size:12px;font-weight:600;white-space:nowrap}
+.mt-fact i{font-style:normal;font-size:13px}
+/* کارت */
+.match-card.mc2{background:#fff;border:1px solid #e6ebf1;border-radius:16px;padding:16px 16px 14px;margin-bottom:12px;box-shadow:0 1px 2px rgba(16,24,40,.04);font-feature-settings:"tnum"}
+.match-card.mc2:hover{box-shadow:0 6px 18px -10px rgba(16,24,40,.18)}
+.mc2 .mc-ring{position:absolute;left:14px;top:14px;width:48px;height:48px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),#e8edf2 0);display:flex;align-items:center;justify-content:center}
+.mc2 .mc-ring::before{content:"";position:absolute;inset:4px;border-radius:50%;background:#fff}
+.mc2 .mc-ring b{position:relative;font-size:12.5px;font-weight:800;color:#1b2733;line-height:1}
+.mc2 .mc-ring b i{font-style:normal;font-size:9px;font-weight:700;color:#5d6b7a;margin-inline-start:1px}
+.mc2 .mc-head{padding-left:64px;min-height:24px}
+.mc2 .mc-title{font-size:15.5px;font-weight:800;color:#1b2733;line-height:1.65}
+.mc2 .mc-sub{padding-left:64px;margin-top:2px;gap:8px}
+.mc2 .mc-code{font-size:10.5px;font-weight:700;padding:1px 8px;border-radius:8px;background:#f2f5f8;border:0;color:#5d6b7a}
+.mc2 .mc-stars{font-size:10.5px;color:#d99a2b;letter-spacing:1.5px}
+.mc2 .mc-src{font-size:9.5px;padding:1px 7px;border-radius:8px}
+.mc2 .mc-meta{display:flex;flex-wrap:wrap;align-items:center;gap:3px 16px;margin-top:10px;font-size:12.5px;color:#5d6b7a;font-weight:500;line-height:1.5}
+.mc2 .mc-b{padding:0}
+.mc2 .mc-loc{flex:1 0 100%;margin-top:3px;color:#2d3b4a;font-weight:600;white-space:normal}
+.mc2 .mc-price{margin-top:8px;font-size:15px;font-weight:800;color:#1c3a57}
+.mc2 .mc-owner{margin-top:6px;font-size:12px;color:#5d6b7a;font-weight:500}
+.mc2 .mc-am{margin-top:10px}
+.mc2 .mc-am .am-wrap{display:flex;flex-wrap:wrap;gap:6px;margin:0}
+.mc2 .am-chip{height:26px;display:inline-flex;align-items:center;padding:0 10px;border-radius:13px;background:#f2f5f8;border:0;color:#2d3b4a;font-size:11.5px;font-weight:600;line-height:1}
+.mc2 .match-more{margin-top:10px;border-top:1px solid #edf1f5;padding-top:8px}
+.mc2 .match-more>summary{font-size:12px;font-weight:700;color:#1c3a57;padding:2px 0}
+.mc2 .mr-sec{margin-top:8px}
+.mc2 .mr-h{font-size:11px;font-weight:800;margin-bottom:5px}
+.mc2 .mr-h.ok{color:#1a7f57}.mc2 .mr-h.no{color:#b4483f}
+.mc2 .mr-list{display:flex;flex-wrap:wrap;gap:5px}
+.mc2 .mr-ok,.mc2 .mr-no{font-size:11.5px;font-weight:600;line-height:1.5;padding:3px 10px;border-radius:12px}
+.mc2 .mr-ok{background:#e8f6ef;color:#14684a}.mc2 .mr-ok::before{content:"✓ "}
+.mc2 .mr-no{background:#fdeeec;color:#a23f37}.mc2 .mr-no::before{content:"! ";font-weight:800}
+/* دکمه‌ها: هم‌ارتفاع و هم‌شکل */
+.match-card.mc2 .btn-row.mc-actions{margin-top:12px;gap:6px}
+.match-card.mc2 .btn-row.mc-actions .btn,.match-card.mc2 .btn-row.mc-actions .btn.btn-gold,.match-card.mc2 .btn-row.mc-actions .btn.btn-tel,.match-card.mc2 .btn-row.mc-actions .btn.btn-ghost{height:34px;border-radius:10px;background:#fff;color:#1c3a57;border:1px solid #d8e0e8;box-shadow:none;font-size:12px;font-weight:700;filter:none}
+.match-card.mc2 .btn-row.mc-actions .btn:hover{background:#f6f8fa;border-color:#c3cedb}
+.match-card.mc2 .btn-row.mc-actions .btn.is-main{background:#1c3a57;color:#fff;border-color:#1c3a57}
+.match-card.mc2 .btn-row.mc-actions .btn.is-main:hover{background:#244a6e}
+@media (max-width:420px){.mc2 .mc-title{font-size:15px}.mc2 .mc-price{font-size:14.5px}}
+/* تیره */
+html[data-theme="dark"] .mt-cust,html[data-theme="dark"] .match-card.mc2{background:#16222e;border-color:rgba(255,255,255,.1);box-shadow:none}
+html[data-theme="dark"] .mt-c-name,html[data-theme="dark"] .mc2 .mc-title,html[data-theme="dark"] .mc2 .mc-ring b{color:#eef3f8}
+html[data-theme="dark"] .mc2 .mc-ring::before{background:#16222e}
+html[data-theme="dark"] .mt-c-need,html[data-theme="dark"] .mc2 .mc-meta,html[data-theme="dark"] .mc2 .mc-owner{color:#9fb0c2}
+html[data-theme="dark"] .mt-fact,html[data-theme="dark"] .mc2 .am-chip,html[data-theme="dark"] .mc2 .mc-code{background:rgba(255,255,255,.07);color:#d6e0ea}
+html[data-theme="dark"] .mc2 .mc-price,html[data-theme="dark"] .mc2 .match-more>summary{color:#9cc4ea}
+html[data-theme="dark"] .mc2 .mc-loc{color:#d6e0ea}
+html[data-theme="dark"] .mc2 .mr-ok{background:rgba(31,157,107,.18);color:#7fdab4}
+html[data-theme="dark"] .mc2 .mr-no{background:rgba(214,92,80,.18);color:#ffaba1}
+html[data-theme="dark"] .match-card.mc2 .btn-row.mc-actions .btn,html[data-theme="dark"] .match-card.mc2 .btn-row.mc-actions .btn.btn-gold,html[data-theme="dark"] .match-card.mc2 .btn-row.mc-actions .btn.btn-tel,html[data-theme="dark"] .match-card.mc2 .btn-row.mc-actions .btn.btn-ghost{background:transparent;color:#d6e0ea;border-color:rgba(255,255,255,.18)}
+html[data-theme="dark"] .match-card.mc2 .btn-row.mc-actions .btn.is-main{background:#2f6a9c;border-color:#2f6a9c;color:#fff}
+html[data-theme="dark"] .mt-print{background:transparent;color:#d6e0ea;border-color:rgba(255,255,255,.18)}
+html[data-theme="dark"] .mt-avatar{background:#2f6a9c}
+</style>
+<style id="pf279">
+/* تنظیمات: لینک‌ها و ایمیل چپ‌به‌راست، کامل و خوانا */
+.set-sec{font-size:12.5px;font-weight:800;color:var(--muted);margin-top:4px;padding-top:10px;border-top:1px dashed var(--line)}
+@media (min-width:640px){.set-wide{grid-column:span 2}}
+input.set-link{direction:ltr;text-align:right;unicode-bidi:plaintext;font-size:13px;letter-spacing:0;text-overflow:ellipsis}
+input.set-link::placeholder{direction:rtl;text-align:right}
+input.set-link:focus{text-overflow:clip}
+/* وضعیت لوگو */
+.logo-pick{display:flex;align-items:center;gap:10px;flex:1;min-width:0;flex-wrap:wrap}
+.logo-pick .btn{flex:none;cursor:pointer}
+.logo-status{flex:1 1 140px;min-width:0;font-size:12.5px;color:var(--muted);line-height:1.6;overflow-wrap:anywhere}
+.logo-status.ok{color:#1a7f57;font-weight:700}
+.logo-fn{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%;vertical-align:bottom;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+/* نوار تب‌های تنظیمات در موبایل: شبکهٔ سه‌ستونه، بدون بریدگی */
+@media (max-width:640px){
+  .st-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;overflow:visible;padding:4px 2px 10px;position:static;background:none}
+  .st-tab{min-width:0;justify-content:center;gap:5px;padding:9px 6px;font-size:12.5px;border-radius:12px}
+  .st-tab .st-tt{white-space:normal;line-height:1.35;text-align:center;overflow-wrap:anywhere}
+  .st-tab{min-height:44px}
+}
+/* مشتریان دائمی */
+.reg-pill{display:inline-flex;align-items:center;margin-inline-start:6px;padding:1px 8px;border-radius:10px;background:#fbf1d3;color:#8a6410;border:1px solid #efdba0;font-size:10.5px;font-weight:800;line-height:1.5;vertical-align:middle;white-space:nowrap}
+.lcard-top .reg-pill{background:rgba(255,255,255,.18);color:#f6dc8a;border-color:rgba(246,220,138,.45)}
+.lcard .lcard-top .reg-pill{background:#fbf1d3;color:#8a6410;border-color:#efdba0}
+.reg-note{margin-top:6px;font-size:12px;line-height:1.7;color:#6b5a2c;background:#fcf7e6;border-radius:10px;padding:5px 10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.reg-note-s{color:#8a6410;display:block;max-width:240px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lf-reg{margin-top:2px;padding:10px 12px;border:1px dashed #e4d397;border-radius:12px;background:#fdf9ec}
+.lf-reg input[type=text],.lf-reg #f_regularNote{margin-top:8px;width:100%}
+.mt-reg{margin-top:10px;font-size:12px;font-weight:700;color:#8a6410;background:#fcf5dc;border-radius:10px;padding:6px 10px;line-height:1.7}
+#leadQuickFilters .qf-btn[data-qf="regular"].active{background:#fbf1d3;border-color:#e4c766;color:#7a5a0b}
+html[data-theme="dark"] .reg-pill,html[data-theme="dark"] .lcard .lcard-top .reg-pill{background:rgba(246,220,138,.16);color:#f2d98a;border-color:rgba(246,220,138,.35)}
+html[data-theme="dark"] .reg-note,html[data-theme="dark"] .mt-reg{background:rgba(246,220,138,.1);color:#ecd896}
+html[data-theme="dark"] .lf-reg{background:rgba(246,220,138,.06);border-color:rgba(246,220,138,.3)}
+html[data-theme="dark"] .reg-note-s{color:#e6cf86}
+html[data-theme="dark"] #leadQuickFilters .qf-btn[data-qf="regular"].active{background:rgba(246,220,138,.18);color:#f2d98a;border-color:rgba(246,220,138,.5)}
+</style>
+<style id="pf280a">
+/* ===== v280: تم تیره — بازبینی خودکار رنگ‌های ثابت روشن/تیره‌ی قدیمی ===== */
+html[data-theme="dark"] .card-header h3{color:#e7edf5}
+html[data-theme="dark"] label.f-label{color:#e7edf5}
+html[data-theme="dark"] .accordion{border-color:#2a3746}
+html[data-theme="dark"] .accordion-head{background:#182430}
+html[data-theme="dark"] .check-line{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .table-wrap{background:#182430}
+html[data-theme="dark"] th{background:#182430;color:#e7edf5}
+html[data-theme="dark"] tr:hover td{background:#182430}
+html[data-theme="dark"] .stat .ic{color:#8cc2f2}
+html[data-theme="dark"] .stat .num{color:#e7edf5}
+html[data-theme="dark"] .ai-insight-match{color:#e7edf5}
+html[data-theme="dark"] .qar-label b{color:#e7edf5}
+html[data-theme="dark"] .dash-greeting .dg-hi{color:#e7edf5}
+html[data-theme="dark"] .dms-item .dms-num{color:#e7edf5}
+html[data-theme="dark"] .negcase-title{color:#e7edf5}
+html[data-theme="dark"] .negcase-prices .np-val{color:#e7edf5}
+html[data-theme="dark"] .negcase-more{color:#e3bf62}
+html[data-theme="dark"] .nt-body .nt-text{color:#e7edf5}
+html[data-theme="dark"] .bsheet-item{color:#e7edf5}
+html[data-theme="dark"] .hfc-noimg{color:#8cc2f2}
+html[data-theme="dark"] .hfc-title{color:#e7edf5}
+html[data-theme="dark"] .hfc-price{color:#e3bf62}
+html[data-theme="dark"] .chart-card h4{color:#e7edf5}
+html[data-theme="dark"] .followup-item{background:#182430}
+html[data-theme="dark"] .v10-day{background:#182430}
+html[data-theme="dark"] .v10-coach-box{background:#182430}
+html[data-theme="dark"] .v10-coach-box h4{color:#e7edf5}
+html[data-theme="dark"] .jdate-input{background:#182430}
+html[data-theme="dark"] .crm-confirm-msg{color:#e7edf5}
+html[data-theme="dark"] .modal{background:#182430}
+html[data-theme="dark"] .property-onepage-section{background:#182430}
+html[data-theme="dark"] .property-onepage-title h4{color:#e7edf5}
+html[data-theme="dark"] .modal h3{color:#e7edf5}
+html[data-theme="dark"] .ai-chat-box{background:#182430}
+html[data-theme="dark"] .ai-suggest button{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .ai-mode-pill.online{color:#8cc2f2;border-color:#2a3746}
+html[data-theme="dark"] .ai-mode-pill.offline{color:#e3bf62;border-color:#2a3746}
+html[data-theme="dark"] .switch-row{background:#182430}
+html[data-theme="dark"] .switch-row .txt{color:#e7edf5}
+html[data-theme="dark"] .contract-tabs button{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .legal-warning{border-color:#2a3746}
+html[data-theme="dark"] .clause-row{background:#182430}
+html[data-theme="dark"] .clause-row.off{background:#182430}
+html[data-theme="dark"] .clause-row .clause-num{color:#e7edf5}
+html[data-theme="dark"] .clause-row .clause-title{color:#e7edf5}
+html[data-theme="dark"] .clause-row .clause-text{color:#e7edf5}
+html[data-theme="dark"] .contract-preview{background:#182430}
+html[data-theme="dark"] .draft-item{background:#182430}
+html[data-theme="dark"] .draft-item .d-name{color:#e7edf5}
+html[data-theme="dark"] .match-card{background:#182430}
+html[data-theme="dark"] .pcard-img{background:#182430}
+html[data-theme="dark"] .pcard-noimg{background:#182430}
+html[data-theme="dark"] .pcard-title{color:#e7edf5}
+html[data-theme="dark"] .pcard-price{color:#e3bf62}
+html[data-theme="dark"] .pcard-specs{color:#e7edf5}
+html[data-theme="dark"] .pcard-next{color:#e3bf62}
+html[data-theme="dark"] .pmcard{background:#182430}
+html[data-theme="dark"] .pmcard-top{background:#182430}
+html[data-theme="dark"] .pmcard-noimg{background:#182430}
+html[data-theme="dark"] .pmcard-status{background:#182430}
+html[data-theme="dark"] .pmcard-code{color:#8cc2f2}
+html[data-theme="dark"] .pmcard-title{color:#e7edf5}
+html[data-theme="dark"] .pmcard-pricebox .val{color:#e7edf5}
+html[data-theme="dark"] .pmcard-pricebox .unit{color:#e3bf62}
+html[data-theme="dark"] .pmcard-specs .sp .sp-val{color:#e7edf5}
+html[data-theme="dark"] .pmcard-amen .am{color:#e7edf5}
+html[data-theme="dark"] .pmcard-info{color:#e7edf5}
+html[data-theme="dark"] .pmcard-info .inf b{color:#e7edf5}
+html[data-theme="dark"] .header-filter-btn .hf-dot{border-color:#2a3746}
+html[data-theme="dark"] .global-search-results{background:#182430}
+html[data-theme="dark"] .gsr-item b{color:#e7edf5}
+html[data-theme="dark"] .pdx-gallery{background:#182430}
+html[data-theme="dark"] .pdx-gallery .pdx-noimg{background:#182430}
+html[data-theme="dark"] .pdx-arrow{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .pdx-dot.active{background:#182430}
+html[data-theme="dark"] .pdx-title{color:#e7edf5}
+html[data-theme="dark"] .pdx-quality-box .q-main b{color:#e7edf5}
+html[data-theme="dark"] .pdx-price-banner{background:#182430}
+html[data-theme="dark"] .pdx-spec b{color:#e7edf5}
+html[data-theme="dark"] .pdx-amenity{color:#e7edf5}
+html[data-theme="dark"] .pdx-info-map{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .pdx-info-cell span{color:#e7edf5}
+html[data-theme="dark"] .pdx-triple-card b{color:#e7edf5}
+html[data-theme="dark"] .pdx-triple-card .mini-call{color:#8cc2f2}
+html[data-theme="dark"] .pdx-static-menu button{color:#e7edf5}
+html[data-theme="dark"] .pdx-notes-box h5{color:#e7edf5}
+html[data-theme="dark"] .pdx-history-box h5{color:#e7edf5}
+html[data-theme="dark"] .pdx-hist-item{color:#e7edf5}
+html[data-theme="dark"] .lcard-need{color:#e7edf5}
+html[data-theme="dark"] .lcard-budget{color:#e3bf62}
+html[data-theme="dark"] .lcard-specs{color:#e7edf5}
+html[data-theme="dark"] .lcard-next{color:#e3bf62}
+html[data-theme="dark"] .pdc-group h4{color:#e7edf5}
+html[data-theme="dark"] .pdc-row .left .t{color:#e7edf5}
+html[data-theme="dark"] .pdc-gate-block ul{color:#e7edf5}
+html[data-theme="dark"] .match-card .m-title{color:#e7edf5}
+html[data-theme="dark"] .match-reasons span{color:#8cc2f2}
+html[data-theme="dark"] .pv-bar{background:#182430}
+html[data-theme="dark"] .pv-bar button{background:#182430}
+html[data-theme="dark"] .pv-note{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .mbn-btn .mbn-ic .mbn-dot{border-color:#2a3746}
+html[data-theme="dark"] .msg-preview{color:#e7edf5}
+html[data-theme="dark"] .v9-stage{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .v9-stage h4{color:#e7edf5}
+html[data-theme="dark"] .v9-card{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .v9-empty{background:#182430}
+html[data-theme="dark"] .lock-box{background:#182430}
+html[data-theme="dark"] .lock-input{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .lock-input:focus{background:#182430}
+html[data-theme="dark"] body{background:#182430}
+html[data-theme="dark"] .v9-card{border-color:#2a3746}
+html[data-theme="dark"] .match-more summary{color:#8cc2f2}
+html[data-theme="dark"] .pcx-toggle{background:#182430}
+html[data-theme="dark"] .pcx-toggle button.on{background:#182430}
+html[data-theme="dark"] .pcx{background:#182430;border-color:#2a3746;border-inline-start-color:#2a3746}
+html[data-theme="dark"] .pcx-img{background:#182430}
+html[data-theme="dark"] .pcx-dot{border-color:#2a3746}
+html[data-theme="dark"] .pcx-code{background:#182430}
+html[data-theme="dark"] .pcx-more{background:#182430}
+html[data-theme="dark"] #custPill{color:#e7edf5}
+html[data-theme="dark"] html.customer-mode #custModeQar{background:#182430}
+html[data-theme="dark"] .cx-legal{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .cx-rh button{color:#8cc2f2}
+html[data-theme="dark"] .cx-rc .t.mb{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .cx-rc .t.ej{background:#182430}
+html[data-theme="dark"] .cx-rc .n{color:#e7edf5}
+html[data-theme="dark"] .cx-prog .bar{background:#182430}
+html[data-theme="dark"] .cx-b-prev{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .cx-b-more{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .lf-sec{color:#e7edf5}
+html[data-theme="dark"] .lf-seg{background:#182430}
+html[data-theme="dark"] .lf-seg button.on{background:#182430}
+html[data-theme="dark"] #contractBody .form-field label{color:#e7edf5}
+html[data-theme="dark"] #contractBody .cx-nav{background:#182430}
+html[data-theme="dark"] .pg-title h2{color:#e7edf5}
+html[data-theme="dark"] .pg-secondary{color:#e7edf5}
+html[data-theme="dark"] .seg{background:#182430}
+html[data-theme="dark"] .contract-tabs{background:#182430}
+html[data-theme="dark"] .contract-tabs button.active{background:#182430}
+html[data-theme="dark"] .sheba-box .sheba-ir{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .ap-sw i{border-color:#2a3746}
+html[data-theme="dark"] *::-webkit-scrollbar-track{background:#182430}
+html[data-theme="dark"] *::-webkit-scrollbar-thumb{border-color:#2a3746}
+html[data-theme="dark"] .addr-dup-hint{background:#182430;color:#e7edf5}
+html[data-theme="dark"] #leads .pg-menu>summary::before{color:#e7edf5}
+html[data-theme="dark"] #leadsTable tbody tr{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] #leadsTable tbody td{color:#aab9ca}
+html[data-theme="dark"] #leadsTable td[data-label="نام مشتری"]{color:#e7edf5}
+html[data-theme="dark"] #leadsTable .lead-nm strong{color:#e7edf5}
+html[data-theme="dark"] #leadsTable td[data-label="تلفن / تماس"]{color:#e7edf5;border-bottom-color:#2a3746}
+html[data-theme="dark"] #leadsTable td[data-label="نیاز"]{color:#e7edf5}
+html[data-theme="dark"] #leadsTable td[data-label="بودجه"]::before{background:#182430}
+html[data-theme="dark"] #leadsTable td[data-label="منطقه / محله"]::before{background:#182430}
+html[data-theme="dark"] #leadsTable td[data-label="مشخصات خواسته"]::before{background:#182430}
+html[data-theme="dark"] #leadsTable td[data-label="عملیات"]{border-top-color:#2a3746}
+html[data-theme="dark"] #leadsTable td[data-label="عملیات"] .btn{border-color:#2a3746}
+html[data-theme="dark"] #leadsTable td[data-label="عملیات"] .btn-wa{border-color:#2a3746}
+html[data-theme="dark"] #leads .property-status-chip{border-color:#2a3746}
+html[data-theme="dark"] .lcard{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .lcard .lcard-top .lname{color:#e7edf5}
+html[data-theme="dark"] .lcard .lcard-top .ltype{color:#aab9ca}
+html[data-theme="dark"] .lcard .lph{color:#e7edf5}
+html[data-theme="dark"] .lcard .lcard-menu{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .lcard .lcard-body{border-top-color:#2a3746}
+html[data-theme="dark"] .lcard .lcard-meta{color:#aab9ca}
+html[data-theme="dark"] .lcard .lcard-meta>:first-child{color:#e7edf5}
+html[data-theme="dark"] .lcard .lcard-meta i{background:#182430}
+html[data-theme="dark"] .lcard .lcard-loc{color:#aab9ca}
+html[data-theme="dark"] .lcard .lcard-foot{border-top-color:#2a3746}
+html[data-theme="dark"] .lcard .lcard-foot .btn{border-color:#2a3746}
+html[data-theme="dark"] .lcard .lcard-foot .btn-wa{border-color:#2a3746}
+html[data-theme="dark"] .am-chip{border-color:#2a3746}
+html[data-theme="dark"] .zk-search{border-color:#2a3746}
+html[data-theme="dark"] .zk-folder{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .zk-head{background:#182430}
+html[data-theme="dark"] .zk-lbl{color:#e7edf5}
+html[data-theme="dark"] .zk-arrow{color:#aab9ca}
+html[data-theme="dark"] .zk-body{border-top-color:#2a3746}
+html[data-theme="dark"] .zk-row{border-bottom-color:#2a3746}
+html[data-theme="dark"] .zk-name{color:#e7edf5}
+html[data-theme="dark"] .zk-sub{color:#aab9ca}
+html[data-theme="dark"] .gd-chip{border-color:#2a3746}
+html[data-theme="dark"] .gd-sec{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .gd-sec h3{color:#e7edf5}
+html[data-theme="dark"] .gd-intro{color:#aab9ca}
+html[data-theme="dark"] .gd-tips{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .st-nav{background:#182430}
+html[data-theme="dark"] .st-tab{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .st-tab:hover{border-color:#2a3746}
+html[data-theme="dark"] .st-pane-t{color:#e7edf5}
+html[data-theme="dark"] .st-pane-s{color:#aab9ca}
+html[data-theme="dark"] .st-pane .card{border-color:#2a3746}
+html[data-theme="dark"] .dk-card{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .dk-card:hover{border-color:#2a3746}
+html[data-theme="dark"] .dk-ic{background:#182430}
+html[data-theme="dark"] .dk-green .dk-ic{background:#182430}
+html[data-theme="dark"] .pcx-foot{border-top-color:#2a3746}
+html[data-theme="dark"] .cf-top-note{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .pay-words{background:#182430}
+html[data-theme="dark"] .poa-check{background:#182430}
+html[data-theme="dark"] .pb-row{background:#182430}
+html[data-theme="dark"] .pdx-sg-h{color:#e7edf5}
+html[data-theme="dark"] .pfc-act{color:#e3bf62}
+html[data-theme="dark"] .pv-bar{color:#e7edf5}
+html[data-theme="dark"] .pv-bar span{color:#e7edf5}
+html[data-theme="dark"] .pdx-pill.yes{background:#182430;color:#e7edf5;border-color:#2a3746}
+html[data-theme="dark"] .pcx-src{border-color:#2a3746}
+html[data-theme="dark"] .pcx2 .pcx-more{background:#182430}
+html[data-theme="dark"] .pcx2 .pcx-pricerow{background:#182430}
+html[data-theme="dark"] .pcx2 .pcx-pricerow .pcx-ppm{color:#e7edf5}
+html[data-theme="dark"] .pcx2 .pcx-pricerow .pcx-ppm b{color:#e7edf5}
+html[data-theme="dark"] .pcx-alert{background:#182430;border-top-color:#2a3746}
+html[data-theme="dark"] .cl-grp>summary{color:#e7edf5}
+html[data-theme="dark"] .cl-cnt{background:#182430}
+html[data-theme="dark"] .cl-cnt.on{background:#182430}
+html[data-theme="dark"] html body header .header-tools .ht-menu{background:#182430}
+html[data-theme="dark"] .followup-item.stale261{background:#182430}
+html[data-theme="dark"] .stale261 .st-days{background:#182430}
+html[data-theme="dark"] .stale261 .st-main strong{color:#e7edf5}
+html[data-theme="dark"] .stale261 .st-open{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .followup-item.tq261{background:#182430}
+html[data-theme="dark"] .cl-var{background:#182430;color:#e7edf5;border-color:#2a3746}
+html[data-theme="dark"] .ob-h{color:#e7edf5}
+html[data-theme="dark"] .ob-n{color:#e7edf5}
+html[data-theme="dark"] .ob-step.ok .ob-n{background:#182430}
+html[data-theme="dark"] .ob-t b{color:#e7edf5}
+html[data-theme="dark"] .ob-ex a{color:#e7edf5}
+html[data-theme="dark"] .addr-item{background:#182430}
+html[data-theme="dark"] .mc2 .mc-title{color:#e7edf5}
+html[data-theme="dark"] .mc2 .mc-stars{color:#e3bf62}
+html[data-theme="dark"] .mc2 .mc-loc{color:#e7edf5}
+html[data-theme="dark"] .mc2 .mc-price{color:#e7edf5}
+html[data-theme="dark"] .mc2 .mc-owner{color:#e7edf5}
+html[data-theme="dark"] .as-item{background:#182430}
+html[data-theme="dark"] .as-item.on{background:#182430}
+html[data-theme="dark"] .as-foot{background:#182430}
+html[data-theme="dark"] .zk-act .zk-del:hover{background:#182430}
+html[data-theme="dark"] .mt-cust{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .mt-c-name{color:#e7edf5}
+html[data-theme="dark"] .mt-c-need{color:#aab9ca}
+html[data-theme="dark"] .mt-fact{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .match-card.mc2{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .mc2 .mc-code{background:#182430;color:#aab9ca}
+html[data-theme="dark"] .mc2 .mc-meta{color:#aab9ca}
+html[data-theme="dark"] .mc2 .mc-owner{color:#aab9ca}
+html[data-theme="dark"] .mc2 .match-more{border-top-color:#2a3746}
+html[data-theme="dark"] .mc2 .match-more>summary{color:#e7edf5}
+html[data-theme="dark"] .mc2 .mr-ok{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .mc2 .mr-no{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .match-card.mc2 .btn-row.mc-actions .btn{border-color:#2a3746}
+html[data-theme="dark"] .match-card.mc2 .btn-row.mc-actions .btn.btn-gold{border-color:#2a3746}
+html[data-theme="dark"] .match-card.mc2 .btn-row.mc-actions .btn.btn-tel{border-color:#2a3746}
+html[data-theme="dark"] .match-card.mc2 .btn-row.mc-actions .btn.btn-ghost{border-color:#2a3746}
+html[data-theme="dark"] .match-card.mc2 .btn-row.mc-actions .btn:hover{border-color:#2a3746}
+html[data-theme="dark"] .reg-pill{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .lcard .lcard-top .reg-pill{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .reg-note{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .lf-reg{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .mt-reg{background:#182430}
+html[data-theme="dark"] body{color:#e7edf5}
+html[data-theme="dark"] th{background:#182430}
+html[data-theme="dark"] h1{color:#e7edf5}
+html[data-theme="dark"] h2{color:#e7edf5}
+html[data-theme="dark"] .muted{color:#aab9ca}
+html[data-theme="dark"] .card{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .notice{color:#e7edf5}
+html[data-theme="dark"] body{background:#182430;color:#e7edf5}
+html[data-theme="dark"] .card{border-color:#2a3746}
+html[data-theme="dark"] .pmcard{border-color:#2a3746}
+html[data-theme="dark"] .pcard{border-color:#2a3746}
+html[data-theme="dark"] .modal{border-color:#2a3746}
+html[data-theme="dark"] .pmcard-top .pdx-source-badge{border-color:#2a3746}
+html[data-theme="dark"] .source-filter-btn{border-color:#2a3746}
+html[data-theme="dark"] .cover h1{color:#e7edf5}
+html[data-theme="dark"] .cover p{color:#aab9ca}
+html[data-theme="dark"] h3{color:#e7edf5;border-bottom-color:#2a3746}
+html[data-theme="dark"] .gd-intro{color:#e7edf5}
+html[data-theme="dark"] .foot{border-top-color:#2a3746}
+html[data-theme="dark"] [style^="color:var(--blue-600)"]{color:#8cc2f2!important}
+html[data-theme="dark"] [style*=";color:var(--blue-600)"]{color:#8cc2f2!important}
+html[data-theme="dark"] [style*="; color:var(--blue-600)"]{color:#8cc2f2!important}
+html[data-theme="dark"] [style*="background:#f6f9fc;"]{background:#182430!important}
+html[data-theme="dark"] [style*="background: #f6f9fc;"]{background:#182430!important}
+html[data-theme="dark"] [style$="background:#f6f9fc"]{background:#182430!important}
+html[data-theme="dark"] [style$="background: #f6f9fc"]{background:#182430!important}
+html[data-theme="dark"] [style^="color:var(--navy-800)"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:var(--navy-800)"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:var(--navy-800)"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="background:#fff;"]{background:#182430!important}
+html[data-theme="dark"] [style*="background: #fff;"]{background:#182430!important}
+html[data-theme="dark"] [style$="background:#fff"]{background:#182430!important}
+html[data-theme="dark"] [style$="background: #fff"]{background:#182430!important}
+html[data-theme="dark"] [style*="background:#e8f3ec;"]{background:#182430!important}
+html[data-theme="dark"] [style*="background: #e8f3ec;"]{background:#182430!important}
+html[data-theme="dark"] [style$="background:#e8f3ec"]{background:#182430!important}
+html[data-theme="dark"] [style$="background: #e8f3ec"]{background:#182430!important}
+html[data-theme="dark"] [style^="color:#1f6b3a"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:#1f6b3a"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:#1f6b3a"]{color:#e7edf5!important}
+html[data-theme="dark"] [style^="color:#0e2742"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:#0e2742"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:#0e2742"]{color:#e7edf5!important}
+html[data-theme="dark"] [style^="color:#66788c"]{color:#aab9ca!important}
+html[data-theme="dark"] [style*=";color:#66788c"]{color:#aab9ca!important}
+html[data-theme="dark"] [style*="; color:#66788c"]{color:#aab9ca!important}
+html[data-theme="dark"] [style*="background:#fbf6e3;"]{background:#182430!important}
+html[data-theme="dark"] [style*="background: #fbf6e3;"]{background:#182430!important}
+html[data-theme="dark"] [style$="background:#fbf6e3"]{background:#182430!important}
+html[data-theme="dark"] [style$="background: #fbf6e3"]{background:#182430!important}
+html[data-theme="dark"] [style^="color:#6b5314"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:#6b5314"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:#6b5314"]{color:#e7edf5!important}
+html[data-theme="dark"] [style^="color:#1d5486"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:#1d5486"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:#1d5486"]{color:#e7edf5!important}
+html[data-theme="dark"] [style^="color:var(--gold-600)"]{color:#e3bf62!important}
+html[data-theme="dark"] [style*=";color:var(--gold-600)"]{color:#e3bf62!important}
+html[data-theme="dark"] [style*="; color:var(--gold-600)"]{color:#e3bf62!important}
+html[data-theme="dark"] [style*="background:#f3e8ff;"]{background:#182430!important}
+html[data-theme="dark"] [style*="background: #f3e8ff;"]{background:#182430!important}
+html[data-theme="dark"] [style$="background:#f3e8ff"]{background:#182430!important}
+html[data-theme="dark"] [style$="background: #f3e8ff"]{background:#182430!important}
+html[data-theme="dark"] [style^="color:#6b21a8"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:#6b21a8"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:#6b21a8"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="background:#fff8e1;"]{background:#182430!important}
+html[data-theme="dark"] [style*="background: #fff8e1;"]{background:#182430!important}
+html[data-theme="dark"] [style$="background:#fff8e1"]{background:#182430!important}
+html[data-theme="dark"] [style$="background: #fff8e1"]{background:#182430!important}
+html[data-theme="dark"] [style*="background:#f4f8fc;"]{background:#182430!important}
+html[data-theme="dark"] [style*="background: #f4f8fc;"]{background:#182430!important}
+html[data-theme="dark"] [style$="background:#f4f8fc"]{background:#182430!important}
+html[data-theme="dark"] [style$="background: #f4f8fc"]{background:#182430!important}
+html[data-theme="dark"] [style*="background:#eee;"]{background:#182430!important}
+html[data-theme="dark"] [style*="background: #eee;"]{background:#182430!important}
+html[data-theme="dark"] [style$="background:#eee"]{background:#182430!important}
+html[data-theme="dark"] [style$="background: #eee"]{background:#182430!important}
+html[data-theme="dark"] [style^="color:#888"]{color:#aab9ca!important}
+html[data-theme="dark"] [style*=";color:#888"]{color:#aab9ca!important}
+html[data-theme="dark"] [style*="; color:#888"]{color:#aab9ca!important}
+html[data-theme="dark"] [style*="background:#fde2e2;"]{background:#182430!important}
+html[data-theme="dark"] [style*="background: #fde2e2;"]{background:#182430!important}
+html[data-theme="dark"] [style$="background:#fde2e2"]{background:#182430!important}
+html[data-theme="dark"] [style$="background: #fde2e2"]{background:#182430!important}
+html[data-theme="dark"] [style^="color:#a33"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:#a33"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:#a33"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="background:#fef8f8;"]{background:#182430!important}
+html[data-theme="dark"] [style*="background: #fef8f8;"]{background:#182430!important}
+html[data-theme="dark"] [style$="background:#fef8f8"]{background:#182430!important}
+html[data-theme="dark"] [style$="background: #fef8f8"]{background:#182430!important}
+html[data-theme="dark"] [style^="color:#333"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:#333"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:#333"]{color:#e7edf5!important}
+html[data-theme="dark"] [style^="color:#b3261e"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:#b3261e"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:#b3261e"]{color:#e7edf5!important}
+html[data-theme="dark"] [style^="color:#222"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:#222"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:#222"]{color:#e7edf5!important}
+html[data-theme="dark"] [style^="color:var(--navy-900)"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:var(--navy-900)"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:var(--navy-900)"]{color:#e7edf5!important}
+html[data-theme="dark"] [style^="color:#101d2c"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*=";color:#101d2c"]{color:#e7edf5!important}
+html[data-theme="dark"] [style*="; color:#101d2c"]{color:#e7edf5!important}
+
+/* --- متغیرها و دکمه‌های رنگی: متن سفید روی پس‌زمینهٔ کافی‌تیره --- */
+html[data-theme="dark"]{--navy-700:#1f5a8c;--blue-500:#2c6ea8;--blue-600:#8cc2f2;--gold-600:#e3bf62;--success:#5fcf95;--danger:#ff8f84;--ds-text:#e7edf5}
+:where(html[data-theme="dark"]) button,:where(html[data-theme="dark"]) summary{color:var(--ink)}
+html[data-theme="dark"] .btn-secondary{background:linear-gradient(135deg,#56738c,#3f5a72)}
+html[data-theme="dark"] .btn-danger{background:linear-gradient(135deg,#cf5650,#a83a35)}
+html[data-theme="dark"] .btn-success{background:linear-gradient(135deg,#2c9a63,#1f7a4c)}
+html[data-theme="dark"] .btn-ai{background:linear-gradient(135deg,#7766e0,#5a49c4)}
+html[data-theme="dark"] .btn-wa{background:linear-gradient(135deg,#1f9a5c,#12703f)}
+html[data-theme="dark"] .btn-tel{background:linear-gradient(135deg,#2f7fc0,#1d5486)}
+html[data-theme="dark"] .mic-btn{background:linear-gradient(135deg,#cf5650,#a83a35);color:#fff}
+html[data-theme="dark"] .btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+html[data-theme="dark"] .btn-gold,html[data-theme="dark"] .cx-b-save{color:#241a04}
+/* --- چیپ‌ها و بج‌ها: رنگ روشن‌تر روی پس‌زمینهٔ تیره --- */
+html[data-theme="dark"] .chip{color:#8cc2f2}
+html[data-theme="dark"] .chip.gold{color:#e3bf62}
+html[data-theme="dark"] .chip.green{color:#66cf94}
+html[data-theme="dark"] .chip.red{color:#ff9d92}
+html[data-theme="dark"] .badge-hot,html[data-theme="dark"] .badge-returned,html[data-theme="dark"] .badge-lost{color:#ff9d92}
+html[data-theme="dark"] .badge-cold,html[data-theme="dark"] .badge-new,html[data-theme="dark"] .badge-info{color:#8cc2f2}
+html[data-theme="dark"] .badge-warm,html[data-theme="dark"] .badge-pending{color:#f0c15d}
+html[data-theme="dark"] .badge-free,html[data-theme="dark"] .badge-done,html[data-theme="dark"] .badge-paid{color:#66cf94}
+html[data-theme="dark"] .ob-ok{color:#66cf94}
+html[data-theme="dark"] .hood-chip.add{color:#e3bf62}
+html[data-theme="dark"] .alert-box.warn{color:#f0d28a}
+html[data-theme="dark"] .alert-box.info{color:#bcd9f2}
+html[data-theme="dark"] .alert-box.danger{color:#ffb4ab}
+html[data-theme="dark"] .alert-box.success{color:#9be3bc}
+html[data-theme="dark"] .zk-cnt{color:#f0e2b0;border-color:currentColor}
+html[data-theme="dark"] .zk-folder[style*="1b6a99"] .zk-cnt{color:#9fd0f5}
+html[data-theme="dark"] .zk-arrow,html[data-theme="dark"] .zk-sub,html[data-theme="dark"] .st-pane-s{color:#aab9ca}
+html[data-theme="dark"] .cat-badge,html[data-theme="dark"] .as-n.hot{background:#c0392b;color:#fff}
+html[data-theme="dark"] a:not(.btn):not([class*="mbn"]):not(.as-item){color:#8cc2f2}
+html[data-theme="dark"] [style*="color:#128c4b"],html[data-theme="dark"] [style*="color:#12703f"]{color:#5fd39a!important}
+html[data-theme="dark"] [style*="color:var(--danger)"]{color:#ff9d92!important}
+html[data-theme="dark"] [style*="color:var(--muted)"]{color:#aab9ca!important}
+html[data-theme="dark"] .f-hint,html[data-theme="dark"] .sub,html[data-theme="dark"] small{color:#aab9ca}
+html[data-theme="dark"] ::placeholder{color:#8493a5;opacity:1}
+html[data-theme="dark"] .modal,html[data-theme="dark"] .modal h3,html[data-theme="dark"] .modal label{color:var(--ink)}
+
+html[data-theme="dark"]{--bg-soft:#1d2a38;--primary:#4fb08f}
+html[data-theme="dark"] .st-tab:not(.active){color:var(--ink)}
+html[data-theme="dark"] .st-tab .st-tt,html[data-theme="dark"] .st-tab .st-ic{color:inherit}
+html[data-theme="dark"] .zk-act button.zk-del{color:#ff9d92;border-color:rgba(255,157,146,.4)}
+html[data-theme="dark"] .cx-big small{color:rgba(255,255,255,.85)}
+html[data-theme="dark"] .btn-wa{background:linear-gradient(135deg,#1a8a52,#0f6a3c)}
+html[data-theme="dark"] .btn-danger,html[data-theme="dark"] .mic-btn{background:linear-gradient(135deg,#c24842,#9c322d)}
+html[data-theme="dark"] .btn-tel{background:linear-gradient(135deg,#2a74b5,#1a4f80)}
+html[data-theme="dark"] .btn-ai{background:linear-gradient(135deg,#6b59d6,#5140b8)}
+html[data-theme="dark"] [style*="e4405f"]{background:linear-gradient(135deg,#c2304f,#8a173d)!important}
+html[data-theme="dark"] [style*="color:#c0392b"],html[data-theme="dark"] [style*="color:#d64545"],html[data-theme="dark"] [style*="color:#b4483f"],html[data-theme="dark"] [style*="color:#b00020"]{color:#ff9d92!important}
+html[data-theme="dark"] .btn-wa{background:linear-gradient(135deg,#17794a,#0d5f36)}
+html[data-theme="dark"] .jdate-input{background:#101a24;color:var(--ink);border-color:var(--line)}
+</style>
 </head>
 <body>
   <!-- صفحه قفل ورود (افزونه v17) -->
@@ -2819,6 +3438,7 @@ html[data-theme="dark"] .ob-step.ok .ob-n{background:rgba(30,122,68,.3);color:#8
           <button class="btn btn-xs btn-ghost qf-btn" data-qf="overdue" onclick="toggleLeadQuickFilter('overdue')">🚨 فالوآپ عقب‌افتاده</button>
           <button class="btn btn-xs btn-ghost qf-btn" data-qf="today" onclick="toggleLeadQuickFilter('today')">⏰ فالوآپ امروز</button>
           <button class="btn btn-xs btn-ghost qf-btn" data-qf="readyMatch" onclick="toggleLeadQuickFilter('readyMatch')">🎯 فایل مناسب آماده</button>
+          <button class="btn btn-xs btn-ghost qf-btn" data-qf="regular" onclick="toggleLeadQuickFilter('regular')">⭐ مشتریان دائمی<span id="leadRegCnt"></span></button>
           <button class="btn btn-xs btn-ghost qf-btn" data-qf="archived" onclick="toggleLeadQuickFilter('archived')">📦 آرشیوشده‌ها</button>
           <button class="btn btn-xs btn-ghost qf-btn" id="leadAdvBtn" onclick="openLeadFilterSheet()">☰ فیلتر پیشرفته<span id="leadAdvCnt"></span></button>
         </div>
@@ -3145,7 +3765,8 @@ html[data-theme="dark"] .ob-step.ok .ob-n{background:rgba(30,122,68,.3);color:#8
           <div class="full"><label class="f-label">🖼 لوگوی دفتر (برای سربرگ چاپ قرارداد و شناسنامه ملک)</label>
             <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
               <img id="set_logoPreview" src="" alt="" style="display:none;width:64px;height:64px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff">
-              <input type="file" id="set_logoFile" accept="image/*" onchange="uploadOfficeLogo(this)" style="flex:1;min-width:160px">
+              <input type="file" id="set_logoFile" accept="image/*" onchange="uploadOfficeLogo(this)" hidden>
+              <div class="logo-pick"><label for="set_logoFile" class="btn btn-sm btn-gold">📁 انتخاب لوگو</label><div class="logo-status" id="set_logoStatus" role="status">هنوز لوگویی انتخاب نشده</div></div>
               <button type="button" class="btn btn-sm btn-ghost" id="set_logoRemoveBtn" style="display:none" onclick="removeOfficeLogo()">🗑 حذف لوگو</button>
             </div>
             <div class="f-hint">بدون آپلود لوگو، سربرگ چاپ قرارداد/شناسنامه ملک فقط یه جای خالی نشون می‌ده — برای این‌که لوگو واقعاً توی چاپ باشه، اینجا آپلودش کنید.</div>
@@ -3155,10 +3776,13 @@ html[data-theme="dark"] .ob-step.ok .ob-n{background:rgba(30,122,68,.3);color:#8
           <div><label class="f-label">☎️ تلفن دفتر</label><input id="set_officePhone" placeholder="مثال: 021..."></div>
           <div><label class="f-label">📍 آدرس دفتر</label><input id="set_officeAddress" placeholder="آدرس کامل دفتر"></div>
           <div><label class="f-label">🪪 شماره جواز / پروانه</label><input id="set_licenseNo" placeholder="اختیاری"></div>
-          <div><label class="f-label">✉️ ایمیل</label><input id="set_email" placeholder="example@mail.com"></div>
-          <div><label class="f-label">🌐 وب‌سایت</label><input id="set_website" placeholder="https://..."></div>
-          <div><label class="f-label">📸 اینستاگرام</label><input id="set_instagram" placeholder="@page"></div>
-          <div><label class="f-label">✈️ تلگرام</label><input id="set_telegram" placeholder="@channel"></div>
+          <div class="full set-sec">🔗 ارتباط و شبکه‌های اجتماعی</div>
+          <div class="full f-hint" style="margin-top:-6px">برای شبکه‌ها می‌توانید آیدی (مثل @page) یا لینک کامل بنویسید.</div>
+          <div class="set-wide"><label class="f-label">✉️ ایمیل</label><input class="set-link" dir="ltr" inputmode="email" autocomplete="off" id="set_email" placeholder="example@mail.com"></div>
+          <div class="set-wide"><label class="f-label">🌐 وب‌سایت</label><input class="set-link" dir="ltr" inputmode="url" autocomplete="off" id="set_website" placeholder="https://..."></div>
+          <div class="set-wide"><label class="f-label">📸 اینستاگرام</label><input class="set-link" dir="ltr" autocomplete="off" id="set_instagram" placeholder="@page"></div>
+          <div class="set-wide"><label class="f-label">✈️ تلگرام</label><input class="set-link" dir="ltr" autocomplete="off" id="set_telegram" placeholder="@channel"></div>
+          <div class="set-wide"><label class="f-label">🟣 روبیکا</label><input class="set-link" dir="ltr" autocomplete="off" id="set_rubika" placeholder="@id"></div>
           <div><label class="f-label">💰 کمیسیون فروش (٪)</label><input type="text" inputmode="decimal" id="saleCommRate" value="0.5"></div>
           <div><label class="f-label">💰 کمیسیون اجاره (ماهانه)</label><input type="text" inputmode="decimal" id="rentCommRate" value="1"></div>
         </div>
@@ -3446,10 +4070,20 @@ if(!window.CanvasRenderingContext2D || typeof CanvasRenderingContext2D.prototype
 const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
-const APP_VERSION = 'v272 — ۱۴۰۵/۰۹/۱۱ ساعت ۲۰:۳۰';
+const APP_VERSION = 'v282 — ۱۴۰۵/۰۹/۱۴ ساعت ۰۹:۱۵';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v282', date:'۱۴۰۵/۰۹/۱۴ — ۰۹:۱۵', items:['ارسال پشتیبان: اگر مرورگر ارسال مستقیم فایل را رد کند (خطای NotAllowedError)، قالب‌های دیگر امتحان می‌شود و در نهایت فایل دانلود می‌شود تا دستی در تلگرام یا ایمیل پیوست کنید؛ به‌جای فقط پیام خطا.'] },
+  { v:'v281', date:'۱۴۰۵/۰۹/۱۳ — ۱۰:۱۵', items:['لیست مشتریان در موبایل: دکمهٔ «⋯» که ویرایش، حذف، سوابق و سایر عملیات پشت آن است دوباره نمایش داده می‌شود (قبلاً مخفی بود و ویرایش در دسترس نبود).'] },
+  { v:'v280', date:'۱۴۰۵/۰۹/۱۳ — ۰۹:۳۰', items:['تم تیره بازبینی کامل شد: صدها رنگ ثابت قدیمی (متن تیره روی زمینهٔ تیره، پنل‌ها و کادرهای سفید، حاشیه‌ها، لینک‌ها، بج‌ها، چیپ‌ها و دکمه‌های رنگی) با رنگ‌های هم‌خوان تم تیره جایگزین شد تا همه‌جا کنتراست استاندارد باشد','بازبینی در داشبورد، فایل‌ها، مشتریان (و دائمی‌ها)، مچینگ، قراردادها و زونکن، تنظیمات، منوی همه بخش‌ها، فرم‌ها و پنجره‌ها — تم روشن بدون تغییر ماند'] },
+  { v:'v279', date:'۱۴۰۵/۰۹/۱۳ — ۰۴:۰۰', items:['تنظیمات: فیلد «روبیکا» کنار اینستاگرام و تلگرام اضافه شد؛ لینک‌ها، آدرس شبکه‌ها و ایمیل چپ‌به‌راست و کامل (بدون بریدگی) نمایش داده می‌شوند','تنظیمات: نوار تب‌های بالا در موبایل شبکهٔ سه‌ستونه شد تا هیچ تبی در لبهٔ صفحه بریده نشود','تنظیمات: وضعیت انتخاب لوگو واضح و مرتب شد (دکمهٔ «انتخاب لوگو» و متن وضعیت)','مشتریان دائمی: علامت ⭐ در فرم مشتری و منوی ⋮ کارت، فیلتر سریع «⭐ مشتریان دائمی»، نشانگر روی کارت/جدول، و یادداشت کوتاه سلیقه/سوابق همکاری (روی همان رکورد لید، بدون دیتابیس جدید؛ در جست‌وجو و خلاصهٔ مچینگ هم دیده می‌شود)'] },
+  { v:'v278', date:'۱۴۰۵/۰۹/۱۳ — ۰۳:۰۰', items:['بازطراحی ظاهر مچینگ هوشمند: باکس خلاصهٔ مشتری با اطلاعات کلیدی، کارت‌های فایل مینیمال با سلسله‌مراتب تایپوگرافی (تیتر، قیمت، مشخصات، دلایل)، نشانگر درصد تطابق حلقه‌ای، بج‌ها و دکمه‌های هم‌ارتفاع و هم‌شکل و پالت رنگی ملایم (سبز برای تطابق، مرجانی برای اختلاف) — فقط ظاهر؛ منطق مچینگ تغییری نکرد'] },
+  { v:'v277', date:'۱۴۰۵/۰۹/۱۳ — ۰۲:۳۰', items:['زونکن قراردادها: نام کامل طرفین دیگر با سه‌نقطه بریده نمی‌شود (تا دو خط)، دکمه‌های «باز کردن» و حذف فاصله و چیدمان مرتب‌تری گرفتند','حذف قرارداد از زونکن: پیام تأیید حالا نام قرارداد را نشان می‌دهد و می‌گوید حذف قابل بازگشت نیست؛ دکمهٔ پیش‌فرض «انصراف» است','پنجرهٔ زونکن در دسکتاپ عریض‌تر است و تاریخ و ملک هر قرارداد کنار نام نمایش داده می‌شود؛ در موبایل فشرده و خوانا می‌ماند'] },
+  { v:'v276', date:'۱۴۰۵/۰۹/۱۳ — ۰۲:۰۰', items:['منوی «همه بخش‌های برنامه» (دکمهٔ بیشتر) بازطراحی شد: در موبایل شبکهٔ دوستونهٔ جمع‌وجور، در دسکتاپ شبکهٔ چندستونه با دسته‌بندی «عملیات روزانه»، «ابزار و تحلیل» و «مدیریت و تنظیمات»؛ هیچ بخشی حذف نشد','شمارندهٔ موارد پیگیری امروز، لیدها، فایل‌ها و قراردادها کنار آیتم‌ها نمایش داده می‌شود و بخش فعلی مشخص است','دکمهٔ «بستن» جمع‌وجور و ثابت پایین پنجره'] },
+  { v:'v275', date:'۱۴۰۵/۰۹/۱۳ — ۰۱:۰۰', items:['ورود صوتی حالا در ویرایش فایل و ویرایش مشتری هم هست (فقط فیلدهای خالی پر می‌شود و نوع/معامله/نیاز موجود تغییر نمی‌کند)','مچینگ هوشمند: امتیازدهی دقیق‌تر شد — فایل‌هایی که در متراژ، منطقه، قیمت یا نوع کاربری اختلاف چشمگیر دارند دیگر امتیاز بالا نمی‌گیرند و سقف امتیازشان محدود می‌شود','مچینگ هوشمند: کارت نتایج مرتب و فشرده شد؛ تکرار نام محله حذف شد، تیتر و نشانگر در یک ردیف مرتب قرار گرفت و ارقام یکدست فارسی شدند','مچینگ هوشمند: دکمه‌های پایین کارت کم‌ارتفاع و منظم (چهار ستون) شد تا اسکرول در موبایل سریع‌تر باشد'] },
+  { v:'v274', date:'۱۴۰۵/۰۹/۱۲ — ۲۰:۱۵', items:['ورود صوتی در فرم ثبت فایل و ثبت مشتری: «🎙 بگویید، فرم پر می‌شود» — مشخصات را بگویید (یا بنویسید)، فرم فقط در فیلدهای خالی پر می‌شود و قبل از ذخیره می‌توانید اصلاح کنید','اعداد حرفی (مثلاً «یک میلیارد و پانصد میلیون») به عدد تبدیل می‌شوند','متن گفته‌شده به یادداشت‌ها اضافه می‌شود'] },
+  { v:'v273', date:'۱۴۰۵/۰۹/۱۲ — ۱۰:۰۰', items:['مکان‌یاب جام: شناسهٔ ۲۳رقمی جام (از سند تک‌برگ) را در فرم ملک وارد کنید تا موقعیت ملک روی نقشه (بدون اینترنت) مشخص شود؛ دکمهٔ باز کردن سامانهٔ جام هم اضافه شد','جست‌وجوی آدرس روی نقشهٔ فرم ملک (نیازمند اینترنت)؛ نتیجه را انتخاب کنید و با کلیک روی نقشه دقیق‌تر کنید','شناسهٔ جام در جست‌وجو و هشدار فایل تکراری لحاظ می‌شود'] },
   { v:'v272', date:'۱۴۰۵/۰۹/۱۱ — ۲۰:۳۰', items:['متن راه تماس در پیام خوش‌آمد و کارت «سه قدم برای شروع» به «📞 پشتیبانی: …» تغییر کرد'] },
   { v:'v271', date:'۱۴۰۵/۰۹/۱۱ — ۲۰:۰۰', items:['خوش‌آمدگویی کاربر تازه: فرم کوتاه نام دفتر، نام مشاور و تلفن (در سربرگ چاپ و قرارداد استفاده می‌شود)، دکمهٔ «اول امتحان کنم» با داده نمونهٔ قابل پاک‌شدن، یادآوری پشتیبان‌گیری و راه تماس با پشتیبانی','کارت «سه قدم برای شروع» در صفحهٔ خانه: ثبت اولین فایل، اضافه‌کردن اولین مشتری (با توضیح مچینگ) و گرفتن اولین لیست PDF؛ با پیام تبریک بعد از قدم سوم و امکان بستن','برای کاربرانی که از قبل اطلاعات دارند، این کارت نمایش داده نمی‌شود'] },
   { v:'v270', date:'۱۴۰۵/۰۹/۱۱ — ۱۹:۰۰', items:['چاپ/PDF لیست فایل‌ها: نوع معامله و مبلغ‌ها از «نوع معامله» خود فایل خوانده می‌شود؛ فایل فروشی دیگر رهن و اجاره (و فایل اجاره‌ای دیگر قیمت فروش) نشان نمی‌دهد، حتی اگر مبلغ قدیمی در فایل مانده باشد'] },
@@ -4091,7 +4725,7 @@ const DEFAULT_DB = {
   predealChecks: [],
   settings: {
     brandName: '', agentName: '', agentPhone: '', officePhone: '', officeAddress: '',
-    licenseNo: '', email: '', website: '', instagram: '', telegram: '',
+    licenseNo: '', email: '', website: '', instagram: '', telegram: '', rubika: '',
     saleCommRate: 0.5, rentCommRate: 1,
     aiOnline: false, aiKey: '', aiUrl: 'https://api.openai.com/v1/chat/completions', aiModel: 'gpt-4o-mini',
     imgbbApiKey: '',
@@ -4836,6 +5470,213 @@ function setPropertyMapPoint(lat, lng){
   if(_propertyMapMarker) _propertyMapMarker.setLatLng([lat, lng]);
   else _propertyMapMarker = L.marker([lat, lng]).addTo(_propertyMapInstance);
 }
+
+// ===== ورود صوتی در فرم فایل و مشتری (تشخیص گفتار مرورگر + تجزیهٔ متن) =====
+
+// تبدیل اعداد حرفی و «عدد + میلیون/میلیارد/هزار» به عدد کامل (مخصوص ورود صوتی)
+function vcNormalize(text){
+  let t=toEnDigits(String(text||'')).replace(/٬|,/g,'');
+  const V={صفر:0,یک:1,دو:2,سه:3,چهار:4,پنج:5,شش:6,هفت:7,هشت:8,ده:10,یازده:11,دوازده:12,سیزده:13,چهارده:14,پانزده:15,شانزده:16,هفده:17,هجده:18,نوزده:19,بیست:20,سی:30,چهل:40,پنجاه:50,شصت:60,هفتاد:70,هشتاد:80,نود:90,صد:100,یکصد:100,دویست:200,سیصد:300,چهارصد:400,پانصد:500,ششصد:600,هفتصد:700,هشتصد:800,نهصد:900};
+  const W=Object.keys(V).sort((a,b)=>b.length-a.length).join('|');
+  const L='(?<![\\u0600-\\u06FF])', R='(?![\\u0600-\\u06FF])';
+  t=t.replace(new RegExp(L+'(?:'+W+')(?:\\s+و\\s+(?:'+W+'))*'+R,'g'), m=>String(m.split(/\s+و\s+/).reduce((a,w)=>a+(V[w]||0),0)));
+  const S={میلیارد:1e9,میلیون:1e6,هزار:1e3};
+  t=t.replace(/(\d+(?:\.\d+)?)\s*(میلیارد|میلیون|هزار)(?:\s*و\s*(\d+(?:\.\d+)?)\s*(میلیارد|میلیون|هزار))*/g, m=>{
+    let tot=0; const re=/(\d+(?:\.\d+)?)\s*(میلیارد|میلیون|هزار)/g; let x;
+    while((x=re.exec(m))) tot+=parseFloat(x[1])*S[x[2]];
+    return String(Math.round(tot));
+  });
+  return t;
+}
+let _vc = { rec:null, on:false, stop:false, base:'' };
+function vcBoxHTML(kind){
+  const ex = kind === 'lead'
+    ? 'مثلاً: «علی رضایی، ۰۹۱۴۱۲۳۴۵۶۷، دنبال سه‌خوابه در شهرک اندیشه، صد و بیست متر، بودجه سه میلیارد»'
+    : 'مثلاً: «آپارتمان ۱۱۰ متری، سه‌خواب، طبقه سوم، شهرک اندیشه، قیمت دو میلیارد و هشتصد میلیون، مالک آقای احمدی ۰۹۱۴…»';
+  return `<div class="vc-box" data-kind="${kind}">
+    <div class="vc-head">🎙 بگویید، فرم پر می‌شود</div>
+    <div class="vc-row"><button type="button" class="btn btn-sm btn-primary" id="vc_btn" onclick="vcToggle()">🎙 شروع گفتن</button><span class="f-hint" id="vc_st">واضح و شمرده بگویید. صدا برای تبدیل به متن به سرویس مرورگر فرستاده می‌شود.</span></div>
+    <textarea id="vc_text" rows="2" placeholder="${ex}"></textarea>
+    <div class="vc-row"><button type="button" class="btn btn-sm btn-gold" onclick="vcApply('${kind}')">✨ پر کردن فرم</button><span class="f-hint">فقط فیلدهای خالی پر می‌شوند؛ بعد از پر شدن حتماً مبلغ و متراژ را نگاه کنید.</span></div>
+    <div id="vc_res" class="vc-res"></div>
+  </div>`;
+}
+function vcToggle(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const btn=$('vc_btn'), st=$('vc_st'), ta=$('vc_text');
+  if(!SR){ if(st) st.textContent='مرورگر از تشخیص گفتار پشتیبانی نمی‌کند؛ می‌توانید از میکروفون صفحه‌کلید گوشی استفاده کنید یا متن را تایپ کنید.'; return; }
+  if(window.isSecureContext===false){ if(st) st.textContent='برای میکروفون، صفحه باید با HTTPS باز شود.'; return; }
+  if(_vc.on){ _vc.stop=true; try{_vc.rec.stop();}catch(e){} return; }
+  _vc.stop=false; _vc.base = ta && ta.value.trim() ? ta.value.trim()+' ' : '';
+  const rec=new SR(); _vc.rec=rec; rec.lang='fa-IR'; rec.continuous=true; rec.interimResults=true;
+  rec.onstart=()=>{ _vc.on=true; if(btn){btn.textContent='⏹ توقف'; btn.classList.add('listening');} if(st) st.textContent='در حال شنیدن…'; };
+  rec.onresult=e=>{
+    let fin='', interim='';
+    for(let i=0;i<e.results.length;i++){ const t=e.results[i][0].transcript; if(e.results[i].isFinal) fin+=t+' '; else interim+=t; }
+    if(ta) ta.value=(_vc.base+vcNormalize(fin.trim())+(interim?' '+interim:'')).trim();
+  };
+  rec.onerror=e=>{ if(st) st.textContent = e.error==='not-allowed' ? 'دسترسی به میکروفون رد شد؛ از تنظیمات مرورگر اجازه بدهید.' : e.error==='no-speech' ? 'صدایی شنیده نشد.' : e.error==='network' ? 'اینترنت لازم است (تشخیص گفتار آنلاین است).' : 'خطای صوتی: '+e.error; if(e.error==='not-allowed'||e.error==='network') _vc.stop=true; };
+  rec.onend=()=>{
+    if(!_vc.stop && $('vc_text')){ try{ _vc.base=($('vc_text').value.trim()+' '); rec.start(); return; }catch(e){} }
+    _vc.on=false; const b=$('vc_btn'); if(b){b.textContent='🎙 شروع گفتن'; b.classList.remove('listening');}
+    const s2=$('vc_st'); if(s2 && /در حال شنیدن/.test(s2.textContent)) s2.textContent='متن را بررسی کنید، سپس «پر کردن فرم» را بزنید.';
+  };
+  try{ rec.start(); }catch(e){ if(st) st.textContent='شروع میکروفون ممکن نشد.'; }
+}
+function vcStopIfOpen(){ if(_vc.on){ _vc.stop=true; try{_vc.rec.stop();}catch(e){} } }
+function vcSet(id, val, filled, skipped, label, opt){
+  const el=$(id); if(!el || val===undefined || val===null || val==='') return;
+  const cur=String(el.value||'').trim();
+  if(cur && !(opt&&opt.force)){ if(cur!==String(val)) skipped.push(label); return; }
+  el.value=val;
+  try{ el.dispatchEvent(new Event('input',{bubbles:true})); el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+  el.classList.add('vc-filled'); filled.push(label);
+}
+function vcMoneyFromText(t, labels){ try{ const v=extractMoneySmart(t, labels); return v && v>=1e5 ? v : null; }catch(e){ return null; } }
+function vcPhone(t){ const m=toEnDigits(t).replace(/[\s\-]/g,'').match(/(?:\+98|0098|0)?(9\d{9})/); return m ? '0'+m[1] : ''; }
+function vcMatchHood(name){
+  const n=String(name||'').trim(); if(!n) return null;
+  const regs=DB.atlasRegions||[];
+  return regs.find(r=>r.name===n) || regs.find(r=>n.includes(r.name)||r.name.includes(n)) || null;
+}
+function vcApply(kind){
+  vcStopIfOpen();
+  const ta=$('vc_text'), box=$('vc_res'); if(!ta||!box) return;
+  const raw=ta.value.trim();
+  if(raw.length<4){ box.textContent='ابتدا مشخصات را بگویید یا بنویسید.'; return; }
+  const t=vcNormalize(raw);
+  let e={}; try{ e=parseAdText(t)||{}; }catch(err){ try{ e=parseAdTextLegacy(t)||{}; }catch(e2){ e={}; } }
+  const filled=[], skipped=[];
+  const phone=vcPhone(t);
+  if(kind==='property'){
+    if(e.type && $('f_type')){ vcSet('f_type', e.type, filled, skipped, 'نوع ملک', {force:!editProp}); try{ $('f_type').dispatchEvent(new Event('change',{bubbles:true})); }catch(x){} }
+    let deal=e.dealType; if(!deal){ if(/رهن|اجاره|ودیعه/.test(t)) deal='rent'; else if(/فروش|قیمت|بفروش/.test(t)) deal='sale'; }
+    if(deal && $('f_dealType') && !$('f_title').value.trim()){ $('f_dealType').value = deal==='rent' ? 'rent' : 'sale'; try{pfRefresh();}catch(x){} filled.push('نوع معامله'); }
+    vcSet('f_area', e.area, filled, skipped, 'متراژ');
+    vcSet('f_beds', e.beds, filled, skipped, 'خواب');
+    vcSet('f_floor', e.floor, filled, skipped, 'طبقه');
+    const dl=$('f_dealType') ? $('f_dealType').value : (deal||'sale');
+    if(dl==='rent'){
+      vcSet('f_deposit', vcMoneyFromText(t,['رهن','ودیعه']) || (e.deposit>=1e6?e.deposit:null), filled, skipped, 'رهن');
+      vcSet('f_priceRent', vcMoneyFromText(t,['اجاره']) || (e.priceRent>=1e5?e.priceRent:null), filled, skipped, 'اجاره');
+    } else {
+      vcSet('f_priceSale', vcMoneyFromText(t,['قیمت','فروش','مبلغ']) || (e.priceSale>=1e7?e.priceSale:null), filled, skipped, 'قیمت');
+    }
+    if(phone) vcSet('f_ownerPhone', phone, filled, skipped, 'شمارهٔ مالک');
+    const nm=(t.match(/(?:مالک|صاحب\s*ملک|صاحبش)\s*(?:آقای|خانم|جناب|دکتر|مهندس)?\s*([؀-ۿ]{2,}(?:\s[؀-ۿ]{2,})?)/)||[])[1];
+    if(nm && !/^(?:هست|است|میگه|می‌گه|شماره|تلفن|قیمت)/.test(nm)) vcSet('f_ownerName', nm.replace(/\s+(?:شماره|تلفن|قیمت|هست|است|میگه)$/,''), filled, skipped, 'نام مالک');
+    const hoodName = e.neighborhood || '';
+    const hood = vcMatchHood(hoodName) || (DB.atlasRegions||[]).find(r=>t.includes(r.name));
+    if(hood && $('f_atlasRegionId') && !$('f_atlasRegionId').value){ try{ hoodPick(hood.id); filled.push('محله'); }catch(x){} }
+    else if(hoodName && !hood) skipped.push('محله («'+hoodName+'» در لیست محله‌ها نیست)');
+    if(e.streetName) vcSet('f_street', e.streetName, filled, skipped, 'خیابان');
+    if($('f_title') && !$('f_title').value.trim()){
+      const tl=(typeof typeLabel==='function' && ($('f_type')?.value)) ? typeLabel($('f_type').value) : 'ملک';
+      const hn = hood ? hood.name : hoodName;
+      $('f_title').value=[tl, $('f_area')?.value ? faNum(clean($('f_area').value))+' متری' : '', hn].filter(Boolean).join(' ');
+      $('f_title').classList.add('vc-filled'); filled.push('عنوان');
+    }
+    vcAppendNotes('f_notes', raw);
+  } else {
+    // مشتری
+    const need = /فروش\s*(?:ملک|خانه|آپارتمان)?\s*(?:خود|م)|می\s*[‌ ]?خوام\s*بفروش|بفروشم|فروشنده/.test(t) ? 'sell' : /رهن|اجاره|ودیعه|مستاجر/.test(t) ? 'rent' : /خرید|بخرم|خریدار|می\s*[‌ ]?خره/.test(t) ? 'buy' : '';
+    if(need && !editLead && $('f_need') && typeof lfSetNeed==='function'){ lfSetNeed(need); filled.push('نوع نیاز'); }
+    const curNeed=$('f_need') ? $('f_need').value : 'buy';
+    if(phone) vcSet('f_phone', phone, filled, skipped, 'تلفن');
+    const nm=(t.match(/(?:اسمش|اسم\s*ش|اسم|نامش|نام|آقای|خانم)\s*(?:ایشون|ش)?\s*(?:آقای|خانم)?\s*([؀-ۿ]{2,}(?:\s[؀-ۿ]{2,})?)/)||[])[1];
+    const stop=/^(?:دنبال|میخواد|می‌خواد|شماره|تلفن|بودجه|خرید|اجاره|رهن|به|برای|یک|سه|دو)\b/;
+    if(nm && !stop.test(nm)) vcSet('f_name', nm.split(/\s+/).filter(w=>!stop.test(w)).join(' '), filled, skipped, 'نام');
+    if(curNeed==='rent'){
+      vcSet('f_budget', vcMoneyFromText(t,['رهن','ودیعه']), filled, skipped, 'رهن');
+      vcSet('f_rentBudget', vcMoneyFromText(t,['اجاره']), filled, skipped, 'اجاره');
+    } else {
+      vcSet('f_budget', vcMoneyFromText(t,['بودجه','سقف','تا','قیمت']) || (e.priceSale>=1e7?e.priceSale:null), filled, skipped, curNeed==='sell'?'قیمت مدنظر':'بودجه');
+    }
+    vcSet('f_sq', e.area, filled, skipped, 'متراژ');
+    const b=$('f_beds'); if(b && e.beds && !b.value && [...b.options].some(o=>o.value==String(e.beds))){ b.value=String(e.beds); b.classList.add('vc-filled'); filled.push('خواب'); }
+    const hoodName=e.neighborhood || ((DB.atlasRegions||[]).find(r=>t.includes(r.name))||{}).name || '';
+    vcSet('f_neighborhood', hoodName, filled, skipped, 'محله');
+    if(e.type && $('f_wantType')){ const w=$('f_wantType'); if(!w.value && [...w.options].some(o=>o.value===e.type)){ w.value=e.type; w.classList.add('vc-filled'); filled.push('نوع ملک'); } }
+    ['parking:پارکینگ','elevator:آسانسور','storage:انباری','balcony:تراس'].forEach(x=>{ const [k,l]=x.split(':'); const c=$('f_'+k); if(c && !c.checked && new RegExp(l).test(t)){ c.checked=true; filled.push(l); } });
+    if(/وام/.test(t) && $('f_wantLoan') && !$('f_wantLoan').checked){ $('f_wantLoan').checked=true; try{$('f_wantLoan').dispatchEvent(new Event('change'));}catch(x){} filled.push('وام آماده'); }
+    vcAppendNotes('f_notes', raw);
+  }
+  box.innerHTML = (filled.length ? '✅ پر شد: '+esc(filled.join('، ')) : '⚠️ چیزی برای پر کردن پیدا نشد؛ جمله را کامل‌تر یا با عدد بگویید.')
+    + (skipped.length ? '<br>⏭ پر نشد (قبلاً مقدار داشت یا شناخته نشد): '+esc(skipped.join('، ')) : '');
+  if(filled.length) toast('✅ فرم پر شد — لطفاً مقادیر را بررسی کنید');
+}
+function vcAppendNotes(id, raw){
+  const n=$(id); if(!n) return;
+  if(n.value.includes(raw)) return;
+  n.value=(n.value.trim()? n.value.trim()+'\n':'')+'🎙 '+raw;
+}
+
+// ===== مکان‌یاب جام: تبدیل شناسهٔ ۲۳رقمی (UTM) به مختصات =====
+function jamParse(raw){
+  const d = toEnDigits(String(raw||'')).replace(/[^0-9]/g,'');
+  if(!d) return {empty:true};
+  if(d.length!==23) return {err:'شناسهٔ جام باید ۲۳ رقم باشد (الان '+faNum(d.length)+' رقم است).'};
+  const E = parseInt(d.slice(0,6),10), N = parseInt(d.slice(6,13),10), zone = parseInt(d.slice(13,15),10);
+  if(zone<38 || zone>41) return {err:'کد منطقه ('+faNum(zone)+') بین ۳۸ تا ۴۱ نیست؛ شناسه را دوباره بررسی کنید.'};
+  const a=6378137, f=1/298.257223563, k0=0.9996, e2=f*(2-f), ep2=e2/(1-e2);
+  const x=E-500000, M=N/k0;
+  const mu=M/(a*(1-e2/4-3*e2*e2/64-5*e2*e2*e2/256));
+  const e1=(1-Math.sqrt(1-e2))/(1+Math.sqrt(1-e2));
+  const phi1=mu+(3*e1/2-27*Math.pow(e1,3)/32)*Math.sin(2*mu)+(21*e1*e1/16-55*Math.pow(e1,4)/32)*Math.sin(4*mu)+(151*Math.pow(e1,3)/96)*Math.sin(6*mu)+(1097*Math.pow(e1,4)/512)*Math.sin(8*mu);
+  const sn=Math.sin(phi1), cs=Math.cos(phi1), tn=Math.tan(phi1);
+  const N1=a/Math.sqrt(1-e2*sn*sn), T1=tn*tn, C1=ep2*cs*cs, R1=a*(1-e2)/Math.pow(1-e2*sn*sn,1.5), D=x/(N1*k0);
+  const lat=phi1-(N1*tn/R1)*(D*D/2-(5+3*T1+10*C1-4*C1*C1-9*ep2)*Math.pow(D,4)/24+(61+90*T1+298*C1+45*T1*T1-252*ep2-3*C1*C1)*Math.pow(D,6)/720);
+  const lon0=((zone-1)*6-180+3)*Math.PI/180;
+  const lon=lon0+(D-(1+2*T1+C1)*Math.pow(D,3)/6+(5-2*C1+28*T1-3*C1*C1+8*ep2+24*T1*T1)*Math.pow(D,5)/120)/cs;
+  const la=lat*180/Math.PI, lo=lon*180/Math.PI;
+  if(!(la>24 && la<41 && lo>43 && lo<64)) return {err:'این شناسه خارج از محدودهٔ ایران است؛ ارقام را بررسی کنید.'};
+  return {lat:+la.toFixed(6), lng:+lo.toFixed(6), code:d};
+}
+function jamLive(){
+  const el=$('f_jamCode'), st=$('jamStatus'); if(!el||!st) return;
+  const r=jamParse(el.value);
+  st.style.color = r.err ? 'var(--danger,#c0392b)' : '';
+  st.textContent = r.empty ? 'بدون اینترنت هم کار می‌کند. اگر کدی ندارید خالی بگذارید.' : (r.err || '✓ شناسه معتبر است؛ «نمایش روی نقشه» را بزنید.');
+}
+function jamApply(){
+  const el=$('f_jamCode'), st=$('jamStatus'); if(!el) return;
+  const r=jamParse(el.value);
+  if(r.empty){ toast('ابتدا شناسهٔ جام را وارد کنید', true); return; }
+  if(r.err){ if(st){st.style.color='var(--danger,#c0392b)'; st.textContent=r.err;} toast(r.err, true); return; }
+  setPropertyMapPoint(r.lat, r.lng);
+  if(_propertyMapInstance) _propertyMapInstance.setView([r.lat, r.lng], 18);
+  if(st){ st.style.color=''; st.textContent='📍 موقعیت روی نقشه ثبت شد. اگر مکان درست نیست، شناسه را بررسی یا روی نقشه کلیک کنید.'; }
+  toast('📍 موقعیت از روی شناسهٔ جام ثبت شد');
+}
+// ===== جست‌وجوی آدرس (آنلاین، Nominatim/OSM) =====
+let _addrBusy = false;
+async function addrSearch(){
+  const q = ($('f_addrQ')?.value||'').trim(), box=$('addrResults');
+  if(!box) return;
+  if(q.length<3){ toast('آدرس را کامل‌تر بنویسید', true); return; }
+  if(_addrBusy) return;
+  if(navigator.onLine===false){ box.innerHTML='<div class="f-hint">اینترنت وصل نیست. این بخش فقط آنلاین کار می‌کند؛ از شناسهٔ جام یا کلیک روی نقشه استفاده کنید.</div>'; return; }
+  _addrBusy=true; box.innerHTML='<div class="f-hint">در حال جست‌وجو…</div>';
+  try{
+    const url='https://nominatim.openstreetmap.org/search?format=json&limit=6&accept-language=fa&countrycodes=ir&viewbox=45.9,38.3,46.6,37.8&q='+encodeURIComponent(q);
+    const ctl=new AbortController(); const tm=setTimeout(()=>ctl.abort(),10000);
+    const res=await fetch(url,{signal:ctl.signal}); clearTimeout(tm);
+    if(!res.ok) throw new Error('http '+res.status);
+    const arr=await res.json();
+    if(!arr.length){ box.innerHTML='<div class="f-hint">نتیجه‌ای پیدا نشد. آدرس را ساده‌تر بنویسید (مثلاً فقط نام محله یا خیابان) یا روی نقشه کلیک کنید.</div>'; return; }
+    window._addrRes=arr;
+    box.innerHTML='<div class="addr-list">'+arr.map((r,i)=>`<button type="button" class="addr-item" onclick="addrPick(${i})">${esc(r.display_name)}</button>`).join('')+'</div><div class="f-hint">نتیجه را انتخاب کنید؛ سپس با کلیک روی نقشه دقیق‌تر کنید. دقت آدرس‌های فارسی در این سرویس متوسط است.</div>';
+  }catch(e){
+    box.innerHTML='<div class="f-hint">اتصال به سرویس جست‌وجو برقرار نشد. اینترنت را بررسی کنید یا از شناسهٔ جام / کلیک روی نقشه استفاده کنید.</div>';
+  }finally{ _addrBusy=false; }
+}
+function addrPick(i){
+  const r=(window._addrRes||[])[i]; if(!r) return;
+  const la=parseFloat(r.lat), lo=parseFloat(r.lon);
+  setPropertyMapPoint(la,lo);
+  if(_propertyMapInstance) _propertyMapInstance.setView([la,lo],17);
+  const box=$('addrResults'); if(box) box.innerHTML='<div class="f-hint">📍 موقعیت ثبت شد. در صورت نیاز روی نقشه کلیک کنید تا دقیق‌تر شود.</div>';
+}
 function getCurrentLocationForProperty(){
   if(!navigator.geolocation){ toast('مرورگر شما از موقعیت‌یابی پشتیبانی نمی‌کند', true); return; }
   if(window.isSecureContext === false){
@@ -5015,7 +5856,7 @@ function openModal(html, wide){
   $('modalContent').classList.toggle('wide', !!wide);
   $('modalBg').classList.add('show');
 }
-function closeModal(){ $('modalBg').classList.remove('show'); }
+function closeModal(){ try{ if(typeof vcStopIfOpen==='function') vcStopIfOpen(); }catch(e){} $('modalBg').classList.remove('show'); }
 // ---------- Bottom Sheet عمومی (برای منوهای عملیات سریع) ----------
 // items: [{ic, label, onclick, danger}]
 function openBottomSheet(title, items){
@@ -5151,7 +5992,7 @@ function globalHeaderSearch(q){
   q = (q||'').trim();
   if(!q){ box.classList.remove('show'); box.innerHTML=''; return; }
   let props=[], leads=[];
-  try{ props = fuzzySearch(q, (DB.properties||[]).filter(p=>!p.archived && p.status!=='archived'), ['title','codeFile','region','neighborhood','ownerName','ownerPhone','address']).slice(0,5); }catch(e){}
+  try{ props = fuzzySearch(q, (DB.properties||[]).filter(p=>!p.archived && p.status!=='archived'), ['title','codeFile','region','neighborhood','ownerName','ownerPhone','address','jamCode']).slice(0,5); }catch(e){}
   try{ leads = fuzzySearch(q, (DB.leads||[]).filter(l=>!l.archived), ['name','phone','region','neighborhood']).slice(0,5); }catch(e){}
   let html='';
   if(props.length) html += '<div style="font-size:10px;color:var(--muted);padding:4px 8px;font-weight:800">🏘 فایل‌ها</div>' + props.map(p=>`<button type="button" class="gsr-item" onclick="closeGlobalSearch();openProperty360(${p.id})"><b>${esc(p.title||'بدون عنوان')}</b><small>${p.codeFile?esc(p.codeFile)+' — ':''}${esc(p.neighborhood||p.region||'')}</small></button>`).join('');
@@ -6273,6 +7114,7 @@ function openLeadForm(id, mode){
       <button class="btn btn-sm ${isQuick?'':'btn-ghost'}" onclick="openLeadForm(null,'quick')">⚡ ثبت سریع</button>
       <button class="btn btn-sm ${isQuick?'btn-ghost':''}" onclick="openLeadForm(null,'full')">📋 ثبت کامل</button>
     </div>` : ''}
+    ${vcBoxHTML('lead')}
     <div class="f-grid lf-grid ${isQuick ? 'lf-quick' : ''}">
       <div class="full lf-sec">👤 مشخصات مشتری</div>
       <div><label class="f-label">نام و نام خانوادگی *</label><input id="f_name" value="${esc(l.name)}" placeholder="مثال: علی محمدی"></div>
@@ -6307,6 +7149,8 @@ function openLeadForm(id, mode){
       ${amenities}
       ${fullTail}` : ''}
       <div class="full"><label class="f-label">${isQuick ? 'توضیح کوتاه' : 'یادداشت‌ها و توضیحات'}</label><textarea id="f_notes" ${isQuick ? 'rows="2" placeholder="مثلاً: زنگ زد، دنبال ۲ خواب نزدیک پارک"' : ''}>${esc(l.notes || '')}</textarea></div>
+      <div class="full lf-reg"><label class="check-line"><input type="checkbox" id="f_isRegular" ${l.isRegular?'checked':''} onchange="regFormToggle(this.checked)"> ⭐ مشتری دائمی</label>
+        <div id="f_regularNoteBox" style="${l.isRegular?'':'display:none'}"><input id="f_regularNote" maxlength="200" value="${esc(l.regularNote||'')}" placeholder="سلیقه یا سوابق همکاری — مثلاً: همیشه طبقه اول، دو معامله با ما"></div></div>
     </div>
     ${isQuick ? `<p style="font-size:11.5px;color:var(--muted);margin-top:10px">💡 بعداً با «ثبت کامل» یا دکمهٔ «تکمیل اطلاعات» روی این لید، متراژ، امکانات و تاریخ‌ها را کامل کنید. تاریخ ثبت خودکار امروز است.</p>` : ''}
     <div class="btn-row" style="margin-top:12px">
@@ -6370,6 +7214,8 @@ async function saveLead(){
     lastContact: $('f_lastContact') ? (getJDate('f_lastContact') || '') : (old?.lastContact || ''),
     followup: $('f_followup') ? (getJDate('f_followup') || '') : (old?.followup || ''),
     notes: $('f_notes').value.trim(),
+    isRegular: $('f_isRegular') ? $('f_isRegular').checked : !!old?.isRegular,
+    regularNote: $('f_isRegular') ? ($('f_isRegular').checked ? ($('f_regularNote')?.value.trim() || '').slice(0,200) : '') : (old?.regularNote || ''),
     source: old?.source || formPrefill.source || 'manual', sourceUrl: old?.sourceUrl || formPrefill.sourceUrl || '', sourceText: old?.sourceText || formPrefill.sourceText || '',
     extractionMetadata: old?.extractionMetadata || formPrefill.extractionMetadata || formPrefill.pipeline || null, pipeline: old?.pipeline || formPrefill.pipeline || null,
     currency: old?.currency || formPrefill.currency || 'TOMAN', features: formPrefill.features || old?.features || [],
@@ -6421,6 +7267,29 @@ async function saveLead(){
 }
 function deleteLead(id){ archiveCustomer(id); }
 // منوی عملیات سریع مشتری/لید (Bottom Sheet)
+
+// ===== مشتریان دائمی: روی همان رکورد لید (isRegular / regularNote)، بدون دیتابیس جدا =====
+function openRegularNote(id){
+  const l = DB.leads.find(x => x.id === id); if(!l) return;
+  openModal(`<h3>⭐ مشتری دائمی — ${esc(l.name||'')}</h3>
+    <p class="f-hint" style="margin:0 0 8px">مشتری‌هایی که با شما سابقهٔ همکاری دارند یا مرتب سراغتان می‌آیند را علامت بزنید تا با فیلتر «⭐ مشتریان دائمی» سریع پیدا شوند.</p>
+    <label class="check-line"><input type="checkbox" id="rg_on" ${l.isRegular?'checked':''}> ⭐ این مشتری، دائمی است</label>
+    <label class="f-label" style="margin-top:10px">یادداشت کوتاه سلیقه / سوابق همکاری</label>
+    <textarea id="rg_note" rows="3" maxlength="200" placeholder="مثلاً: آپارتمان نوساز، طبقه اول؛ دو معامله با ما داشته">${esc(l.regularNote||'')}</textarea>
+    <div class="f-hint"><span id="rg_cnt">${faNum((l.regularNote||'').length)}</span> / ${faNum(200)}</div>
+    <div class="btn-row" style="margin-top:12px"><button class="btn" onclick="saveRegularNote(${id})">💾 ذخیره</button><button class="btn btn-ghost" onclick="closeModal()">انصراف</button></div>`);
+  const ta=$('rg_note'); if(ta) ta.addEventListener('input',()=>{ const c=$('rg_cnt'); if(c) c.textContent=faNum(ta.value.length); });
+}
+function saveRegularNote(id){
+  const l = DB.leads.find(x => x.id === id); if(!l) return;
+  l.isRegular = !!$('rg_on').checked;
+  l.regularNote = l.isRegular ? $('rg_note').value.trim().slice(0,200) : '';
+  if(!l.isRegular) delete l.regularNote;
+  saveDB(); closeModal(); renderLeads(true);
+  try{ if(typeof renderDashboard==='function') renderDashboard(); }catch(e){}
+  toast(l.isRegular ? '⭐ به مشتریان دائمی اضافه شد' : 'از مشتریان دائمی برداشته شد');
+}
+function regFormToggle(on){ const b=$('f_regularNoteBox'); if(b) b.style.display = on ? '' : 'none'; }
 function openLeadActionsSheet(id){
   const l = DB.leads.find(x=>x.id===id); if(!l) return;
   const items = [{ ic:'✏️', label:'ویرایش مشتری', onclick:`openLeadForm(${id})` }];
@@ -6429,6 +7298,7 @@ function openLeadActionsSheet(id){
     items.push({ ic:'💬', label:'واتساپ', onclick:`waPhone('${esc(l.phone)}')` });
   }
   items.push(
+    { ic:'⭐', label: l.isRegular ? 'مشتری دائمی — یادداشت / برداشتن' : 'علامت‌گذاری «مشتری دائمی»', onclick:`openRegularNote(${id})` },
     { ic:'📅', label:'ثبت پیگیری', onclick:`v9OpenTaskFormForLead(${id})` },
     { ic:'🤝', label:'ایجاد مذاکره', onclick:`openNegotiationForm(null,${id})` },
     { ic:'🎯', label:'مشاهده فایل‌های مناسب', onclick:`switchTab('matching')` },
@@ -6532,7 +7402,7 @@ function resetLeadFilterSheet(){
   leadAdv = { hood:'', minBudget:null, maxBudget:null, follow:'', cust:'' };
   closeModal(); renderLeads();
 }
-let leadQuickFilters = { overdue:false, today:false, readyMatch:false, archived:false };
+let leadQuickFilters = { overdue:false, today:false, readyMatch:false, archived:false, regular:false };
 function toggleLeadQuickFilter(key){
   leadQuickFilters[key] = !leadQuickFilters[key];
   const btn = document.querySelector(`#leadQuickFilters .qf-btn[data-qf="${key}"]`);
@@ -6600,7 +7470,7 @@ function renderLeadCards(list){
         <div class="lcard-avatar">${esc(initial)}</div>
         <div class="lcard-id">
           <div class="lname">${esc(l.name||'بدون نام')}</div>
-          <div class="ltype">${l.custType?(custTypeL[l.custType]||''):''}${l.phone?`<span dir="ltr" class="lph">${esc(l.phone)}</span>`:''}</div>
+          <div class="ltype">${l.isRegular ? '<span class="reg-pill" title="مشتری دائمی">⭐ دائمی</span>' : ''}${l.custType?(custTypeL[l.custType]||''):''}${l.phone?`<span dir="ltr" class="lph">${esc(l.phone)}</span>`:''}</div>
         </div>
         <span class="badge ${PRIO_CLASS[l.priority]||'badge-navy'}">${prioLabel(l.priority)}</span>
         <button type="button" class="lcard-menu" onclick="event.stopPropagation();openLeadActionsSheet(${l.id})">⋮</button>
@@ -6608,6 +7478,7 @@ function renderLeadCards(list){
       <div class="lcard-body">
         <div class="lcard-meta">${meta.join('<i></i>')}</div>
         ${l.budget?`<div class="lcard-budget">${budgetLabel(l)} <small>تومان</small></div>`:''}
+        ${(l.isRegular && l.regularNote) ? `<div class="reg-note">📝 ${esc(l.regularNote)}</div>` : ''}
         ${amenityIcons(l)}
         ${matchCount ? `<div class="lcard-match" onclick="event.stopPropagation();switchTab('matching')">🎯 ${faNum(matchCount)} فایل مناسب</div>` : ''}
         <div class="lcard-next">${leadNextStepChip(l)}</div>
@@ -6640,6 +7511,7 @@ function renderLeads(keepPage){
   const tbody = $('leadsTable') ? $('leadsTable').querySelector('tbody') : null;
   if(!tbody) return;
   renderLeadStatusChips();
+  { const rc = DB.leads.filter(l => l.isRegular && !l.archived).length, el = $('leadRegCnt'); if(el) el.textContent = rc ? ' ' + faNum(rc) : ''; }
   const q = ($('leadSearch')?.value || '').toLowerCase();
   const fPrio = $('leadFilter')?.value || '';
   const fNeed = $('leadNeedFilter')?.value || '';
@@ -6649,6 +7521,7 @@ function renderLeads(keepPage){
   if(!leadQuickFilters.archived){
     if(leadQuickFilters.overdue) list = list.filter(l => l.priority !== 'closed' && l.followup && daysDiff(l.followup) < 0);
     if(leadQuickFilters.today) list = list.filter(l => l.priority !== 'closed' && l.followup && daysDiff(l.followup) === 0);
+    if(leadQuickFilters.regular) list = list.filter(l => l.isRegular);
     if(leadQuickFilters.readyMatch) list = list.filter(l => l.priority !== 'closed' && ['buy','rent','deposit'].includes(l.need) && leadMatchCount(l, 70) > 0);
   }
   if(leadAdv.hood){ const h = toEnDigits(leadAdv.hood).toLowerCase(); list = list.filter(l => (toEnDigits(String(l.neighborhood||'')+' '+String(l.area||''))).toLowerCase().includes(h)); }
@@ -6664,7 +7537,7 @@ function renderLeads(keepPage){
     });
   }
   { const c = leadAdvCount(), el = $('leadAdvCnt'), b = $('leadAdvBtn'); if(el) el.textContent = c ? ' (' + faNum(c) + ')' : ''; if(b) b.classList.toggle('active', c > 0); }
-  if(q) list = fuzzySearch(q, list, ['name','phone','neighborhood','notes']);
+  if(q) list = fuzzySearch(q, list, ['name','phone','neighborhood','notes','regularNote']);
   $('leadCount').textContent = faNum(list.length);
   list = list.sort((a,b) => (b.created||0) - (a.created||0));
   const totalPages = Math.max(1, Math.ceil(list.length / LEAD_PAGE_SIZE));
@@ -6686,7 +7559,7 @@ function renderLeads(keepPage){
     const due = l.followup ? daysDiff(l.followup) : null;
     const fdBadge = due !== null && l.priority !== 'closed' ? (due < 0 ? ' <span class="badge badge-returned">عقب افتاده</span>' : due === 0 ? ' <span class="badge badge-pending">امروز</span>' : '') : '';
     return `<tr class="lead-p-${esc(l.priority||'none')}">
-      <td data-label="نام مشتری"><span class="lead-av">${esc(String(l.name||'؟').trim().charAt(0)||'؟')}</span><span class="lead-nm"><strong>${esc(l.name)}</strong>${l.custType ? `<br><small style="color:var(--muted)">${({buyer:'خریدار',seller:'فروشنده',tenant:'مستأجر',landlord:'موجر',investor:'سرمایه‌گذار'})[l.custType]||''}</small>` : ''}</span></td>
+      <td data-label="نام مشتری"><span class="lead-av">${esc(String(l.name||'؟').trim().charAt(0)||'؟')}</span><span class="lead-nm"><strong>${esc(l.name)}</strong>${l.isRegular ? '<span class="reg-pill" title="مشتری دائمی">⭐ دائمی</span>' : ''}${(l.isRegular && l.regularNote) ? `<br><small class="reg-note-s">📝 ${esc(l.regularNote)}</small>` : ''}${l.custType ? `<br><small style="color:var(--muted)">${({buyer:'خریدار',seller:'فروشنده',tenant:'مستأجر',landlord:'موجر',investor:'سرمایه‌گذار'})[l.custType]||''}</small>` : ''}</span></td>
       <td data-label="تلفن / تماس">${l.phone ? `<span dir="ltr">${esc(l.phone)}</span><br><small>
         <a href="#" onclick="callPhone('${esc(l.phone)}');return false" style="color:var(--blue-600)">📞 تماس</a>
         <a href="#" onclick="waPhone('${esc(l.phone)}');return false" style="color:#128c4b">💬 واتساپ</a>
@@ -7147,6 +8020,23 @@ function openPropertyForm(id, prefill, mode){
         <div id="propertyMap" style="height:250px;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:var(--bg)"></div>
         <div class="f-hint">روی نقشه کلیک کنید تا موقعیت ملک ثبت شود.</div>
         <button type="button" class="btn btn-sm btn-secondary" style="margin-top:6px" onclick="getCurrentLocationForProperty()">📍 دریافت موقعیت فعلی</button>
+        <div class="jam-box">
+          <label class="f-label">🧭 شناسهٔ جام (۲۳ رقمی سند تک‌برگ)</label>
+          <div class="jam-row">
+            <input class="f-input" id="f_jamCode" inputmode="numeric" dir="ltr" maxlength="40" placeholder="۲۳ رقم" value="${esc(p.jamCode||'')}" oninput="jamLive()">
+            <button type="button" class="btn btn-sm btn-primary" onclick="jamApply()">نمایش روی نقشه</button>
+            <a class="btn btn-sm btn-secondary" href="https://geoplaner.com" target="_blank" rel="noopener">🔗 سامانه جام</a>
+          </div>
+          <div class="f-hint" id="jamStatus">بدون اینترنت هم کار می‌کند. اگر کدی ندارید خالی بگذارید.</div>
+        </div>
+        <div class="jam-box">
+          <label class="f-label">🔎 جست‌وجوی آدرس روی نقشه (آنلاین)</label>
+          <div class="jam-row">
+            <input class="f-input" id="f_addrQ" placeholder="مثلاً: تبریز شهرک اندیشه فاز ۲" onkeydown="if(event.key==='Enter'){event.preventDefault();addrSearch();}">
+            <button type="button" class="btn btn-sm btn-secondary" onclick="addrSearch()">جست‌وجو</button>
+          </div>
+          <div id="addrResults"></div>
+        </div>
         <input type="hidden" id="f_lat" value="${esc(p.lat||'')}">
         <input type="hidden" id="f_lng" value="${esc(p.lng||'')}">
       </div>
@@ -7161,6 +8051,7 @@ function openPropertyForm(id, prefill, mode){
       <button class="btn btn-sm ${isQuick?'':'btn-ghost'}" onclick="openPropertyForm(null,${JSON.stringify(prefill||null)},'quick')">⚡ ثبت سریع</button>
       <button class="btn btn-sm ${isQuick?'btn-ghost':''}" onclick="openPropertyForm(null,${JSON.stringify(prefill||null)},'full')">📋 ثبت کامل</button>
     </div>` : ''}
+    ${vcBoxHTML('property')}
     <div id="pfRoot">
     <div class="pf-bar"><div class="pf-bar-top"><b id="pfBarTxt"></b></div><div class="pf-track"><i id="pfFill"></i></div><div id="pfMissing" class="pf-missing"></div></div>
     <input type="hidden" id="f_leadId" value="${esc(p.leadId || '')}">
@@ -7560,6 +8451,7 @@ async function saveProperty(){
     tour360: $('f_tour360') ? $('f_tour360').value.trim() : (old?.tour360 || ''),
     notes: $('f_notes').value.trim(),
     photos: editPropPhotos.slice(),
+    jamCode: $('f_jamCode') ? toEnDigits($('f_jamCode').value).replace(/[^0-9]/g,'') : (old?.jamCode || ''),
     lat: $('f_lat') && $('f_lat').value ? parseFloat($('f_lat').value) : (old?.lat ?? null),
     lng: $('f_lng') && $('f_lng').value ? parseFloat($('f_lng').value) : (old?.lng ?? null),
     created: editProp ? (old?.created || nowId()) : nowId(),
@@ -7577,6 +8469,12 @@ async function saveProperty(){
   // بررسی فایل تکراری: فقط برای فایل تازه (نه ویرایش) — همان موتور امتیازدهی شباهت که برای
   // تشخیص تکراری‌بودن آگهی‌های استخراج‌شده استفاده می‌شود (listingSimilarityScore/listingDuplicateCandidates)
   // اینجا هم روی داده‌ی فرم دستی اجرا می‌شود، چون هر دو یک ساختار فیلد مشترک دارند.
+  if(data.jamCode){
+    const jr=jamParse(data.jamCode);
+    if(jr.err && !(await crmConfirm('⚠️ شناسهٔ جام معتبر نیست: '+esc(jr.err)+' با همین مقدار ثبت شود؟'))) return;
+    const same=(DB.properties||[]).find(x=>x.id!==editProp && x.jamCode && x.jamCode===data.jamCode && !x.archived);
+    if(same && !(await crmConfirm('⚠️ فایل دیگری با همین شناسهٔ جام ثبت شده: «'+esc(same.title||same.codeFile||'فایل')+'». باز هم ثبت شود؟'))) return;
+  }
   if(!editProp){
     const dupCandidates = listingDuplicateCandidates(data);
     if(dupCandidates.length){
@@ -8118,7 +9016,7 @@ function currentPropertyList(){
   if(rf.maxFloor) list = list.filter(p => Number(p.floor||0) <= rf.maxFloor);
   if(propExtra.docType) list = list.filter(p => p.docType === propExtra.docType);
   if(propExtra.hood){ const h = toEnDigits(propExtra.hood).toLowerCase(); list = list.filter(p => toEnDigits(String(p.neighborhood||'')+' '+String(p.region||'')+' '+propRegionName(p)).toLowerCase().includes(h)); }
-  if(q) list = fuzzySearch(q, list, ['title','codeFile','region','neighborhood','ownerName','ownerPhone','address','streetName']);
+  if(q) list = fuzzySearch(q, list, ['title','codeFile','region','neighborhood','ownerName','ownerPhone','address','streetName','jamCode']);
   const priceOf = p => Number(p.priceSale || p.priceRent || p.deposit || 0);
   list.sort((a,b)=> sort==='oldest' ? (a.created||0)-(b.created||0) : sort==='priceHigh' ? priceOf(b)-priceOf(a) : sort==='priceLow' ? priceOf(a)-priceOf(b) : sort==='areaHigh' ? Number(b.area||0)-Number(a.area||0) : sort==='qualityHigh' ? propertyQualityScore(b)-propertyQualityScore(a) : (b.updatedAt||b.updated||b.created||0)-(a.updatedAt||a.updated||a.created||0));
   return list;
@@ -8400,7 +9298,8 @@ function matchScore(l, p){
   if(!l || !p) return { score: 0, reasons: [], mismatches: [] };
   if(p.status !== 'free') return { score: 0, reasons: [], mismatches: [] };
   // نبودن داده «عدم تطبیق» نیست؛ امتیاز پایه فایل‌های ناقص را قابل‌بررسی نگه می‌دارد.
-  let score = 15, reasons = [], mismatches = [];
+  let score = 8, reasons = [], mismatches = [];
+  let cap = 100; const capAt = (v) => { if(v < cap) cap = v; }; // سقف امتیاز برای اختلاف‌های چشمگیر
   // نوع نیاز — عدم تطابق نوع معامله (خرید/رهن‌اجاره) یک ناسازگاری اساسی است، نه یک نکته جزئی؛
   // فایل خالص فروشی هرگز نباید برای مشتریِ رهن‌و‌اجاره (یا برعکس) در نتایج ظاهر شود.
   const need = l.need || 'buy';
@@ -8429,9 +9328,10 @@ function matchScore(l, p){
   if(l.budget){
     if(need === 'buy' && p.priceSale){
       const ratio = p.priceSale / l.budget;
-      const pts = priceProximityScore(ratio, 45);
+      const pts = priceProximityScore(ratio, 40);
       score += pts;
-      if(ratio < 0.5) mismatches.push('قیمت فایل کمتر از نصف بودجه است (احتمالاً کلاس متفاوت)');
+      if(ratio < 0.5){ mismatches.push('قیمت فایل کمتر از نصف بودجه است (احتمالاً کلاس متفاوت)'); capAt(60); }
+      if(ratio > 1.5) capAt(35); else if(ratio > 1.3) capAt(50); else if(ratio > 1.15) capAt(70);
       if(l.budgetMin && p.priceSale >= l.budgetMin && ratio <= 1.03) reasons.push('قیمت دقیقاً داخل بازه بودجه اعلامی مشتری');
       else if(ratio <= 1.03) reasons.push('قیمت دقیقاً هم‌راستا با بودجه');
       else if(pts > 0) mismatches.push('قیمت فایل حدود ' + faNum(Math.round((ratio-1)*100)) + '٪ بالاتر از بودجه');
@@ -8439,40 +9339,43 @@ function matchScore(l, p){
       if(l.budgetMin && p.priceSale < l.budgetMin) mismatches.push('قیمت فایل پایین‌تر از حداقل بودجه اعلامی مشتری است (ممکن است از نظر کیفیت با انتظار مشتری فاصله داشته باشد)');
     } else if((need === 'rent' || need === 'deposit') && p.deposit){
       const ratio = p.deposit / l.budget;
-      const pts = priceProximityScore(ratio, 32);
+      const pts = priceProximityScore(ratio, 26);
       score += pts;
-      if(ratio < 0.5) mismatches.push('ودیعه فایل کمتر از نصف بودجه است');
+      if(ratio < 0.5){ mismatches.push('ودیعه فایل کمتر از نصف بودجه است'); capAt(60); }
+      if(ratio > 1.5) capAt(35); else if(ratio > 1.3) capAt(50); else if(ratio > 1.15) capAt(70);
       if(ratio <= 1.03) reasons.push('ودیعه دقیقاً هم‌راستا با بودجه');
       else if(pts > 0) mismatches.push('ودیعه حدود ' + faNum(Math.round((ratio-1)*100)) + '٪ بالاتر از بودجه');
       else mismatches.push('ودیعه به‌طور محسوس بالاتر از بودجه اعلامی مشتری است');
     }
-  } else score += 10;
+  } else score += 6;
   if((need === 'rent' || need === 'deposit') && l.rentBudget && p.priceRent){
     const ratio = p.priceRent / l.rentBudget;
     const pts = priceProximityScore(ratio, 20);
     score += pts;
+    if(ratio > 1.5) capAt(40); else if(ratio > 1.3) capAt(55); else if(ratio > 1.15) capAt(72);
     if(ratio <= 1.03) reasons.push('اجاره ماهانه دقیقاً هم‌راستا با بودجه');
     else if(pts > 0) mismatches.push('اجاره ماهانه حدود ' + faNum(Math.round((ratio-1)*100)) + '٪ بالاتر از بودجه');
     else mismatches.push('اجاره ماهانه به‌طور محسوس بالاتر از بودجه است');
   } else if(need === 'rent' || need === 'deposit') score += 5;
   // منطقه
   let regionOk = false;
-  if(l.area && regionMatches(l.area, propertyRegionText(p) + ' ' + (p.neighborhood||''))){ score += 12; regionOk = true; reasons.push('منطقه همخوان'); }
-  if(l.neighborhood && p.neighborhood && regionMatches(l.neighborhood, p.neighborhood + ' ' + (p.streetName||''))){ score += 12; regionOk = true; reasons.push('محله همخوان'); }
-  if(!regionOk && (l.area || l.neighborhood)){ score += 2; mismatches.push('منطقه/محله دقیقاً مطابق درخواست نیست'); }
-  if(!l.area && !l.neighborhood) score += 6;
+  if(l.area && regionMatches(l.area, propertyRegionText(p) + ' ' + (p.neighborhood||''))){ score += (l.neighborhood ? 10 : 24); regionOk = true; reasons.push('منطقه همخوان'); }
+  if(l.neighborhood && p.neighborhood && regionMatches(l.neighborhood, p.neighborhood + ' ' + (p.streetName||''))){ score += (l.area ? 14 : 24); regionOk = true; reasons.push('محله همخوان'); }
+  if(!regionOk && (l.area || l.neighborhood)){ mismatches.push('منطقه/محله دقیقاً مطابق درخواست نیست'); capAt((p.area||p.neighborhood||propertyRegionText(p)) ? 58 : 70); }
+  if(!l.area && !l.neighborhood) score += 8;
   // متراژ
   if(l.sq && p.area){
     const ratio = p.area / l.sq;
-    if(ratio >= 0.9 && ratio <= 1.15){ score += 10; reasons.push('متراژ مناسب'); }
-    else if(ratio >= 0.75 && ratio <= 1.35){ score += 6; reasons.push('متراژ نزدیک'); }
-    else { score += 1; mismatches.push('متراژ فاصله زیادی با درخواست دارد'); }
-  } else score += 5;
+    if(ratio >= 0.9 && ratio <= 1.15){ score += 14; reasons.push('متراژ مناسب'); }
+    else if(ratio >= 0.8 && ratio <= 1.25){ score += 9; reasons.push('متراژ نزدیک'); }
+    else if(ratio >= 0.7 && ratio <= 1.4){ score += 4; mismatches.push('متراژ ' + faNum(Math.round(Math.abs(ratio-1)*100)) + '٪ ' + (ratio<1?'کمتر':'بیشتر') + ' از درخواست است'); capAt(70); }
+    else { mismatches.push('متراژ فاصلهٔ زیادی با درخواست دارد'); capAt(ratio < 0.55 || ratio > 1.8 ? 40 : 55); }
+  } else score += 6;
   // خواب
   if(l.beds){
     if(p.beds === l.beds){ score += 7; reasons.push(faNum(l.beds) + ' خواب'); }
     else if(p.beds && Math.abs(p.beds - l.beds) <= 1){ score += 3; }
-    else if(p.beds){ mismatches.push('تعداد خواب متفاوت است'); }
+    else if(p.beds){ mismatches.push('تعداد خواب متفاوت است'); capAt(65); }
   } else score += 3;
   // امکانات
   const wantF = l.parking || l.elevator || l.storage || l.balcony || l.wantLoan;
@@ -8516,7 +9419,7 @@ function matchScore(l, p){
       mismatches.push('⚠️ قبلاً برای این مشتری منتفی شده بود');
     }
   }catch(err){}
-  return { score: Math.min(score, 100), reasons, mismatches };
+  return { score: Math.max(0, Math.min(score, cap, 100)), reasons, mismatches };
 }
 function negStatusLabel(s){ return ({active:'🟡 در حال مذاکره',agreed:'🤝 توافق',visited:'👀 بازدید',lost:'❌ منتفی'}[s]||'🟡 در حال مذاکره'); }
 function negTitle(n){ const l=leadForRecord(n), p=propById(getPropertyId(n)); return `${l?esc(l.name):'مشتری حذف شده'} ↔ ${p?esc(propDisplay(p)):'ملک حذف شده'}`; }
@@ -8720,41 +9623,87 @@ function matchLeadWithProperties(id){
     `);
     return;
   }
+  const _facts=[];
+  if(l.budget) _facts.push(['💰', (l.need==='rent'||l.need==='deposit' ? 'رهن: ' : 'بودجه: ') + budgetLabel(l)]);
+  if(l.sq) _facts.push(['📐', faNum(l.sq) + ' متر']);
+  if(l.beds) _facts.push(['🛏', faNum(l.beds) + ' خواب']);
+  mcDedupe([l.area, l.neighborhood]).forEach(x=>_facts.push(['📍', esc(x)]));
+  const _ini = String(l.name||'؟').trim().charAt(0) || '؟';
   box.innerHTML = `
-    <div class="alert-box info" style="margin-top:10px"><div><div class="alert-title">🎯 مشتری: ${esc(l.name)}</div>
-    ${l.need ? needLabel(l.need) : ''}${l.budget ? ' | بودجه: ' + budgetLabel(l) : ''}${l.sq ? ' | متراژ: ' + faNum(l.sq) : ''}${l.beds ? ' | ' + faNum(l.beds) + ' خواب' : ''}${l.area ? ' | منطقه: ' + esc(l.area) : ''}${l.neighborhood ? ' | ' + esc(l.neighborhood) : ''}</div>
-    ${results.length ? `<button class="btn btn-xs btn-ghost" onclick="printMatchingReportForLead(${id})">🖨 چاپ گزارش</button>` : ''}</div>
+    <div class="mt-cust">
+      <div class="mt-c-top">
+        <div class="mt-avatar">${esc(_ini)}</div>
+        <div class="mt-c-id"><div class="mt-c-name">${faNum(esc(l.name))}</div><div class="mt-c-need">${l.need ? needLabel(l.need) : ''}${results.length ? ' · ' + faNum(results.length) + ' فایل همخوان' : ''}</div></div>
+        ${results.length ? `<button type="button" class="mt-print" onclick="printMatchingReportForLead(${id})">🖨 چاپ گزارش</button>` : ''}
+      </div>
+      ${l.isRegular ? `<div class="mt-reg">⭐ مشتری دائمی${l.regularNote ? ' — ' + esc(l.regularNote) : ''}</div>` : ''}
+      ${_facts.length ? `<div class="mt-c-facts">${_facts.map(([ic,t])=>`<span class="mt-fact"><i>${ic}</i>${t}</span>`).join('')}</div>` : ''}
+    </div>
     ${renderMatchList(results, l)}`;
 }
 function starsHtml(score){
   const n = score >= 90 ? 5 : score >= 75 ? 4 : score >= 55 ? 3 : score >= 35 ? 2 : 1;
   return '★'.repeat(n) + '☆'.repeat(5-n);
 }
+
+// ===== کارت مچینگ: ابزارهای نمایش (حذف تکرار محله، ارقام یکدست) =====
+function mcNormLoc(x){ return String(x||'').replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/[‌\s]+/g,' ').trim(); }
+function mcDedupe(parts){
+  const out=[];
+  parts.map(mcNormLoc).filter(Boolean).forEach(x=>{
+    const i=out.findIndex(o=>o===x||o.includes(x)||x.includes(o));
+    if(i<0) out.push(x); else if(x.length>out[i].length) out[i]=x;
+  });
+  return out;
+}
+function mcPropMeta(p){
+  const bits=[];
+  bits.push(typeLabel(p.type));
+  if(p.area) bits.push(faNum(p.area)+' متر');
+  if(p.beds) bits.push(faNum(p.beds)+' خواب');
+  if(p.floor!==undefined && p.floor!=='' && p.floor!==null) bits.push('طبقه '+faNum(p.floor)+(p.totalFloors?' از '+faNum(p.totalFloors):''));
+  if(p.direction) bits.push(esc(p.direction));
+  if(p.docType){ try{ bits.push(docTypeLabel(p.docType)); }catch(e){} }
+  if(p.age!==undefined && p.age!=='' && p.age!==null) bits.push(Number(toEnDigits(String(p.age)))===0 ? 'نوساز' : faNum(p.age)+' سال');
+  const loc=mcDedupe([propRegionName(p), p.neighborhood]).map(esc).join(' - ');
+  return {line:bits.filter(Boolean).map(b=>`<span class="mc-b">${b}</span>`).join(''), loc};
+}
+function mcTitle(p){
+  const t=String(p.title||'بدون عنوان').trim();
+  return faNum(esc(t));
+}
+function mcRing(sc){ const c = sc >= 80 ? '#1f9d6b' : sc >= 60 ? '#d99a2b' : '#6b8fb3'; return `<div class="mc-ring" style="--p:${sc};--c:${c}" aria-label="تطابق ${faNum(sc)} درصد"><b>${faNum(sc)}<i>٪</i></b></div>`; }
+function mcScoreBg(sc){ return sc >= 80 ? 'linear-gradient(135deg,#3cb874,var(--success))' : sc >= 60 ? 'linear-gradient(135deg,var(--gold-400),var(--gold-600))' : 'linear-gradient(135deg,#4aa3e8,var(--blue-600))'; }
+function mcMore(r, withMis){
+  const mis=(r.mismatches||[]);
+  if(!r.reasons.length && !(withMis && mis.length)) return '';
+  return '<details class="match-more"><summary>دلایل و اختلاف‌ها</summary>'
+   + (r.reasons.length ? `<div class="mr-sec"><div class="mr-h ok">دلایل تطابق</div><div class="mr-list">${r.reasons.map(x=>`<span class="mr-ok">${x}</span>`).join('')}</div></div>` : '')
+   + (withMis && mis.length ? `<div class="mr-sec"><div class="mr-h no">موارد اختلاف</div><div class="mr-list">${mis.map(x=>`<span class="mr-no">${x}</span>`).join('')}</div></div>` : '')
+   + '</details>';
+}
 function renderMatchList(results, l){
   if(!results.length) return '<div class="empty"><span class="emo">🔍</span>فایل آزادی با حداقل ۲۵٪ تطابق یافت نشد. معیارها را ساده‌تر کنید.</div>';
   return results.map((r, i) => {
-    const scoreColor = r.score >= 80 ? 'linear-gradient(135deg,#3cb874,var(--success))' : r.score >= 60 ? 'linear-gradient(135deg,var(--gold-400),var(--gold-600))' : 'linear-gradient(135deg,#4aa3e8,var(--blue-600))';
-    const p = r.p;
-    return `<div class="match-card ${fileSourceMeta(p).cls}">
-      <div class="score" style="background:${scoreColor}">${faNum(r.score)}٪<small>تطابق</small></div>
-      <div class="m-title">${propDisplay(p)}${fileSourceMeta(p).cls ? ` <span class="src-tag-${fileSourceKey(p)}" style="font-size:9.5px;font-weight:800;color:#fff;padding:2px 6px;border-radius:8px">${fileSourceMeta(p).icon} ${fileSourceMeta(p).label}</span>` : ''}</div>
-      <div style="font-size:12px;color:var(--gold-600);letter-spacing:1px;margin-top:2px">${starsHtml(r.score)}</div>
-      <div class="is-private" style="font-size:12.5px;color:var(--navy-800);font-weight:700;margin-top:6px">👤 مالک: ${p.ownerName ? esc(p.ownerName) : '—'}${p.ownerPhone ? ' | 📞 ' + esc(p.ownerPhone) : ''}</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px">${typeLabel(p.type)} | ${p.area ? faNum(p.area) + ' متر' : '—'} | ${esc(p.region||'')} ${esc(p.neighborhood||'')}</div>
-      <div style="font-size:11.5px;color:var(--muted);margin-top:3px">${p.beds ? faNum(p.beds) + ' خواب | ' : ''}${p.floor ? 'طبقه ' + esc(p.floor) + (p.totalFloors ? '/' + esc(p.totalFloors) : '') + ' | ' : ''}${p.direction ? esc(p.direction) + ' | ' : ''}${p.docType ? docTypeLabel(p.docType) : ''}${p.age ? ' | ' + faNum(p.age) + ' سال' : ''}</div>
-      <div style="margin-top:4px">${amenityIcons(p)}</div>
-      <div style="font-size:12px;color:var(--navy-800);font-weight:700;margin-top:3px">${priceLabel(p)}</div>
-      ${(r.reasons.length||(r.mismatches||[]).length) ? '<details class="match-more"><summary>چرا مناسب است؟ دلایل و اختلاف‌ها</summary>' : ''}
-      ${r.reasons.length ? `<div class="match-reasons"><b style="font-size:10.5px;color:var(--success)">دلایل تطابق</b><br>${r.reasons.map(x => `<span>✓ ${x}</span>`).join('')}</div>` : ''}
-      ${(r.mismatches||[]).length ? `<div class="match-reasons"><b style="font-size:10.5px;color:var(--danger)">موارد اختلاف</b><br>${r.mismatches.map(x => `<span style="background:var(--danger-light);color:var(--danger)">✕ ${x}</span>`).join('')}</div>` : ''}
-      ${(r.reasons.length||(r.mismatches||[]).length) ? '</details>' : ''}
-      <div class="btn-row" style="margin-top:9px">
-        ${p.ownerPhone ? `<button class="btn btn-xs btn-tel is-private" onclick="callPhone('${esc(p.ownerPhone)}')">📞 تماس با مالک</button>` : ''}
-        <button class="btn btn-xs" onclick="sendMatchSms('${esc(l.phone||'')}','${encodeURIComponent(propDisplay(p))}')">📱 ارسال پیامک به مشتری</button>
-        ${l.phone ? `<button class="btn btn-xs btn-gold is-main" onclick="shareFileToCustomer(${p.id},${l.id})">💬 واتساپ فایل به مشتری</button>` : ''}
-        ${l.phone ? `<button class="btn btn-xs btn-tel" onclick="callPhone('${esc(l.phone)}')">📞 تماس با مشتری</button>` : ''}
+    const p = r.p, src = fileSourceMeta(p), meta = mcPropMeta(p);
+    return `<div class="match-card mc2 ${src.cls}">
+      ${mcRing(r.score)}
+      <div class="mc-head">
+        <span class="mc-title">${mcTitle(p)}</span>
+      </div>
+      <div class="mc-sub">${p.codeFile ? `<span class="mc-code">${faNum(esc(p.codeFile))}</span>` : ''}<span class="mc-stars">${starsHtml(r.score)}</span>${src.cls ? `<span class="mc-src src-tag-${fileSourceKey(p)}">${src.icon} ${src.label}</span>` : ''}</div>
+      <div class="mc-meta">${meta.line}${meta.loc ? ` <span class="mc-loc">📍 ${meta.loc}</span>` : ''}</div>
+      <div class="mc-price">${priceLabel(p)}</div>
+      ${(p.ownerName||p.ownerPhone) ? `<div class="mc-owner is-private">👤 ${p.ownerName ? esc(p.ownerName) : '—'}${p.ownerPhone ? ' · 📞 ' + faNum(esc(p.ownerPhone)) : ''}</div>` : ''}
+      ${amenityIcons(p) ? `<div class="mc-am">${amenityIcons(p)}</div>` : ''}
+      ${mcMore(r, true)}
+      <div class="btn-row mc-actions">
+        ${l.phone ? `<button class="btn btn-xs btn-gold is-main" onclick="shareFileToCustomer(${p.id},${l.id})">💬 واتساپ</button>` : ''}
+        ${l.phone ? `<button class="btn btn-xs btn-tel" onclick="callPhone('${esc(l.phone)}')">📞 مشتری</button>` : ''}
+        ${p.ownerPhone ? `<button class="btn btn-xs btn-tel is-private" onclick="callPhone('${esc(p.ownerPhone)}')">📞 مالک</button>` : ''}
+        <button class="btn btn-xs" onclick="sendMatchSms('${esc(l.phone||'')}','${encodeURIComponent(propDisplay(p))}')">📱 پیامک</button>
         <button class="btn btn-xs btn-ghost" onclick="openPropertyForm(${p.id})">✏️ فایل</button>
-        <button class="btn btn-xs btn-gold" onclick="closeModal();openNegotiationForm(0,${l.id},${p.id})">🤝 شروع مذاکره</button>
+        <button class="btn btn-xs btn-gold" onclick="closeModal();openNegotiationForm(0,${l.id},${p.id})">🤝 مذاکره</button>
         <button class="btn btn-xs btn-gold" onclick="closeModal();startContractFromLink(${l.id},${p.id})">📄 قرارداد</button>
       </div>
     </div>`;
@@ -8824,23 +9773,19 @@ function renderLeadMatchList(results, p){
   if(!results.length) return '<div class="empty"><span class="emo">🔍</span>لید فعالی با حداقل ۲۵٪ تطابق یافت نشد.</div>';
   return results.map(r => {
     const l = r.l;
-    const scoreColor = r.score >= 80 ? 'linear-gradient(135deg,#3cb874,var(--success))' : r.score >= 60 ? 'linear-gradient(135deg,var(--gold-400),var(--gold-600))' : 'linear-gradient(135deg,#4aa3e8,var(--blue-600))';
-    return `<div class="match-card">
-      <div class="score" style="background:${scoreColor}">${faNum(r.score)}٪<small>تطابق</small></div>
-      <div class="m-title">${esc(l.name)}</div>
-      <div style="font-size:12px;color:var(--gold-600);letter-spacing:1px;margin-top:2px">${starsHtml(r.score)}</div>
-      <div style="font-size:12px;color:var(--muted);margin-top:4px">${needLabel(l.need)}${l.budget ? ' | بودجه: ' + budgetLabel(l) : ''}</div>
-      <div style="font-size:12px;color:var(--navy-800);margin-top:3px">${esc(l.area||'')}${l.area && l.neighborhood ? ' — ' : ''}${esc(l.neighborhood||'')}</div>
-      ${r.reasons.length ? '<details class="match-more"><summary>چرا مناسب است؟</summary>' : ''}
-      ${r.reasons.length ? `<div class="match-reasons"><b style="font-size:10.5px;color:var(--success)">دلایل تطابق</b><br>${r.reasons.map(x => `<span>✓ ${x}</span>`).join('')}</div>` : ''}
-      ${r.reasons.length ? '</details>' : ''}
-      ${(r.mismatches||[]).length ? `<div class="match-reasons"><b style="font-size:10.5px;color:var(--danger)">موارد اختلاف</b><br>${r.mismatches.map(x => `<span style="background:var(--danger-light);color:var(--danger)">✕ ${x}</span>`).join('')}</div>` : ''}
-      <div class="btn-row" style="margin-top:9px">
-        ${l.phone ? `<button class="btn btn-xs btn-tel" onclick="callPhone('${esc(l.phone)}')">📞 تماس با مشتری</button>
-        <button class="btn btn-xs" onclick="sendMatchSms('${esc(l.phone)}','${encodeURIComponent(propDisplay(p))}')">📱 ارسال پیامک</button>
-        <button class="btn btn-xs btn-gold is-main" onclick="shareFileToCustomer(${p.id},${l.id})">💬 واتساپ فایل</button>` : ''}
+    const loc = mcDedupe([l.area, l.neighborhood]).map(esc).join(' - ');
+    return `<div class="match-card mc2">
+      ${mcRing(r.score)}
+      <div class="mc-head"><span class="mc-title">${faNum(esc(l.name))}</span></div>
+      <div class="mc-sub"><span class="mc-stars">${starsHtml(r.score)}</span></div>
+      <div class="mc-meta">${needLabel(l.need)}${l.budget ? ' · بودجه: ' + budgetLabel(l) : ''}${loc ? ` <span class="mc-loc">📍 ${loc}</span>` : ''}</div>
+      ${mcMore(r, true)}
+      <div class="btn-row mc-actions">
+        ${l.phone ? `<button class="btn btn-xs btn-gold is-main" onclick="shareFileToCustomer(${p.id},${l.id})">💬 واتساپ</button>
+        <button class="btn btn-xs btn-tel" onclick="callPhone('${esc(l.phone)}')">📞 مشتری</button>
+        <button class="btn btn-xs" onclick="sendMatchSms('${esc(l.phone)}','${encodeURIComponent(propDisplay(p))}')">📱 پیامک</button>` : ''}
         <button class="btn btn-xs btn-ghost" onclick="openLeadForm(${l.id})">✏️ لید</button>
-        <button class="btn btn-xs btn-gold" onclick="closeModal();openNegotiationForm(0,${l.id},${p.id})">🤝 شروع مذاکره</button>
+        <button class="btn btn-xs btn-gold" onclick="closeModal();openNegotiationForm(0,${l.id},${p.id})">🤝 مذاکره</button>
         <button class="btn btn-xs btn-gold" onclick="closeModal();startContractFromLink(${l.id},${p.id})">📄 قرارداد</button>
       </div>
     </div>`;
@@ -11419,7 +12364,7 @@ function zonkanRowsHtml(type, q){
     const d=(c.updated||c.created||'').slice(0,10);
     let sub=''; try{ if(c.propertyId){ const pr=propById(c.propertyId); if(pr) sub=propDisplay(pr); } }catch(e){}
     return `<div class="zk-row"><div class="zk-main"><div class="zk-name">${esc(c.title||'بدون عنوان')}</div><div class="zk-sub">${d?faDate(d):''}${sub?' · '+esc(sub):''}</div></div>
-      <div class="zk-act"><button class="btn btn-xs btn-gold" onclick="closeModal();loadContract('${c.type}','${c.id}')">📂 باز کردن</button><button class="btn btn-xs btn-danger" onclick="deleteDraft('${c.id}')" title="حذف">🗑</button></div></div>`;
+      <div class="zk-act"><button type="button" class="btn btn-xs btn-gold zk-open" onclick="closeModal();loadContract('${c.type}','${c.id}')">📂 باز کردن</button><button type="button" class="btn btn-xs btn-ghost zk-del" onclick="deleteDraft('${c.id}')" title="حذف قرارداد" aria-label="حذف قرارداد">🗑</button></div></div>`;
   }).join('');
   return {n:arr.length, html: out || '<div class="zk-empty">موردی نیست</div>'};
 }
@@ -11433,11 +12378,12 @@ function zonkanHtml(q, openType){
 function zonkanSearch(v){ const el=document.getElementById('zkList'); if(el) el.innerHTML=zonkanHtml(v, contractType); }
 function loadDraft(){
   if(!(DB.contracts||[]).length){ toast('قرارداد ذخیره‌شده‌ای وجود ندارد', true); return; }
-  openModal(`<h3>🗂 زونکن قراردادها</h3><input class="zk-search" placeholder="🔍 جستجو در عنوان قراردادها..." oninput="zonkanSearch(this.value)"><div id="zkList">${zonkanHtml('', contractType)}</div><div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">بستن</button></div>`);
+  openModal(`<h3>🗂 زونکن قراردادها</h3><input class="zk-search" placeholder="🔍 جستجو در عنوان قراردادها..." oninput="zonkanSearch(this.value)"><div id="zkList">${zonkanHtml('', contractType)}</div><div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">بستن</button></div>`, true);
 }
 async function deleteDraft(id){
-  if(!(await crmConfirm('این پیش‌نویس حذف شود؟'))) return;
   const c = (DB.contracts || []).find(x => String(x.id) === String(id));
+  const nm = c && c.title ? '«' + String(c.title).slice(0, 80) + '»' : 'این قرارداد';
+  if(!(await crmConfirm('⚠️ ' + nm + ' برای همیشه حذف شود؟ این کار قابل بازگشت نیست.', { okText: 'بله، حذف شود', cancelText: 'انصراف' }))) return;
   DB.contracts = (DB.contracts || []).filter(x => String(x.id) !== String(id));
   saveDB();
   closeModal(); loadContractFormState(contractType);
@@ -12642,12 +13588,21 @@ async function shareBackup(){
       { file: new File([json], fname, { type:'application/json' }), note:'' },
       { file: new File([json], fname + '.txt', { type:'text/plain' }), note:' (به‌صورت فایل متنی .txt ارسال شد؛ در بازیابی همین فایل را انتخاب کنید)' }
     ];
-    let used = null;
-    if(navigator.share && navigator.canShare){
-      for(const c of cands){ try{ if(navigator.canShare({ files:[c.file] })){ used = c; break; } }catch(e){} }
+    let used = null, shareErr = null;
+    if(navigator.share){
+      // هر قالب را جداگانه امتحان می‌کنیم؛ اگر مرورگر یکی را رد کرد (NotAllowedError) نوبت بعدی
+      for(const c of cands){
+        try{
+          if(navigator.canShare && !navigator.canShare({ files:[c.file] })) continue;
+          await navigator.share({ files:[c.file], title:'پشتیبان' });
+          used = c; break;
+        }catch(e){
+          if(e && e.name === 'AbortError') return; // کاربر خودش بست
+          shareErr = e;
+        }
+      }
     }
     if(used){
-      await navigator.share({ files:[used.file], title:'پشتیبان' });
       DB.settings.lastBackup = now.toISOString();
       DB.backups = DB.backups || [];
       DB.backups.push({ at: now.toISOString(), label: 'ارسال پشتیبان', version: 8 });
@@ -12657,7 +13612,7 @@ async function shareBackup(){
     } else {
       // اشتراک‌گذاری فایل ممکن نیست: فایل را دانلود می‌کنیم تا دستی از طریق تلگرام/ایمیل بفرستید
       await backupData();
-      toast('این مرورگر اشتراک‌گذاری مستقیم فایل را پشتیبانی نمی‌کند؛ فایل پشتیبان دانلود شد. از پوشهٔ Downloads آن را در تلگرام یا ایمیل پیوست کنید.', true);
+      toast((shareErr ? 'مرورگر اجازهٔ ارسال مستقیم فایل را نداد (' + (shareErr.name||'') + ')' : 'این مرورگر اشتراک‌گذاری مستقیم فایل را پشتیبانی نمی‌کند') + '؛ فایل پشتیبان دانلود شد. از پوشهٔ Downloads آن را در تلگرام یا ایمیل پیوست کنید.', true);
     }
   }catch(e){ if(e && e.name !== 'AbortError') toast('ارسال پشتیبان ناموفق بود: ' + ((e && (e.name || e.message)) || ''), true); }
 }
@@ -13499,6 +14454,8 @@ function exportReportPDF(){
 function renderLogoPreview(){
   const img = $('set_logoPreview'), removeBtn = $('set_logoRemoveBtn');
   if(!img) return;
+  const lst = $('set_logoStatus');
+  if(lst){ lst.classList.toggle('ok', !!DB.settings.officeLogo); lst.textContent = DB.settings.officeLogo ? '✅ لوگو ذخیره شده است' : 'هنوز لوگویی انتخاب نشده'; }
   if(DB.settings.officeLogo){
     img.src = DB.settings.officeLogo; img.style.display = '';
     if(removeBtn) removeBtn.style.display = '';
@@ -13516,6 +14473,7 @@ async function uploadOfficeLogo(input){
     DB.settings.officeLogo = dataUrl;
     saveDB();
     renderLogoPreview();
+    { const lst = $('set_logoStatus'); if(lst){ lst.textContent = ''; lst.append('✅ ذخیره شد: '); const fn = document.createElement('bdi'); fn.className = 'logo-fn'; fn.textContent = file.name; lst.append(fn); } }
     toast('✅ لوگو ذخیره شد — از این به بعد توی سربرگ چاپ قرارداد و شناسنامه ملک هم می‌آید');
   }catch(e){ toast('خطا در بارگذاری لوگو: ' + e.message, true); }
   input.value = '';
@@ -13539,6 +14497,7 @@ function loadSettingsForms(){
   $('set_website').value = DB.settings.website || '';
   $('set_instagram').value = DB.settings.instagram || '';
   $('set_telegram').value = DB.settings.telegram || '';
+  if($('set_rubika')) $('set_rubika').value = DB.settings.rubika || '';
   $('saleCommRate').value = DB.settings.saleCommRate || 0.5;
   $('rentCommRate').value = DB.settings.rentCommRate || 1;
   $('set_aiOnline').checked = !!DB.settings.aiOnline;
@@ -13665,6 +14624,7 @@ function saveSettings(){
   DB.settings.website = $('set_website').value.trim();
   DB.settings.instagram = $('set_instagram').value.trim();
   DB.settings.telegram = $('set_telegram').value.trim();
+  if($('set_rubika')) DB.settings.rubika = $('set_rubika').value.trim();
   DB.settings.saleCommRate = cleanFloat($('saleCommRate').value) || 0.5;
   DB.settings.rentCommRate = cleanFloat($('rentCommRate').value) || 1;
   DB.settings.aiOnline = $('set_aiOnline').checked;
@@ -13987,7 +14947,7 @@ async function init(){
   $('dealSearch')?.addEventListener('input', debounce(renderDeals, 200));
   $('expSearch')?.addEventListener('input', debounce(renderExpenses, 200));
   // ذخیره تنظیمات هنگام تغییر فیلدها
-  ['set_brand','set_agent','set_agentPhone','set_officePhone','set_officeAddress','set_licenseNo','set_email','set_website','set_instagram','set_telegram','saleCommRate','rentCommRate','set_aiKey','set_aiUrl','set_aiModel'].forEach(id => {
+  ['set_brand','set_agent','set_agentPhone','set_officePhone','set_officeAddress','set_licenseNo','set_email','set_website','set_instagram','set_telegram','set_rubika','saleCommRate','rentCommRate','set_aiKey','set_aiUrl','set_aiModel'].forEach(id => {
     $(id)?.addEventListener('change', saveSettings);
   });
   $('set_aiOnline')?.addEventListener('change', saveSettings);
@@ -17409,7 +18369,32 @@ function showWorkspace(name, preferredTab){
 }
 function openAllSections(){
   const all=Object.values(WORKSPACES).flatMap(w=>w.tabs);
-  openModal(`<h3>📚 همه بخش‌های برنامه</h3><p class="f-hint">هیچ بخشی حذف نشده است؛ از اینجا مستقیماً وارد هر قسمت شوید.</p><div class="f-grid">${all.map(([id,label])=>`<button class="btn btn-ghost" style="text-align:right" onclick="closeModal();switchTab('${id}')">${label}</button>`).join('')}</div><div class="btn-row"><button class="btn btn-ghost" onclick="closeModal()">بستن</button></div>`,true);
+  const GROUPS=[
+    ['☀️ عملیات روزانه',['dashboard','leads','tasks','properties','matching','contracts','messenger']],
+    ['🧰 ابزار و تحلیل',['atlas','calc','adtool','reports','ai']],
+    ['🛠 مدیریت و تنظیمات',['finance','managers','settings']]
+  ];
+  const known=new Set(GROUPS.flatMap(g=>g[1]));
+  const rest=all.filter(([id])=>!known.has(id)).map(([id])=>id); // هر بخشِ جدید هم خودکار دیده می‌شود
+  if(rest.length) GROUPS.push(['📦 سایر',rest]);
+  const byId=Object.fromEntries(all.map(([id,label])=>[id,label]));
+  const act=(document.querySelector('.tab-content.active')||{}).id||'';
+  let tq=0; try{ tq=Number(window.__tqCount)||0; }catch(e){}
+  const cnt={
+    tasks:tq,
+    leads:(DB.leads||[]).filter(x=>!x.archived).length,
+    properties:(DB.properties||[]).filter(x=>!x.archived&&x.status!=='archived').length,
+    contracts:(DB.contracts||[]).length
+  };
+  const item=id=>{
+    const label=byId[id]; if(!label) return '';
+    const m=String(label).match(/^(\S+)\s+(.*)$/u); const ic=m?m[1]:'•', tx=m?m[2]:label;
+    const n=cnt[id]; const hot=id==='tasks'&&n>0;
+    return `<button type="button" class="as-item${id===act?' on':''}" onclick="closeModal();switchTab('${id}')"><span class="as-ic">${ic}</span><span class="as-tx">${tx}</span>${n?`<span class="as-n${hot?' hot':''}">${faNum(n)}</span>`:''}</button>`;
+  };
+  openModal(`<div class="as-wrap"><h3>📚 همه بخش‌های برنامه</h3><p class="f-hint as-hint">هیچ بخشی حذف نشده است؛ از اینجا مستقیم وارد هر قسمت شوید.</p>`
+    + `<div class="as-groups">`+GROUPS.map(([t,ids])=>`<section class="as-group"><div class="as-gt">${t}</div><div class="as-grid">${ids.map(item).join('')}</div></section>`).join('')+`</div>`
+    + `<div class="as-foot"><button type="button" class="btn btn-sm btn-ghost" onclick="closeModal()">بستن</button></div></div>`, true);
 }
 function syncWorkspaceForTab(tab){
   const name=workspaceForTab(tab), ws=WORKSPACES[name], sub=document.getElementById('workspaceSubnav'), nav=document.getElementById('workspaceNav');
