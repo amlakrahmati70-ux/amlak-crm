@@ -370,6 +370,7 @@ tr:last-child td { border-bottom:none; }
 .crm-confirm-msg { font-size:14px; line-height:1.9; color:var(--navy-900); font-weight:700; margin-bottom:16px; white-space:pre-line; }
 .crm-confirm-actions { display:flex; gap:10px; }
 .crm-confirm-actions .btn { flex:1; justify-content:center; }
+.crm-confirm-actions.crm-choose{flex-direction:column}
 .modal { background:#fff; border-radius:16px; padding:22px; max-width:640px; width:100%; max-height:92vh; overflow-y:auto; box-shadow:0 30px 60px rgba(0,0,0,.35); animation:popIn .25s ease; }
 .modal.wide { max-width:860px; }
 .property-status-chips{display:flex;gap:6px;flex-wrap:wrap}.property-status-chip{background:#fff;border:1px solid var(--line);color:var(--navy-800);border-radius:999px;padding:7px 13px;font:700 11.5px var(--font);cursor:pointer;transition:.15s;display:inline-flex;align-items:center}.property-status-chip.active{background:linear-gradient(135deg,var(--gold-500),var(--gold-600));color:#fff;border-color:var(--gold-500);box-shadow:0 3px 10px rgba(168,132,31,.35)}.property-status-chip small{opacity:.8;margin-right:3px}.chip-dot{width:7px;height:7px;border-radius:50%;display:inline-block;margin-left:5px}.chip-dot.dot-green{background:var(--success)}.chip-dot.dot-orange{background:var(--warning)}.chip-dot.dot-red{background:var(--danger)}@media(max-width:700px){.property-status-chip{padding:7px 9px}.property-status-chips{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.property-status-chip{white-space:nowrap}}
@@ -4090,7 +4091,7 @@ html[data-theme="dark"] .osx-go{background:#2a5fa8}
           <button class="btn btn-ghost" onclick="shareBackup()">📤 ارسال پشتیبان (تلگرام / ایمیل)</button>
           <button class="btn btn-ghost" onclick="restoreClick()">📥 بازیابی از فایل JSON</button>
           <button class="btn btn-ghost" onclick="renderBackupHistory()">🕘 نسخه‌های ذخیره‌شده</button>
-          <button class="btn btn-ghost" onclick="undoLastRestore()">↩️ برگشت به قبل از آخرین بازیابی</button>
+          <button class="btn btn-ghost" onclick="undoLastRestore()">↩️ برگشت به قبل از آخرین بازیابی/حذف</button>
         </div>
         <input type="file" id="restoreFile" style="display:none" onchange="restoreData(event)">
         <div id="backupHistoryBox" style="margin-top:12px"></div>
@@ -4290,10 +4291,11 @@ if(!window.CanvasRenderingContext2D || typeof CanvasRenderingContext2D.prototype
 const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
-const APP_VERSION = 'v295 — ۱۴۰۵/۰۹/۱۵ ساعت ۱۵:۴۵';
+const APP_VERSION = 'v296 — ۱۴۰۵/۰۹/۱۵ ساعت ۲۱:۰۰';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v296', date:'۱۴۰۵/۰۹/۱۵ — ۲۱:۰۰', items:['حذف: برای ملک، مشتری، چک و هزینه حالا می‌توان بین «آرشیو (قابل برگشت)» و «حذف کامل» انتخاب کرد. حذف کامل ملک و مشتری فقط برای موارد بدون سابقه ممکن است، تأیید جدا دارد و پیش از آن یک نسخهٔ امن گرفته می‌شود (برگشت از تنظیمات ← پشتیبان‌گیری). روی آیتم‌های آرشیوشده هم دکمهٔ حذف کامل اضافه شد.'] },
   { v:'v295', date:'۱۴۰۵/۰۹/۱۵ — ۱۵:۴۵', items:['قراردادها: صفحه به دو بخش «قراردادهای دفتر» (فرم، قراردادهای اخیر، ذخیره/پیش‌نمایش/چاپ) و «سامانه‌های رسمی» (خودنویس، کاتب، ثبت من، سازمان ثبت، املاک و اسکان و راهنمای مدارک) تقسیم شد. منطق و متن قراردادها تغییری نکرده.'] },
   { v:'v294', date:'۱۴۰۵/۰۹/۱۵ — ۱۵:۱۵', items:['قراردادها (ظاهر): سامانه‌های رسمی به انتهای صفحه رفت؛ نوار ذخیره/پیش‌نمایش/چاپ فشرده‌تر و چسبیده به بالای منوی پایین شد و با باز شدن صفحه‌کلید بالای آن می‌ماند؛ آخرین قراردادها در موبایل فهرست عمودی بدون بریدگی شد؛ فاصله‌ها و هشدار حقوقی جمع‌وجورتر شد. منطق قراردادها تغییری نکرده.'] },
   { v:'v293', date:'۱۴۰۵/۰۹/۱۵ — ۱۴:۴۵', items:['ذخیره‌سازی: اگر حافظهٔ سریع مرورگر پر شود، اطلاعات همچنان در حافظهٔ اصلی ذخیره می‌شود و هشدار نمایش داده می‌شود؛ هشدار زودهنگام پر شدن فضا اضافه شد.','پشتیبان‌گیری: بازیابی فقط فایل‌های مربوط به این برنامه را می‌پذیرد، پیش از بازیابی نسخهٔ امن از اطلاعات فعلی گرفته می‌شود و دکمهٔ «برگشت به قبل از آخرین بازیابی» اضافه شد.','تنظیمات امنیت: توضیح قفل ورود شفاف‌تر شد.'] },
@@ -6150,6 +6152,39 @@ function openBottomSheet(title, items){
 }
 function closeBottomSheet(){ $('bsheetBg').classList.remove('show'); }
 // ---------- تأییدیه سفارشی به‌جای confirm() مرورگر ----------
+// پنجرهٔ چندگزینه‌ای (آرشیو / حذف کامل / انصراف). choices: [{key,label,cls}]؛ خروجی key انتخاب‌شده یا null (v296)
+function crmChoose(message, choices){
+  return new Promise(resolve => {
+    const wrap = document.createElement('div');
+    wrap.className = 'crm-confirm-bg';
+    wrap.innerHTML = `<div class="crm-confirm-box" role="alertdialog" aria-modal="true">
+      <div class="crm-confirm-msg">${esc(message)}</div>
+      <div class="crm-confirm-actions crm-choose">${choices.filter(Boolean).map((c, i) => `<button class="btn ${c.cls || 'btn-ghost'}" data-i="${i}">${esc(c.label)}</button>`).join('')}</div>
+    </div>`;
+    document.body.appendChild(wrap);
+    requestAnimationFrame(() => wrap.classList.add('show'));
+    const list = choices.filter(Boolean);
+    function finish(v){
+      wrap.classList.remove('show');
+      document.removeEventListener('keydown', onKey);
+      setTimeout(() => wrap.remove(), 160);
+      resolve(v);
+    }
+    function onKey(ev){ if(ev.key === 'Escape') finish(null); }
+    document.addEventListener('keydown', onKey);
+    wrap.addEventListener('click', (e) => {
+      if(e.target === wrap){ finish(null); return; }
+      const b = e.target.closest('button[data-i]');
+      if(b) finish(list[+b.dataset.i].key);
+    });
+  });
+}
+// حذف کامل: تأیید نهایی + نسخهٔ امن قبل از حذف (قابل برگشت از تنظیمات)
+async function crmHardDeleteConfirm(what){
+  if(!(await crmConfirm('⚠️ ' + what + ' برای همیشه حذف شود؟\n\nاین کار قابل بازگشت نیست. پیش از حذف یک نسخهٔ امن گرفته می‌شود و فقط از «تنظیمات ← برگشت به قبل از آخرین بازیابی/حذف» می‌شود برگرداند.', { okText: 'حذف برای همیشه', cancelText: 'انصراف' }))) return false;
+  try{ await savePreRestoreSnapshot(); }catch(e){}
+  return true;
+}
 function crmConfirm(message, opts={}){
   return new Promise(resolve => {
     const danger = opts.danger !== false;
@@ -6496,8 +6531,20 @@ async function archiveCustomer(id){
   const l=leadById(id), c=customerById(id); if(!l&&!c)return;
   const rel=customerRelations(id), total=Object.values(rel).reduce((n,a)=>n+a.length,0);
   const detail=Object.entries(rel).filter(([,a])=>a.length).map(([k,a])=>`${k}: ${a.length}`).join('، ');
-  if(total && !(await crmConfirm(`این مشتری روابط فعال دارد (${detail}). حذف مستقیم ممنوع است. به‌جای حذف آرشیو شود؟`)))return;
-  if(!total && !(await crmConfirm('این مشتری رابطه فعالی ندارد. حذف شود؟')))return;
+  const isArch = !!((l&&l.archived)||(c&&c.archived));
+  const nm = (l&&l.name)||(c&&c.name)||'';
+  const choice = await crmChoose(
+    isArch ? `مشتری «${nm}» در آرشیو است.` : (total ? `این مشتری روابط فعال دارد (${detail}). حذف کامل فقط برای مشتری بدون سابقه ممکن است؛ می‌توانید آرشیو کنید.` : `با مشتری «${nm}» چه کنیم؟`),
+    [ !isArch && {key:'archive',label:'📦 آرشیو (قابل برگشت)',cls:'btn-gold'}, !total && {key:'hard',label:'🗑 حذف کامل (برگشت‌ناپذیر)',cls:'btn-danger'}, {key:null,label:'انصراف',cls:'btn-ghost'} ]);
+  if(!choice) return;
+  if(choice === 'hard'){
+    if(!(await crmHardDeleteConfirm('مشتری «' + nm + '»'))) return;
+    DB.leads = (DB.leads||[]).filter(x => x.id !== id);
+    DB.customers = (DB.customers||[]).filter(x => x.id !== id);
+    saveDB(); renderLeads(); renderDashboard();
+    toast('🗑 مشتری برای همیشه حذف شد');
+    return;
+  }
   DB.customers=DB.customers||[]; DB.customers=DB.customers.map(x=>x.id===id?Object.assign({},x,{archived:true,archivedAt:Date.now()}):x);
   DB.leads=DB.leads.map(x=>x.id===id?Object.assign({},x,{archived:true,archivedAt:Date.now(),customerId:id}):x);
   saveDB(); renderLeads(); renderDashboard(); toast(total?'📦 مشتری آرشیو شد؛ روابط و داده‌ها حفظ شدند':'📦 مشتری آرشیو شد');
@@ -7585,7 +7632,7 @@ function openLeadActionsSheet(id){
     { ic:'📅', label:'ثبت پیگیری', onclick:`v9OpenTaskFormForLead(${id})` },
     { ic:'🤝', label:'ایجاد مذاکره', onclick:`openNegotiationForm(null,${id})` },
     { ic:'🎯', label:'مشاهده فایل‌های مناسب', onclick:`switchTab('matching')` },
-    { ic:'🗑', label:'حذف / آرشیو', onclick:`deleteLead(${id})`, danger:true }
+    { ic:'🗑', label:'آرشیو / حذف کامل', onclick:`deleteLead(${id})`, danger:true }
   );
   openBottomSheet(l.name || 'عملیات مشتری', items);
 }
@@ -7856,7 +7903,7 @@ function renderLeads(keepPage){
       <td data-label="پیگیری بعدی" style="white-space:nowrap"${l.followup ? '' : ' class="td-empty"'}>${l.followup ? faDate(l.followup) + fdBadge : '—'}</td>
       <td data-label="مچینگ"><button class="btn btn-sm btn-gold" onclick="matchLeadWithProperties(${l.id})">🎯 مچینگ</button></td>
       <td data-label="عملیات" style="white-space:nowrap">
-        ${l.archived ? `<button class="btn btn-xs btn-success" title="بازگردانی از آرشیو" onclick="restoreLead(${l.id})">↩️ بازگردانی</button><button class="btn btn-xs btn-ai" title="پرونده ۳۶۰ درجه" onclick="openLead360(${l.id})">🔎</button>` : `
+        ${l.archived ? `<button class="btn btn-xs btn-success" title="بازگردانی از آرشیو" onclick="restoreLead(${l.id})">↩️ بازگردانی</button><button class="btn btn-xs btn-ai" title="پرونده ۳۶۰ درجه" onclick="openLead360(${l.id})">🔎</button><button class="btn btn-xs btn-danger" title="حذف کامل" onclick="deleteLead(${l.id})">🗑</button>` : `
         ${(l.custType === 'seller' || l.custType === 'landlord' || l.need === 'sell') ? (
           DB.properties.some(p => getCustomerId(p)===getCustomerId(l))
             ? `<span class="chip green" title="از این لید یک فایل ملک ثبت شده">🏠 فایل ثبت شده</span>`
@@ -8854,7 +8901,18 @@ async function deleteProperty(id){
   if(!p)return;
   const rel=propertyRelations(id), detail=Object.entries(rel).filter(([,a])=>a.length).map(([k,a])=>`${k}: ${a.length}`).join('، ');
   const total=Object.values(rel).reduce((n,a)=>n+a.length,0);
-  if(!(await crmConfirm(total?`این ملک سابقه دارد (${detail}). حذف مستقیم ممنوع است؛ ملک آرشیو شود؟`:`ملک «${p.title||''}» آرشیو شود؟`)))return;
+  const isArch = !!p.archived || p.status === 'archived';
+  const choice = await crmChoose(
+    isArch ? `ملک «${p.title||''}» در آرشیو است.` : (total ? `این ملک سابقه دارد (${detail}). حذف کامل فقط برای فایل‌های بدون سابقه ممکن است؛ می‌توانید آرشیو کنید.` : `با ملک «${p.title||''}» چه کنیم؟`),
+    [ !isArch && {key:'archive',label:'📦 آرشیو (قابل برگشت)',cls:'btn-gold'}, !total && {key:'hard',label:'🗑 حذف کامل (برگشت‌ناپذیر)',cls:'btn-danger'}, {key:null,label:'انصراف',cls:'btn-ghost'} ]);
+  if(!choice) return;
+  if(choice === 'hard'){
+    if(!(await crmHardDeleteConfirm('ملک «' + (p.title||'') + '»'))) return;
+    DB.properties = DB.properties.filter(x => x.id !== id);
+    saveDB(); renderProperties(); renderDashboard();
+    toast('🗑 ملک برای همیشه حذف شد');
+    return;
+  }
   DB.properties=DB.properties.map(x=>x.id===id?Object.assign({},x,{status:'archived',archived:true,archivedAt:Date.now()}):x);
   saveDB(); renderProperties(); renderDashboard();
   toast('📦 ملک آرشیو شد؛ سابقه‌ها حفظ شدند');
@@ -8865,7 +8923,8 @@ function openPropertyActionsSheet(id){
   if(p.archived || p.status === 'archived'){
     openBottomSheet(p.title || 'عملیات فایل', [
       { ic:'↩️', label:'بازگردانی از آرشیو', onclick:`restoreProperty(${id})` },
-      { ic:'👁', label:'مشاهدهٔ فایل', onclick:`openProperty360(${id})` }
+      { ic:'👁', label:'مشاهدهٔ فایل', onclick:`openProperty360(${id})` },
+      { ic:'🗑', label:'حذف کامل', onclick:`deleteProperty(${id})`, danger:true }
     ]);
     return;
   }
@@ -8877,7 +8936,7 @@ function openPropertyActionsSheet(id){
     { ic:'📞', label:'ثبت پیگیری', onclick:`v9OpenTaskFormForProperty(${id})` },
     { ic:'🤝', label:'ایجاد مذاکره', onclick:`openNegotiationForm(null,null,${id})` },
     { ic:'🎯', label:'مشاهده مشتریان مناسب', onclick:`switchTab('matching')` },
-    { ic:'🗑', label:'حذف / آرشیو', onclick:`deleteProperty(${id})`, danger:true }
+    { ic:'🗑', label:'آرشیو / حذف کامل', onclick:`deleteProperty(${id})`, danger:true }
   ]);
 }
 // تغییر سریع وضعیت فایل بدون باز کردن فرم کامل
@@ -9415,7 +9474,7 @@ function renderProperties(keepPage){
     <td data-label="وضعیت"><span class="badge ${PSTATUS_CLASS[p.status] || 'badge-navy'}">${statusLabel(p.status)}</span></td>
     <td data-label="نقشه">${(p.lat && p.lng) ? `<button class="btn btn-xs btn-secondary" title="نمایش روی نقشه" onclick="showPropertyOnMap(${p.id})">📍 نقشه</button>` : '<span style="color:var(--muted)">—</span>'}</td>
     <td data-label="عملیات" style="white-space:nowrap">
-      ${p.archived ? `<button class="btn btn-xs btn-success" title="بازگردانی از آرشیو" onclick="restoreProperty(${p.id})">↩️ بازگردانی</button>` : `
+      ${p.archived ? `<button class="btn btn-xs btn-success" title="بازگردانی از آرشیو" onclick="restoreProperty(${p.id})">↩️ بازگردانی</button><button class="btn btn-xs btn-danger" title="حذف کامل" onclick="deleteProperty(${p.id})">🗑</button>` : `
       <button class="btn btn-xs btn-ghost" title="چاپ شناسنامه ملک" onclick="printPropertyCard(${p.id})">🖨️</button>
       ${p.completionStatus !== 'complete' ? `<button class="btn btn-xs btn-gold" title="تکمیل اطلاعات فایل" onclick="openPropertyForm(${p.id})">⚠️ تکمیل فایل</button>` : ''}
       <button class="btn btn-xs btn-ghost" title="ویرایش" onclick="openPropertyForm(${p.id})">✏️</button>
@@ -10190,7 +10249,7 @@ function saveCheck(check){
   const data=Object.assign({},old||{},input,{id:old?old.id:(input.id!=null?input.id:nowId()),recordModelVersion:2,dealId:valid.deal?valid.deal.id:null,customerId:valid.deal?getCustomerId(valid.deal):(input.customerId??old?.customerId??null),propertyId:valid.deal?getPropertyId(valid.deal):(input.propertyId??old?.propertyId??null),sayadi:input.serial,issuer:String(input.issuer||'').trim(),receiver:String(input.receiver||'').trim(),bank:String(input.bank||old?.bank||'').trim(),branch:String(input.branch||old?.branch||'').trim(),accountHolder:String(input.accountHolder||old?.accountHolder||input.issuer||'').trim(),type:input.type||old?.type||'received',status:input.status==='passed'?'cleared':(input.status||old?.status||'pending'),dueDate:input.dueDate,receivedDate:input.receivedDate||old?.receivedDate||null,clearedDate:input.clearedDate||old?.clearedDate||null,returnedDate:input.returnedDate||old?.returnedDate||null,reference:String(input.reference||old?.reference||'').trim(),note:String(input.note||input.reason||old?.note||old?.reason||'').trim(),reason:String(input.reason||old?.reason||'').trim(),createdAt:old?.createdAt||old?.created||now,updatedAt:now,created:old?.created||now});
   if(old)DB.checks=DB.checks.map(x=>x.id==old.id?data:x);else DB.checks.push(data); saveDB(); renderChecks(); renderDashboard(); toast(old?'✅ چک ویرایش شد':'✅ چک ثبت شد'); if(fromForm)closeModal(); return data;
 }
-async function deleteCheck(id){const c=DB.checks.find(x=>x.id==id);if(!c||c.archived===true)return;if(!(await crmConfirm(`⚠️ چک «${c.sayadi||c.serial||''}» آرشیو شود؟`)))return;const now=new Date().toISOString();DB.checks=DB.checks.map(x=>x.id==id?Object.assign({},x,{archived:true,archivedAt:now,updatedAt:now}):x);saveDB();renderChecks();renderDashboard();toast('📦 چک آرشیو شد؛ سابقه حفظ شد');}
+async function deleteCheck(id){const c=DB.checks.find(x=>x.id==id);if(!c||c.archived===true)return;const _ch=await crmChoose(`با چک «${c.sayadi||c.serial||''}» چه کنیم؟`,[{key:'archive',label:'📦 آرشیو (قابل برگشت)',cls:'btn-gold'},{key:'hard',label:'🗑 حذف کامل (برگشت‌ناپذیر)',cls:'btn-danger'},{key:null,label:'انصراف',cls:'btn-ghost'}]);if(!_ch)return;if(_ch==='hard'){if(!(await crmHardDeleteConfirm('چک «'+(c.sayadi||c.serial||'')+'»')))return;DB.checks=DB.checks.filter(x=>x.id!=id);saveDB();renderChecks();renderDashboard();toast('🗑 چک برای همیشه حذف شد');return;}const now=new Date().toISOString();DB.checks=DB.checks.map(x=>x.id==id?Object.assign({},x,{archived:true,archivedAt:now,updatedAt:now}):x);saveDB();renderChecks();renderDashboard();toast('📦 چک آرشیو شد؛ سابقه حفظ شد');}
 function renderChecks(){
   const tbody = $('checksTable') ? $('checksTable').querySelector('tbody') : null;
   if(!tbody) return;
@@ -14043,7 +14102,7 @@ async function undoLastRestore(){
   try{ await window.__crmDBReady; snap = await window.__crmDB.get(KEY + '__prerestore'); }catch(e){}
   if(!snap || !snap.raw){ toast('نسخهٔ قبل از بازیابی پیدا نشد', true); return; }
   const when = new Date(snap.at).toLocaleString('fa-IR');
-  if(!(await crmConfirm('اطلاعات به وضعیت قبل از آخرین بازیابی (' + when + ') برگردانده شود؟\n\nاطلاعات فعلی با آن جایگزین می‌شود.'))) return;
+  if(!(await crmConfirm('اطلاعات به وضعیت قبل از آخرین بازیابی یا حذف کامل (' + when + ') برگردانده شود؟\n\nاطلاعات فعلی با آن جایگزین می‌شود.'))) return;
   try{
     DB = normalizeDB(JSON.parse(snap.raw));
     saveDB();
@@ -19650,7 +19709,7 @@ function normalizeExpenseRecord(e){e=Object.assign({},e||{});e.id=e.id??nowId();
 function activeExpenses(){return(DB.expenses||[]).map(normalizeExpenseRecord).filter(e=>!e.archived&&e.status!=='cancelled');}
 function validateExpense(input){const e=normalizeExpenseRecord(input);if(!Number.isFinite(e.amount)||e.amount<=0)return{ok:false,error:'مبلغ هزینه باید بزرگ‌تر از صفر باشد'};if(!isoDateValid(e.date))return{ok:false,error:'تاریخ هزینه معتبر نیست'};if(e.scope==='deal'){const d=(DB.deals||[]).find(x=>x.id==e.dealId);if(!d)return{ok:false,error:'هزینه Deal باید به معامله معتبر متصل باشد'};if(e.customerId==null)e.customerId=getCustomerId(d);if(e.propertyId==null)e.propertyId=getPropertyId(d);if(e.customerId!=getCustomerId(d)||e.propertyId!=getPropertyId(d))return{ok:false,error:'Customer/Property هزینه با معامله سازگار نیست'};return{ok:true,expense:e};}e.dealId=null;return{ok:true,expense:e};}
 function saveExpense(x){DB.expenses=DB.expenses||[];const v=validateExpense(x);if(!v.ok){toast(v.error,true);return false;}const old=x.id!=null?DB.expenses.find(e=>e.id==x.id):null,n=new Date().toISOString(),r=Object.assign({},old||{},v.expense,{id:old?old.id:(x.id??nowId()),createdAt:old?.createdAt||n,updatedAt:n,archived:false,archivedAt:null});if(old)DB.expenses=DB.expenses.map(e=>e.id==old.id?r:e);else DB.expenses.push(r);saveDB();renderExpenses();renderDeals();renderDashboard();return r;}
-async function deleteExpense(id){const e=(DB.expenses||[]).find(x=>x.id==id);if(!e||e.archived)return;if(!(await crmConfirm('هزینه آرشیو شود؟')))return;const n=new Date().toISOString();DB.expenses=DB.expenses.map(x=>x.id==id?Object.assign({},x,{archived:true,archivedAt:n,updatedAt:n,status:'cancelled'}):x);saveDB();renderExpenses();renderDeals();renderDashboard();}
+async function deleteExpense(id){const e=(DB.expenses||[]).find(x=>x.id==id);if(!e||e.archived)return;const _ch=await crmChoose('با این هزینه چه کنیم؟',[{key:'archive',label:'📦 آرشیو (قابل برگشت)',cls:'btn-gold'},{key:'hard',label:'🗑 حذف کامل (برگشت‌ناپذیر)',cls:'btn-danger'},{key:null,label:'انصراف',cls:'btn-ghost'}]);if(!_ch)return;if(_ch==='hard'){if(!(await crmHardDeleteConfirm('این هزینه')))return;DB.expenses=DB.expenses.filter(x=>x.id!=id);saveDB();renderExpenses();renderDeals();renderDashboard();toast('🗑 هزینه برای همیشه حذف شد');return;}const n=new Date().toISOString();DB.expenses=DB.expenses.map(x=>x.id==id?Object.assign({},x,{archived:true,archivedAt:n,updatedAt:n,status:'cancelled'}):x);saveDB();renderExpenses();renderDeals();renderDashboard();}
 function openExpenseForm(id){editExp=id;const e=normalizeExpenseRecord(id?(DB.expenses||[]).find(x=>x.id==id):{}),opts=(DB.deals||[]).map(d=>`<option value="${d.id}" ${e.dealId==d.id?'selected':''}>${faDate(d.date)} — ${fa(d.amount||0)}</option>`).join('');openModal(`<h3>${id?'ویرایش':'ثبت'} هزینه</h3><div class="f-grid"><div><label class="f-label">عنوان *</label><input id="ex_title" value="${esc(e.title||'')}"></div><div><label class="f-label">دسته</label><select id="ex_cat">${Object.keys(EXP_CATS).map(k=>`<option value="${k}" ${(e.category||'other')==k?'selected':''}>${EXP_CATS[k]}</option>`).join('')}</select></div><div><label class="f-label">مبلغ *</label><input id="ex_amount" value="${e.amount?fa(e.amount):''}"></div><div><label class="f-label">تاریخ *</label>${jDateFieldHTML('ex_date',e.date||today())}</div><div><label class="f-label">Scope</label><select id="ex_scope" onchange="$('ex_deal_wrap').style.display=this.value==='deal'?'block':'none'"><option value="office" ${e.scope!=='deal'?'selected':''}>office</option><option value="deal" ${e.scope==='deal'?'selected':''}>deal</option></select></div><div id="ex_deal_wrap" style="display:${e.scope==='deal'?'block':'none'}"><label class="f-label">معامله</label><select id="ex_dealId"><option value="">—</option>${opts}</select></div><div><label class="f-label">روش</label><select id="ex_method">${Object.entries(EXPENSE_METHODS).map(([k,v])=>`<option value="${k}" ${e.method==k?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="f-label">مرجع</label><input id="ex_reference" value="${esc(e.reference||'')}"></div><div class="full"><label class="f-label">توضیح</label><textarea id="ex_note">${esc(e.note||'')}</textarea></div></div><div class="btn-row"><button class="btn" onclick="saveExpenseFromForm()">ذخیره</button><button class="btn btn-ghost" onclick="closeModal()">انصراف</button></div>`);}
 function saveExpenseFromForm(){return saveExpense({id:editExp,title:$('ex_title').value.trim(),category:$('ex_cat').value,amount:clean($('ex_amount').value),date:getJDate('ex_date'),scope:$('ex_scope').value,dealId:$('ex_scope').value==='deal'?(+$('ex_dealId').value||null):null,method:$('ex_method').value,reference:$('ex_reference').value,note:$('ex_note').value});}
 function renderExpenses(){const tb=$('expensesTable')?.querySelector('tbody');if(!tb)return;const list=activeExpenses(),total=list.reduce((s,e)=>s+e.amount,0);$('expCount').textContent=faNum(list.length);if($('expStats'))$('expStats').innerHTML=`<div class="stat red"><div class="lbl">هزینه فعال</div><div class="num">${fa(total)}</div></div>`;tb.innerHTML=list.length?list.map(e=>`<tr><td>${faDate(e.date)}</td><td>${esc(e.title||e.note||'هزینه')}<br><small>${e.scope}</small></td><td>${EXP_CATS[e.category]||'سایر'}</td><td>${fa(e.amount)}</td><td><button class="btn btn-xs" onclick="openExpenseForm(${e.id})">✏️</button><button class="btn btn-xs btn-danger" onclick="deleteExpense(${e.id})">🗑</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">هزینه فعالی ثبت نشده است.</td></tr>';}
