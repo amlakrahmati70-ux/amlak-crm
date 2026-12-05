@@ -3333,6 +3333,99 @@ html[data-theme="dark"] .pf-code .pf-code-btn{border-color:#2c3d4d;color:#dbe5ee
 #printArea .of3.bw .tb3 td.st3{color:#000}
 #printArea .of3 .tb3 td.st3,#printArea .of3 .tb3 th.dk{border-right:0}
 </style>
+<style id="pf290">
+.osx{margin:16px 0 8px;border:1px solid var(--line,#e3e8ef);border-radius:14px;background:var(--card,#fff);overflow:hidden}
+.osx>summary{list-style:none;cursor:pointer;display:flex;gap:12px;align-items:center;padding:13px 16px}
+.osx>summary::-webkit-details-marker{display:none}
+.osx>summary::after{content:"▾";margin-inline-start:auto;color:var(--muted);transition:transform .2s}
+.osx[open]>summary::after{transform:rotate(180deg)}
+.osx-sum-ic{width:38px;height:38px;border-radius:11px;background:var(--blue-50,#eaf1fb);display:grid;place-items:center;font-size:19px;flex:none}
+.osx>summary b{display:block;font-size:14px}
+.osx>summary small{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.osx-body{padding:4px 16px 16px;border-top:1px solid var(--line,#e3e8ef)}
+.osx-h{font-size:12.5px;font-weight:700;color:var(--muted);margin:16px 0 8px}
+.osx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.osx-card{border:1px solid var(--line,#e3e8ef);border-radius:12px;padding:13px;display:flex;flex-direction:column;gap:6px;background:var(--bg-soft,transparent)}
+.osx-ic{font-size:22px}
+.osx-nm{font-weight:700;font-size:14px}
+.osx-ds{font-size:12px;color:var(--muted);line-height:1.8;flex:1}
+.osx-go{align-self:flex-start;margin-top:4px;padding:7px 14px;border-radius:9px;background:var(--blue-600,#1f5fbf);color:#fff!important;font-size:12.5px;text-decoration:none;font-weight:600}
+.osx-go:hover{filter:brightness(1.08)}
+.osx-guide details{border:1px solid var(--line,#e3e8ef);border-radius:10px;margin-bottom:6px}
+.osx-guide summary{cursor:pointer;padding:10px 12px;font-size:13px;font-weight:600}
+.osx-guide p{margin:0;padding:0 12px 12px;font-size:12.5px;line-height:2;color:var(--muted)}
+.osx-warn{margin-top:12px;padding:10px 12px;border-radius:10px;background:#fff6e0;color:#7a5a00;font-size:12px;line-height:1.9}
+html[data-theme="dark"] .osx-warn{background:#3a2f12;color:#f0d890}
+html[data-theme="dark"] .osx-sum-ic{background:#223347}
+@media print{.osx{display:none!important}}
+</style>
+<style id="pf294">
+/* v294: چیدمان صفحهٔ قراردادها — فقط ظاهر */
+.cx-legal{padding:6px 12px;margin-bottom:8px}
+.osx{margin:14px 0 6px}
+.osx>summary{padding:9px 12px;gap:10px}
+.osx-sum-ic{width:32px;height:32px;font-size:16px;border-radius:9px}
+.osx>summary small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.osx>summary>span:nth-child(2){min-width:0;flex:1}
+.cx-more-btn{display:none}
+@media (max-width:760px){
+  #contracts .pg-head-contracts{margin-bottom:8px}
+  #contracts .pg-head-contracts .pg-sub{font-size:11.5px;line-height:1.7}
+  #contracts .contract-tabs{margin-bottom:10px;gap:6px}
+  #contracts .contract-tabs button{flex:1 1 0;min-width:0;padding:9px 6px;font-size:12.5px;white-space:nowrap}
+  /* آخرین قراردادها: فهرست عمودی بدون بریدگی */
+  .cx-rl{flex-direction:column;overflow:visible;gap:6px;padding-bottom:0}
+  .cx-rc{flex:0 0 auto;width:100%;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 8px;padding:9px 12px}
+  .cx-rc .t{order:1;align-self:center}
+  .cx-rc .d{order:2;margin-inline-start:auto}
+  .cx-rc .n{order:3;flex:1 0 100%;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.6}
+  .cx-rl .cx-rc:nth-child(n+4){display:none}
+  .cx-recent.open .cx-rl .cx-rc:nth-child(n+4){display:flex}
+  .cx-more-btn{display:block;width:100%;margin-top:6px;padding:7px;border:1px dashed var(--line);border-radius:10px;background:transparent;color:var(--blue-600);font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+  /* نوار عملیات: فشرده و چسبیده دقیقاً بالای منوی پایین */
+  #contractBody .cx-bar{bottom:calc(var(--mbnh,64px) + 6px);gap:6px;padding:5px;border-radius:14px;margin-top:8px;box-shadow:0 -2px 10px rgba(18,38,58,.12),0 2px 8px rgba(18,38,58,.08)}
+  #contractBody .cx-bar button{padding:9px 4px;font-size:12px;border-radius:10px}
+  #contractBody .cx-bar .cx-b-save{flex:1.7 1 0;font-size:13px}
+  #contractBody .cx-bar .cx-b-prev,#contractBody .cx-bar .cx-b-print{flex:1 1 0}
+  #contractBody .cx-bar .cx-b-more{flex:0 0 38px!important;padding-inline:0}
+  /* انتهای فرم: فضای کافی تا نوار روی آخرین فیلد نیفتد */
+  #contractBody{padding-bottom:4px}
+  /* وقتی صفحه‌کلید باز است نوار بالای صفحه‌کلید می‌ماند و منوی پایین مزاحم نیست */
+  html.cx-kb:has(#contracts.active) .mobile-bottom-nav{display:none}
+  html.cx-kb:has(#contracts.active) #contractBody .cx-bar{bottom:calc(var(--kbh,0px) + 6px)}
+}
+</style>
+<style id="pf295">
+/* v295: دو بخش در صفحهٔ قراردادها — فقط نمایش */
+.cx-top-tabs{display:flex;gap:6px;padding:4px;margin:0 0 12px;background:var(--bg-soft,#eef2f7);border:1px solid var(--line);border-radius:14px;max-width:520px}
+.cx-top-tabs button{flex:1 1 0;min-width:0;border:0;border-radius:11px;padding:10px 8px;background:transparent;color:var(--muted);font:inherit;font-size:13px;font-weight:800;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
+.cx-top-tabs button.on{background:var(--card);color:var(--navy-800,#12263a);box-shadow:0 1px 6px rgba(18,38,58,.14)}
+html[data-theme="dark"] .cx-top-tabs{background:rgba(255,255,255,.06)}
+html[data-theme="dark"] .cx-top-tabs button.on{background:#223347;color:#eef3f9}
+.osx-title{display:none}
+html[data-theme="dark"] .osx-go{background:#2a5fa8}
+/* بخش «سامانه‌های رسمی» */
+#contracts[data-cxpane="official"] .pg-head-contracts,
+#contracts[data-cxpane="official"] .cx-legal,
+#contracts[data-cxpane="official"] #cxHub,
+#contracts[data-cxpane="official"] #contractBody{display:none!important}
+#contracts[data-cxpane="official"] .osx{margin:0;border:0;background:transparent;overflow:visible}
+#contracts[data-cxpane="official"] .osx>summary{display:none}
+#contracts[data-cxpane="official"] .osx-body{border:0;padding:0}
+#contracts[data-cxpane="official"] .osx-title{display:block;font-size:15px;font-weight:900;margin:2px 0 4px}
+#contracts[data-cxpane="official"] .osx-title small{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-top:2px}
+/* بخش «قراردادهای دفتر» */
+#contracts[data-cxpane="office"] .osx{display:none}
+@media (max-width:760px){
+  .cx-top-tabs{max-width:none;margin-bottom:10px}
+  .osx-grid{grid-template-columns:1fr;gap:8px}
+  .osx-card{display:grid;grid-template-columns:34px minmax(0,1fr) auto;grid-template-areas:"ic nm go" "ic ds go";align-items:center;column-gap:10px;row-gap:2px;padding:10px 12px}
+  .osx-card .osx-ic{grid-area:ic;font-size:24px;align-self:center}
+  .osx-card .osx-nm{grid-area:nm;font-size:13.5px}
+  .osx-card .osx-ds{grid-area:ds;font-size:11.5px;line-height:1.7}
+  .osx-card .osx-go{grid-area:go;margin:0;align-self:center;padding:8px 12px;font-size:12px;white-space:nowrap}
+}
+</style>
 </head>
 <body>
   <!-- صفحه قفل ورود (افزونه v17) -->
@@ -3756,7 +3849,11 @@ html[data-theme="dark"] .pf-code .pf-code-btn{border-color:#2c3d4d;color:#dbe5ee
     </section>
 
     <!-- ==================== قراردادها ==================== -->
-    <section id="contracts" class="tab-content">
+    <section id="contracts" class="tab-content" data-cxpane="office">
+      <div class="cx-top-tabs" role="tablist" aria-label="بخش‌های قراردادها">
+        <button type="button" role="tab" class="on" data-p="office" onclick="cxPane('office')">📄 قراردادهای دفتر</button>
+        <button type="button" role="tab" data-p="official" onclick="cxPane('official')">🏛 سامانه‌های رسمی</button>
+      </div>
       <div class="pg-head pg-head-contracts">
         <div class="pg-title"><h2>📄 قراردادها</h2><div class="pg-sub">مبایعه‌نامه، اجاره‌نامه و تمدید — با پیش‌نمایش زنده و چاپ رسمی</div></div>
         <div class="contract-tabs">
@@ -3768,6 +3865,27 @@ html[data-theme="dark"] .pf-code .pf-code-btn{border-color:#2c3d4d;color:#dbe5ee
       <details class="legal-warning cx-legal"><summary>⚠️ هشدار حقوقی — برای مطالعه بزنید</summary><strong>هشدار حقوقی:</strong> متن قراردادهای این بخش یک <strong>قالب عمومی</strong> است و جنبه مشاوره حقوقی ندارد. قبل از استفاده در هر معامله واقعی، باید با <strong>قوانین جاری کشور</strong>، شرایط خاص ملک و نظر <strong>وکیل یا کارشناس حقوقی</strong> تطبیق داده شود. مسئولیت تنظیم و امضای هر قرارداد بر عهده طرفین و مشاور است.</details>
       <div id="cxHub"></div>
       <div id="contractBody"></div>
+      <details class="osx" id="osxBox">
+        <summary><span class="osx-sum-ic">🏛</span><span><b>سامانه‌های رسمی و استعلامات ملکی</b><small>میانبر به سامانه‌های ثبت قرارداد و بررسی اسناد — با اینترنت باز می‌شوند</small></span></summary>
+        <div class="osx-body">
+          <div class="osx-title">🏛 سامانه‌های رسمی و استعلامات ملکی<small>میانبر به سامانه‌های ثبت قرارداد و بررسی اسناد؛ با اینترنت باز می‌شوند.</small></div>
+          <div class="osx-h">تنظیم و ثبت قرارداد</div>
+          <div class="osx-grid"><div class="osx-card"><div class="osx-ic">📝</div><div class="osx-nm">سامانه خودنویس</div><div class="osx-ds">دسترسی به سامانه تنظیم و ثبت قراردادهای ملکی.</div><a class="osx-go" href="https://khodnevis.mrud.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div><div class="osx-card"><div class="osx-ic">🧾</div><div class="osx-nm">سامانه کاتب</div><div class="osx-ds">دسترسی به خدمات ثبتی و فرایندهای مرتبط با معاملات املاک.</div><a class="osx-go" href="https://kateb.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div></div>
+          <div class="osx-h">استعلام و بررسی اسناد</div>
+          <div class="osx-grid"><div class="osx-card"><div class="osx-ic">🔎</div><div class="osx-nm">ثبت من</div><div class="osx-ds">دسترسی به خدمات الکترونیک سازمان ثبت اسناد و املاک کشور، از جمله خدمات تصدیق اصالت اسناد و پیگیری درخواست‌های استعلام در صورت ارائه این خدمات.</div><a class="osx-go" href="https://my.ssaa.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div><div class="osx-card"><div class="osx-ic">🏛</div><div class="osx-nm">سازمان ثبت اسناد و املاک کشور</div><div class="osx-ds">دسترسی به درگاه رسمی سازمان و خدمات ثبتی.</div><a class="osx-go" href="https://ssaa.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div></div>
+          <div class="osx-h">خدمات ملکی و اطلاعات سکونتی</div>
+          <div class="osx-grid"><div class="osx-card"><div class="osx-ic">🏘</div><div class="osx-nm">سامانه ملی املاک و اسکان</div><div class="osx-ds">دسترسی به خدمات ملکی و اطلاعات سکونتی، از جمله پیگیری کد رهگیری و اطلاعات مرتبط با معاملات و اجاره.</div><a class="osx-go" href="https://amlak.mrud.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div></div>
+          <div class="osx-h">راهنمای بررسی مدارک ملکی</div>
+          <div class="osx-guide">
+            <details><summary>شناسه یکتا و کد جام سند</summary><p>پیش از معامله، شناسه یکتای سند را از روی سند بخوانید و با خدمات رسمی ثبت تطبیق دهید. کد جام و مشخصات مالک/ملک باید با اصل سند و هویت طرف معامله هم‌خوان باشد.</p></details>
+            <details><summary>پلاک ثبتی اصلی و فرعی</summary><p>پلاک اصلی و فرعی، بخش ثبتی، شماره صفحه و دفتر و مساحت را با سند و استعلام ثبتی مقایسه کنید. هرگونه مغایرت در پلاک یا مساحت را پیش از تنظیم قرارداد روشن کنید.</p></details>
+            <details><summary>وکالت‌نامه و حدود اختیارات وکیل</summary><p>تاریخ، دفترخانه، شماره و حدود اختیارات وکیل (فروش، دریافت ثمن، حق توکیل، عزل‌ناپذیری) را بررسی کنید و اعتبار و باقی‌بودن وکالت را از دفترخانهٔ صادرکننده یا سامانهٔ رسمی تأیید بگیرید.</p></details>
+            <details><summary>گواهی انحصار وراثت و مدارک وراث</summary><p>گواهی انحصار وراثت باید همهٔ ورثه و سهم هرکدام را نشان دهد. برای معامله، رضایت یا امضای همهٔ وراث (یا وکیل معتبر آن‌ها) لازم است. وضعیت مفقودی، صغیر یا محجور بودن وارث را جدا بررسی کنید.</p></details>
+            <details><summary>وضعیت رهن، بازداشت و محدودیت نقل‌وانتقال</summary><p>پیش از معامله، آخرین وضعیت ثبتی ملک از نظر رهن، بازداشت، توقیف یا سایر محدودیت‌ها را از مراجع رسمی (ثبت اسناد/دفترخانه) استعلام بگیرید؛ هرگونه محدودیت نقل‌وانتقال را پیش از تنظیم قرارداد روشن کنید.</p></details>
+          </div>
+          <div class="osx-warn">⚠️ اطلاعات این بخش صرفاً راهنمای استفاده از سامانه‌هاست و نرم‌افزار هیچ استعلامی انجام نمی‌دهد. این اطلاعات جایگزین استعلام رسمی، بررسی اصالت مدارک یا مشاوره حقوقی نیست. مسئولیت احراز هویت، مالکیت و اختیار قانونی طرفین باید پیش از تنظیم قرارداد بررسی شود.</div>
+        </div>
+      </details>
     </section>
 
     <!-- ==================== هوش مصنوعی ==================== -->
@@ -3972,6 +4090,7 @@ html[data-theme="dark"] .pf-code .pf-code-btn{border-color:#2c3d4d;color:#dbe5ee
           <button class="btn btn-ghost" onclick="shareBackup()">📤 ارسال پشتیبان (تلگرام / ایمیل)</button>
           <button class="btn btn-ghost" onclick="restoreClick()">📥 بازیابی از فایل JSON</button>
           <button class="btn btn-ghost" onclick="renderBackupHistory()">🕘 نسخه‌های ذخیره‌شده</button>
+          <button class="btn btn-ghost" onclick="undoLastRestore()">↩️ برگشت به قبل از آخرین بازیابی</button>
         </div>
         <input type="file" id="restoreFile" style="display:none" onchange="restoreData(event)">
         <div id="backupHistoryBox" style="margin-top:12px"></div>
@@ -4029,7 +4148,7 @@ html[data-theme="dark"] .pf-code .pf-code-btn{border-color:#2c3d4d;color:#dbe5ee
       <div class="card" style="border:1.5px solid var(--gold-500)">
         <h3 style="color:var(--navy-800);margin-bottom:12px">🔐 قفل ورود</h3>
         <div class="switch-row">
-          <div><div class="txt">فعال‌سازی قفل ورود به برنامه</div><div class="sub">با فعال‌شدن، هر بار باز کردن برنامه صفحه رمز نمایش داده می‌شود.</div></div>
+          <div><div class="txt">فعال‌سازی قفل ورود به برنامه</div><div class="sub">با فعال‌شدن، هر بار باز کردن برنامه صفحه رمز نمایش داده می‌شود. این قفل مانع دید و دسترسی عادی دیگران به برنامه است؛ اطلاعات را رمزنگاری نمی‌کند و جایگزین قفل صفحهٔ گوشی نیست.</div></div>
           <label class="switch"><input type="checkbox" id="lock_enable" onchange="lockEnableChanged()"><span class="slider"></span></label>
         </div>
         <div id="lockFields" style="display:none;margin-top:10px">
@@ -4171,10 +4290,17 @@ if(!window.CanvasRenderingContext2D || typeof CanvasRenderingContext2D.prototype
 const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
-const APP_VERSION = 'v288 — ۱۴۰۵/۰۹/۱۴ ساعت ۲۰:۰۰';
+const APP_VERSION = 'v295 — ۱۴۰۵/۰۹/۱۵ ساعت ۱۵:۴۵';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v295', date:'۱۴۰۵/۰۹/۱۵ — ۱۵:۴۵', items:['قراردادها: صفحه به دو بخش «قراردادهای دفتر» (فرم، قراردادهای اخیر، ذخیره/پیش‌نمایش/چاپ) و «سامانه‌های رسمی» (خودنویس، کاتب، ثبت من، سازمان ثبت، املاک و اسکان و راهنمای مدارک) تقسیم شد. منطق و متن قراردادها تغییری نکرده.'] },
+  { v:'v294', date:'۱۴۰۵/۰۹/۱۵ — ۱۵:۱۵', items:['قراردادها (ظاهر): سامانه‌های رسمی به انتهای صفحه رفت؛ نوار ذخیره/پیش‌نمایش/چاپ فشرده‌تر و چسبیده به بالای منوی پایین شد و با باز شدن صفحه‌کلید بالای آن می‌ماند؛ آخرین قراردادها در موبایل فهرست عمودی بدون بریدگی شد؛ فاصله‌ها و هشدار حقوقی جمع‌وجورتر شد. منطق قراردادها تغییری نکرده.'] },
+  { v:'v293', date:'۱۴۰۵/۰۹/۱۵ — ۱۴:۴۵', items:['ذخیره‌سازی: اگر حافظهٔ سریع مرورگر پر شود، اطلاعات همچنان در حافظهٔ اصلی ذخیره می‌شود و هشدار نمایش داده می‌شود؛ هشدار زودهنگام پر شدن فضا اضافه شد.','پشتیبان‌گیری: بازیابی فقط فایل‌های مربوط به این برنامه را می‌پذیرد، پیش از بازیابی نسخهٔ امن از اطلاعات فعلی گرفته می‌شود و دکمهٔ «برگشت به قبل از آخرین بازیابی» اضافه شد.','تنظیمات امنیت: توضیح قفل ورود شفاف‌تر شد.'] },
+  { v:'v292', date:'۱۴۰۵/۰۹/۱۵ — ۱۴:۱۵', items:['قراردادها: افزودن سامانه ملی املاک و اسکان، تکمیل عناوین راهنمای مدارک و متن هشدار حقوقی در بخش سامانه‌های رسمی.'] },
+  { v:'v291', date:'۱۴۰۵/۰۹/۱۵ — ۱۴:۰۰', items:['قراردادها: بخش «سامانه‌های رسمی و استعلامات ملکی» به بالای صفحه منتقل شد تا بدون اسکرول دیده شود.'] },
+  { v:'v290', date:'۱۴۰۵/۰۹/۱۵ — ۱۳:۴۵', items:['قراردادها: بخش جدید «سامانه‌های رسمی و استعلامات ملکی» — میانبر به خودنویس، کاتب، ثبت من و سازمان ثبت اسناد (در تب جدید) و راهنمای بررسی مدارک ملکی. فقط راهنما و لینک است؛ متن قراردادها تغییری نکرده.'] },
+  { v:'v289', date:'۱۴۰۵/۰۹/۱۵ — ۰۹:۰۰', items:['لایسنس: هنگام فعال‌سازی و بررسی دوره‌ای، نوع و مشخصات دستگاه (گوشی/تبلت/سیستم، سیستم‌عامل، مدل در صورت امکان، مرورگر) برای مدیر لایسنس ثبت می‌شود؛ هیچ اطلاعات شخصی یا داده‌ای از برنامه ارسال نمی‌شود.'] },
   { v:'v288', date:'۱۴۰۵/۰۹/۱۴ — ۲۰:۰۰', items:['«لیست مشتری‌پسند» هم ستون «کد فایل» دارد (مثل لیست همکاری). فوتر لیست‌های چاپی دیگر به صفحهٔ دوم سرریز نمی‌شود (فشرده‌سازی دقیق‌تر برای جا شدن کل جدول و فوتر در یک برگ A4). در «لیست فایل‌های ملکی» امضای «شاهد ۱» و «شاهد ۲» حذف شد.'] },
   { v:'v287', date:'۱۴۰۵/۰۹/۱۴ — ۱۹:۱۵', items:['«🖨 چاپ لیست» در ابزارهای فایلینگ هم‌طرح لیست همکاری شد: ستون «نوع معامله» با برچسب یکدست، قیمت‌های تک‌خطی و هم‌تراز، ستون وضعیت، فشرده‌سازی خودکار در یک برگ A4 و بدون شکستن ردیف بین صفحه‌ها. حالا هر سه لیست ابزارها (چاپ لیست، مشتری‌پسند، همکار) یک ظاهر دارند.'] },
   { v:'v286', date:'۱۴۰۵/۰۹/۱۴ — ۱۸:۳۰', items:['چاپ/PDF «🤝 لیست همکار» (ابزارها): همان جدول جدید لیست همکاری — ستون جدای «نوع معامله» و قیمت‌های تک‌خطی و هم‌تراز؛ ردیف‌ها بین دو صفحه نمی‌شکنند و لیست تا جای ممکن در یک برگ A4 جا داده می‌شود (فشرده‌سازی خودکار).'] },
@@ -4968,9 +5094,43 @@ async function licFetch(url, ms){
   try { return await fetch(url, ctl ? { signal: ctl.signal } : undefined); }
   finally { if(t) clearTimeout(t); }
 }
+// مشخصات دستگاه برای شیت لایسنس: «نوع|سیستم‌عامل|مدل|مرورگر|اندازهٔ صفحه»؛ مدل فقط در Chrome/Edge اندروید در دسترس است (آیفون و ویندوز مدل دقیق نمی‌دهند)
+let _licDevInfo = null;
+async function licDeviceInfo(){
+  if(_licDevInfo) return _licDevInfo;
+  let t = 'd', os = '', model = '', br = '';
+  try{
+    const ua = navigator.userAgent || '', uad = navigator.userAgentData;
+    let hi = null;
+    if(uad && uad.getHighEntropyValues){ try{ hi = await Promise.race([uad.getHighEntropyValues(['model','platform','platformVersion']), new Promise(r => setTimeout(() => r(null), 600))]); }catch(e){} }
+    const isIpad = /iPad/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+    if(/iPhone|iPod/.test(ua)){ t = 'm'; os = 'iOS ' + ((ua.match(/OS (\d+)[_\d]*/) || [])[1] || ''); model = 'iPhone'; }
+    else if(isIpad){ t = 't'; os = 'iPadOS'; model = 'iPad'; }
+    else if(/Android/.test(ua)){
+      t = /Mobile/.test(ua) ? 'm' : 't';
+      const v = (hi && hi.platformVersion) || (ua.match(/Android ([\d.]+)/) || [])[1] || '';
+      os = 'Android ' + String(v).split('.')[0];
+      model = (hi && hi.model) || ((ua.match(/;\s*([^;)]+)\s+Build/) || [])[1]) || '';
+    } else if(/Windows/.test(ua)){
+      const pv = parseInt(String((hi && hi.platformVersion) || '0').split('.')[0], 10);
+      os = pv >= 13 ? 'Windows 11' : 'Windows 10'; if(!hi) os = 'Windows';
+    } else if(/Macintosh|Mac OS X/.test(ua)){ os = 'macOS'; }
+    else if(/Linux|X11|CrOS/.test(ua)){ os = /CrOS/.test(ua) ? 'ChromeOS' : 'Linux'; }
+    if(/Edg\//.test(ua)) br = 'Edge ' + ((ua.match(/Edg\/(\d+)/) || [])[1] || '');
+    else if(/SamsungBrowser/.test(ua)) br = 'Samsung ' + ((ua.match(/SamsungBrowser\/(\d+)/) || [])[1] || '');
+    else if(/Firefox|FxiOS/.test(ua)) br = 'Firefox ' + ((ua.match(/(?:Firefox|FxiOS)\/(\d+)/) || [])[1] || '');
+    else if(/Chrome|CriOS/.test(ua)) br = 'Chrome ' + ((ua.match(/(?:Chrome|CriOS)\/(\d+)/) || [])[1] || '');
+    else if(/Safari/.test(ua)) br = 'Safari ' + ((ua.match(/Version\/(\d+)/) || [])[1] || '');
+    const standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone;
+    if(standalone) br += ' (نصب‌شده)';
+    const sc = Math.round(screen.width || 0) + 'x' + Math.round(screen.height || 0);
+    _licDevInfo = [t, os, model, br.trim(), sc].map(x => String(x).replace(/[|]/g, ' ')).join('|').slice(0, 160);
+  }catch(e){ _licDevInfo = ''; }
+  return _licDevInfo;
+}
 async function activateLicense(licenseKey){
   const deviceId = getOrCreateDeviceId();
-  const url = LICENSE_API_URL + '?action=activate&key=' + encodeURIComponent(licenseKey) + '&deviceId=' + encodeURIComponent(deviceId);
+  const url = LICENSE_API_URL + '?action=activate&key=' + encodeURIComponent(licenseKey) + '&deviceId=' + encodeURIComponent(deviceId) + '&dev=' + encodeURIComponent(await licDeviceInfo());
   const res = await licFetch(url, 20000);
   const data = await res.json();
   if(data.ok){
@@ -4983,7 +5143,7 @@ async function revalidateLicense(){
   const state = getLicenseState();
   if(!state || !state.key) return false;
   try {
-    const url = LICENSE_API_URL + '?action=validate&key=' + encodeURIComponent(state.key) + '&deviceId=' + encodeURIComponent(state.deviceId || '');
+    const url = LICENSE_API_URL + '?action=validate&key=' + encodeURIComponent(state.key) + '&deviceId=' + encodeURIComponent(state.deviceId || '') + '&dev=' + encodeURIComponent(await licDeviceInfo());
     const res = await licFetch(url, 10000);
     const data = await res.json();
     const status = String(data.status || data.state || '').toLowerCase();
@@ -5124,24 +5284,40 @@ async function initLicenseGate(){
   return true;
 }
 var _dbStamp = 0;
+var _lsFullWarnAt = 0;
 function saveDB(){
   _dbStamp++;
-  try {
-    const payload = JSON.stringify(DB);
-    localStorage.setItem(KEY, payload);
-    const ts = Date.now();
-    try{ localStorage.setItem(KEY + '__ts', String(ts)); }catch(e){}
-    fsWrite(payload);
-    saveDBToIndexedDB(ts); // نوشتن موازی و بی‌صدا در IndexedDB (بدون توقف روند برنامه)
-  } catch(e){ toast('خطا در ذخیره‌سازی (حافظه پر است؟)', true); }
+  let payload;
+  try { payload = JSON.stringify(DB); }
+  catch(e){ toast('خطا در ذخیره‌سازی (داده قابل ذخیره نیست)', true); return; }
+  const ts = Date.now();
+  // لایه ۱: localStorage — اگر سهمیه پر باشد، دیگر مانع نوشتن در IndexedDB نمی‌شود (v293)
+  let lsOk = true;
+  try { localStorage.setItem(KEY, payload); }
+  catch(e){ lsOk = false; }
+  if(lsOk){ try{ localStorage.setItem(KEY + '__ts', String(ts)); }catch(e){} }
+  try{ fsWrite(payload); }catch(e){}
+  // لایه ۲: IndexedDB (ظرفیت بسیار بیشتر). مهر زمان آن بزرگ‌تر می‌ماند و هنگام بارگذاری نسخهٔ جدیدتر انتخاب می‌شود.
+  const idbP = saveDBToIndexedDB(ts);
+  if(!lsOk){
+    Promise.resolve(idbP).then(ok => {
+      if(ok){
+        if(Date.now() - _lsFullWarnAt > 600000){
+          _lsFullWarnAt = Date.now();
+          toast('⚠️ حافظهٔ سریع مرورگر پر است؛ اطلاعات در حافظهٔ اصلی ذخیره شد. از «تنظیمات ← پشتیبان‌گیری» نسخه بگیرید و عکس‌های اضافه را کم کنید.', true);
+        }
+      } else toast('❌ ذخیره‌سازی ناموفق بود (حافظه پر است). همین حالا پشتیبان بگیرید و عکس‌های حجیم را حذف کنید.', true);
+    });
+  }
 }
 // نوشتن ناهمزمان در IndexedDB. عمداً await نمی‌شود تا تمام ۴۴+ محل فراخوانی
 // saveDB() در سراسر برنامه بدون نیاز به تغییر، همچنان به‌صورت sync کار کنند.
 function saveDBToIndexedDB(ts){
   try{
     // مهر زمان فقط بعد از موفقیت نوشتن داده ثبت می‌شود؛ اگر نوشتن ناقص بماند، نسخهٔ localStorage جدیدتر شناخته می‌شود
-    if(window.__crmDB) window.__crmDB.set(KEY, DB).then(() => window.__crmDB.set(KEY + '__ts', ts || Date.now())).catch(e => console.error('نوشتن در IndexedDB ناموفق بود:', e));
+    if(window.__crmDB) return window.__crmDB.set(KEY, DB).then(() => window.__crmDB.set(KEY + '__ts', ts || Date.now())).then(() => true).catch(e => { console.error('نوشتن در IndexedDB ناموفق بود:', e); return false; });
   }catch(e){}
+  return Promise.resolve(false);
 }
 
 // ============================================================
@@ -13748,6 +13924,21 @@ async function shareBackup(){
   }catch(e){ if(e && e.name !== 'AbortError') toast('ارسال پشتیبان ناموفق بود: ' + ((e && (e.name || e.message)) || ''), true); }
 }
 
+// هشدار زودهنگام پر شدن فضا (v293)
+async function checkStorageHealth(){
+  let warn = '';
+  try{
+    const kb = Math.round((localStorage.getItem(KEY) || '').length / 1024);
+    if(kb > 3500) warn = 'حجم اطلاعات برنامه نزدیک سقف حافظهٔ سریع مرورگر است (' + faNum(kb) + ' کیلوبایت).';
+  }catch(e){}
+  try{
+    if(!warn && navigator.storage && navigator.storage.estimate){
+      const e = await navigator.storage.estimate();
+      if(e && e.quota && e.usage / e.quota > 0.8) warn = 'فضای ذخیره‌سازی دستگاه رو به پر شدن است.';
+    }
+  }catch(e){}
+  if(warn) setTimeout(() => toast('⚠️ ' + warn + ' پشتیبان بگیرید و عکس‌های اضافه را کم کنید.', true), 3500);
+}
 async function backupData(auto){
   const now = new Date();
 const stamp = jFileStamp(now);
@@ -13829,7 +14020,39 @@ function normalizeImportedData(obj){
   return normalizeDB(out);
 }
 // اعمال یک شیء پشتیبان (چه از فایل انتخابی، چه از پوشهٔ ذخیره) با تأیید کاربر
+const RESTORE_KNOWN_KEYS = ['leads','properties','deals','contracts','expenses','checks','tasks','settings'];
+function validateBackupObject(obj){
+  if(!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('ساختار فایل معتبر نیست');
+  if(obj.app && obj.app !== 'crm-amlak') throw new Error('این فایل متعلق به این برنامه نیست');
+  const src = (obj.data && typeof obj.data === 'object') ? obj.data : obj;
+  const hits = RESTORE_KNOWN_KEYS.filter(k => src[k] !== undefined);
+  if(!hits.length) throw new Error('فایل پشتیبان این برنامه نیست (هیچ بخش شناخته‌شده‌ای ندارد)');
+  RESTORE_KNOWN_KEYS.forEach(k => { if(k !== 'settings' && src[k] !== undefined && !Array.isArray(src[k])) throw new Error('بخش «' + k + '» در فایل خراب است'); });
+  return src;
+}
+// قبل از هر بازیابی، نسخهٔ فعلی در IndexedDB نگه داشته می‌شود تا قابل برگشت باشد (v293)
+async function savePreRestoreSnapshot(){
+  try{
+    await window.__crmDBReady;
+    await window.__crmDB.set(KEY + '__prerestore', { at: Date.now(), raw: JSON.stringify(DB) });
+    return true;
+  }catch(e){ console.error('ساخت نسخهٔ امن پیش از بازیابی ناموفق بود:', e); return false; }
+}
+async function undoLastRestore(){
+  let snap = null;
+  try{ await window.__crmDBReady; snap = await window.__crmDB.get(KEY + '__prerestore'); }catch(e){}
+  if(!snap || !snap.raw){ toast('نسخهٔ قبل از بازیابی پیدا نشد', true); return; }
+  const when = new Date(snap.at).toLocaleString('fa-IR');
+  if(!(await crmConfirm('اطلاعات به وضعیت قبل از آخرین بازیابی (' + when + ') برگردانده شود؟\n\nاطلاعات فعلی با آن جایگزین می‌شود.'))) return;
+  try{
+    DB = normalizeDB(JSON.parse(snap.raw));
+    saveDB();
+    toast('✅ به نسخهٔ قبل از بازیابی برگشت');
+    setTimeout(() => location.reload(), 400);
+  }catch(e){ toast('❌ برگرداندن ناموفق بود', true); }
+}
 async function crmApplyRestore(obj){
+  validateBackupObject(obj);
   const data = normalizeImportedData(obj);
   const msg = '⚠️ همه اطلاعات فعلی با محتوای فایل جایگزین می‌شود.\n\n' +
     'لیدها: ' + faNum(data.leads.length) + '\n' +
@@ -13839,6 +14062,9 @@ async function crmApplyRestore(obj){
     'چک‌ها: ' + faNum(data.checks.length) + '\n' +
     'قراردادها: ' + faNum(data.contracts.length) + '\n\nادامه می‌دهید؟';
   if(!(await crmConfirm(msg))) return false;
+  if(!(await savePreRestoreSnapshot())){
+    if(!(await crmConfirm('ساخت نسخهٔ امن از اطلاعات فعلی ناموفق بود (ممکن است فضا کم باشد). بدون آن ادامه می‌دهید؟'))) return false;
+  }
   DB = data;
   saveDB();
   renderAll();
@@ -15096,6 +15322,7 @@ async function init(){
   clearAIChat();
   renderBackupInfo();
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}
+  try{ checkStorageHealth(); }catch(e){}
   toast('🚀 برنامه آماده به کار است');
   try{
     const hasData = (DB.leads?.length||0) + (DB.properties?.length||0) + (DB.deals?.length||0) > 0;
@@ -19659,6 +19886,7 @@ pwaUpdateNetStatus();
           +'<div class="n">'+esc2(c.title||c.name||'بدون عنوان')+'</div>'
           +'<div class="d">'+d+'</div></div>';
       }).join('')+'</div>';
+      if(list.length>3) h+='<button type="button" class="cx-more-btn" onclick="var r=this.closest(\'.cx-recent\');r.classList.toggle(\'open\');this.textContent=r.classList.contains(\'open\')?\'نمایش کمتر ▲\':\'نمایش بیشتر ▼\'">نمایش بیشتر ▼</button>';
     }
     return h+'</div></div>';
   }
@@ -19995,6 +20223,50 @@ function stShowFor(elId){ const el=document.getElementById(elId); const pane=el&
   let last='office'; try{ last=localStorage.getItem('crm_settings_pane')||'office'; }catch(e){}
   const init=()=>stShow(last);
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+</script>
+<script id="ux294js">
+(function(){
+  /* v294: اندازهٔ واقعی منوی پایین و وضعیت صفحه‌کلید موبایل برای نوار عملیات قراردادها (فقط ظاهر) */
+  var root=document.documentElement;
+  function nav(){ try{ var n=document.getElementById('mobileBottomNav'); var h=(n&&n.offsetHeight)||0; if(h) root.style.setProperty('--mbnh',h+'px'); }catch(e){} }
+  function kb(){
+    try{
+      var vv=window.visualViewport; if(!vv) return;
+      var diff=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);
+      var open=diff>120 && /INPUT|TEXTAREA|SELECT/.test((document.activeElement||{}).tagName||'');
+      root.classList.toggle('cx-kb',open);
+      root.style.setProperty('--kbh',open?Math.round(diff)+'px':'0px');
+    }catch(e){}
+  }
+  window.__cxKbUpdate=kb;
+  nav(); window.addEventListener('resize',nav); setTimeout(nav,800);
+  if(window.visualViewport){ visualViewport.addEventListener('resize',kb); visualViewport.addEventListener('scroll',kb); }
+  document.addEventListener('focusout',function(){ setTimeout(kb,200); });
+})();
+</script>
+<script id="ux295js">
+(function(){
+  /* v295: جابه‌جایی بین «قراردادهای دفتر» و «سامانه‌های رسمی» (فقط نمایش؛ منطق قراردادها دست‌نخورده) */
+  function sec(){ return document.getElementById('contracts'); }
+  window.cxPane=function(p){
+    var c=sec(); if(!c) return;
+    p = p==='official' ? 'official' : 'office';
+    c.setAttribute('data-cxpane',p);
+    [].forEach.call(c.querySelectorAll('.cx-top-tabs button'),function(b){ var on=b.getAttribute('data-p')===p; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
+    var d=document.getElementById('osxBox'); if(d) d.open=(p==='official');
+  };
+  /* هر کاری که قرارداد را باز می‌کند (تازه، ویرایش، تب نوع) باید بخش «قراردادهای دفتر» را نشان دهد */
+  ['switchTab','switchContractTab','loadContract','cxNew','loadDraft'].forEach(function(n){
+    try{
+      var f=window[n]; if(typeof f!=='function') return;
+      var w=function(){
+        if(n!=='switchTab' || arguments[0]==='contracts'){ try{ cxPane('office'); }catch(e){} }
+        return f.apply(this,arguments);
+      };
+      window[n]=w; try{ eval(n+'=w'); }catch(e){}
+    }catch(e){}
+  });
 })();
 </script>
 </body>
