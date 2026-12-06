@@ -1787,8 +1787,8 @@ html[data-theme="dark"] .addr-dup-hint{background:#3a2e12;color:#f3d98a;border-c
   #leads .pg-actions .pg-primary{flex:1.3;order:1;justify-content:center}
   #leads .pg-actions .pg-secondary{flex:1;order:2;justify-content:center}
   #leads .pg-actions .pg-menu{order:3;flex:0 0 auto}
-  #leads .pg-menu>summary{font-size:0!important;width:44px;height:100%;min-height:42px;padding:0!important;display:flex;align-items:center;justify-content:center}
-  #leads .pg-menu>summary::before{content:'⋯';font-size:22px;line-height:1;font-weight:800;color:var(--navy-800)}
+  #leads .pg-menu>summary{font-size:12.5px!important;font-weight:800;min-width:72px;height:100%;min-height:42px;padding:0 10px!important;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+  #leads .pg-menu>summary::before{content:none}
   #leads .pg-card{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;margin-bottom:6px}
   #leads #leadStatusChips{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:2px 2px 8px;scrollbar-width:none}
   #leads #leadStatusChips::-webkit-scrollbar{display:none}
@@ -1837,9 +1837,9 @@ html[data-theme="dark"] .addr-dup-hint{background:#3a2e12;color:#f3d98a;border-c
   #leadsTable td[data-label="عملیات"]{order:11;flex:0 0 100%!important;display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;border-top:1px solid #edf1f5!important;padding-top:12px!important;margin-top:2px}
   #leadsTable td[data-label="عملیات"] .btn{height:38px;min-width:38px;padding:0 12px;border-radius:12px;box-shadow:none;font-size:12.5px;font-weight:700;background:#f3f6f9;color:#173f5f;border:1px solid #e3e9ef}
   #leadsTable td[data-label="عملیات"] .btn-tel{order:1;background:#0f2a43;color:#fff;border-color:#0f2a43;padding:0 18px}
-  #leadsTable td[data-label="عملیات"] .btn-tel::after{content:' تماس'}
+  /* v304: عنوان تماس در خود دکمه است */
   #leadsTable td[data-label="عملیات"] .btn-wa{order:2;background:#fff;color:#12703f;border-color:#b9dfca;padding:0 16px}
-  #leadsTable td[data-label="عملیات"] .btn-wa::after{content:' واتساپ'}
+  /* v304: عنوان واتساپ در خود دکمه است */
   #leadsTable td[data-label="عملیات"] .btn-success{order:3}
   #leadsTable td[data-label="عملیات"] .lead-more-btn{display:inline-flex!important;align-items:center;justify-content:center;order:4;margin-inline-start:auto;font-size:18px;letter-spacing:1px}
   #leadsTable td[data-label="عملیات"] .btn:not(.btn-tel):not(.btn-wa):not(.btn-success):not(.lead-more-btn){order:5;display:none}
@@ -3427,6 +3427,171 @@ html[data-theme="dark"] .osx-go{background:#2a5fa8}
   .osx-card .osx-go{grid-area:go;margin:0;align-self:center;padding:8px 12px;font-size:12px;white-space:nowrap}
 }
 </style>
+<style id="pf297">
+/* v297: پوسته دسکتاپ (فقط وقتی عرض صفحه ≥ ۱۱۰۰ و کلاس dsk روی html فعال است). موبایل و تبلت دست‌نخورده‌اند. */
+html.dsk{--dsk-w:236px;--dsk-hh:58px}
+html.dsk.dsk-col{--dsk-w:68px}
+html.dsk header{display:flex!important;flex-direction:row!important;align-items:center!important;gap:12px!important;grid-template-columns:none!important;grid-template-areas:none!important;height:var(--dsk-hh)!important;min-height:var(--dsk-hh)!important;padding:0 20px!important;position:sticky!important;top:0!important;z-index:60!important;overflow:visible}
+html.dsk header .header-top,html.dsk header .header-search-row{display:contents!important}
+html.dsk header .brand-box{order:1;flex:none;margin:0}
+html.dsk header h1{display:flex!important;flex-direction:row!important;gap:6px!important;font-size:16px!important;white-space:nowrap;margin:0}
+html.dsk header h1 .h1-line2,html.dsk header .h1-line2{display:inline!important}
+html.dsk header .brand-logo{width:34px;height:34px;font-size:18px;border-radius:10px}
+html.dsk header .header-meta-row{order:2;flex:none;display:flex!important;align-items:center;gap:6px;margin:0!important;padding:0!important;grid-area:auto!important}
+html.dsk header .header-date-pill{display:none!important}
+html.dsk header .header-filter-btn{order:3;flex:none}
+html.dsk header .header-search{order:4;flex:1 1 280px!important;max-width:560px;min-width:160px;width:auto!important;margin-inline:auto 0}
+html.dsk header .header-bell{order:5;flex:none}
+html.dsk header .header-tools{order:6;flex:none;margin-inline-start:auto!important;display:flex!important;align-items:center;gap:6px;grid-area:auto!important}
+html.dsk header #workspaceNav,html.dsk header #workspaceSubnav{display:none!important}
+html.dsk #dskSide{position:fixed;top:var(--dsk-hh);right:0;bottom:0;width:var(--dsk-w);z-index:50;background:var(--card,#fff);border-inline-start:1px solid var(--line);box-shadow:-4px 0 18px rgba(18,38,58,.06);overflow-y:auto;overflow-x:hidden;padding:12px 10px 8px;display:flex;flex-direction:column;gap:4px;transition:width .18s}
+html.dsk main{margin-right:var(--dsk-w)!important;margin-left:0!important;max-width:none!important;padding:22px 28px 40px!important;transition:margin .18s}
+html.dsk main>.tab-content{max-width:1560px;margin-inline:auto}
+html.dsk main{padding:20px 22px 40px!important}
+html.dsk .table-wrap th,html.dsk .table-wrap td{padding-inline:8px!important}
+html.dsk .table-wrap td .btn-xs{padding-inline:7px}
+html.dsk #leadsTable td[data-label="عملیات"]{white-space:normal!important;min-width:150px;max-width:190px}
+html.dsk #leadsTable td[data-label="عملیات"] .btn-xs{margin:1px}
+html.dsk .mobile-bottom-nav{display:none!important}
+.dsk-g{display:flex;flex-direction:column;gap:1px;margin-bottom:4px}
+.dsk-gt{font-size:11px;font-weight:800;color:var(--muted);padding:5px 10px 2px;white-space:nowrap}
+.dsk-it{display:flex;align-items:center;gap:10px;width:100%;height:36px;min-height:0!important;padding:0 10px;line-height:1;border:0;border-radius:10px;background:transparent;color:var(--navy-900,#12263a);font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;text-align:start;position:relative;white-space:nowrap}
+.dsk-it:hover{background:var(--bg-soft,#eef2f7)}
+.dsk-it.on{background:var(--navy-800,#12263a);color:#fff}
+.dsk-it.on::before{content:"";position:absolute;inset-block:8px;inset-inline-start:-10px;width:3px;border-radius:3px;background:#c9a227}
+.dsk-ic{font-size:17px;width:22px;text-align:center;flex:none}
+.dsk-tx{overflow:hidden;text-overflow:ellipsis}
+.dsk-foot{margin-top:auto;display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--line)}
+.dsk-toggle{color:var(--muted)!important;font-weight:600!important;font-size:12.5px!important;margin-bottom:2px}
+.dsk-foot .dsk-it{font-weight:600;color:var(--muted);font-size:12.5px}
+html.dsk.dsk-col .dsk-tx,html.dsk.dsk-col .dsk-gt{display:none}
+html.dsk.dsk-col .dsk-it{justify-content:center;padding:0}
+html.dsk.dsk-col .dsk-g{border-bottom:1px solid var(--line);padding-bottom:6px}
+html.dsk.dsk-col .dsk-it.on::before{inset-inline-start:-10px}
+html[data-theme="dark"] #dskSide{background:#14202e;border-color:rgba(255,255,255,.08)}
+html[data-theme="dark"] .dsk-it{color:#dce6f1}
+html[data-theme="dark"] .dsk-it:hover{background:rgba(255,255,255,.07)}
+html[data-theme="dark"] .dsk-it.on{background:#2a4a6d;color:#fff}
+#dskSide{display:none}
+html.dsk #dskSide{display:flex}
+/* نوار هشدار پشتیبان (جایگزین توست روی دسکتاپ؛ روی محتوا نمی‌افتد) */
+#dskNotice{display:none}
+html.dsk #dskNotice{display:flex;align-items:center;gap:10px;margin:0 auto 14px;max-width:1560px;padding:9px 14px;border-radius:12px;background:#fff6e0;color:#7a5a00;border:1px solid #f0d890;font-size:12.5px;font-weight:700}
+html.dsk #dskNotice .dn-t{flex:1}
+html.dsk #dskNotice button{border:0;border-radius:9px;padding:6px 12px;font:inherit;font-size:12px;font-weight:800;cursor:pointer}
+html.dsk #dskNotice .dn-go{background:#12263a;color:#fff}
+html.dsk #dskNotice .dn-x{background:transparent;color:inherit;padding:6px 8px}
+html[data-theme="dark"].dsk #dskNotice{background:#3a2f12;color:#f0d890;border-color:#5c4a1c}
+</style>
+<style id="pf298">
+@media (min-width:1100px){
+  html.dsk #dashboard>#dashOnboard,html.dsk #dashboard>.quick-actions-row,html.dsk #dashboard>#dashKpis{column-span:all}
+  html.dsk #dashboard>.dash-greeting{margin-bottom:8px}
+  html.dsk #dashboard .quick-actions-row{display:flex;align-items:center;gap:14px;padding:10px 14px}
+  html.dsk #dashboard .quick-actions-row .qar-label span{display:none}
+  html.dsk #dashboard .quick-actions-row .qar-label{flex:none;display:flex;flex-direction:column;gap:2px;min-width:70px}
+  html.dsk #dashboard .quick-actions-row .qar-scroll{flex:1;min-width:0;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px;overflow:visible;padding:0}
+  html.dsk #dashboard .qar-btn{min-width:0;flex:none;height:50px;padding:4px 3px;flex-direction:column;display:flex;align-items:center;justify-content:center;gap:2px;white-space:normal;line-height:1.25;text-align:center;font-size:10.5px}
+  html.dsk #dashboard .qar-btn .qar-ic{margin:0;font-size:15px}
+  html.dsk #dashKpis{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-bottom:14px}
+  html.dsk #dashKpis .dk-card{min-height:96px;height:100%;justify-content:center}
+  html.dsk #dashOnboard .ob-card{padding:12px 16px}
+  html.dsk #dashOnboard .ob-steps,html.dsk #dashOnboard .ob-card{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:18px}
+  html.dsk #dashOnboard .ob-card>.ob-top,html.dsk #dashOnboard .ob-card>.ob-bar,html.dsk #dashOnboard .ob-card>.ob-ex{grid-column:1/-1}
+  html.dsk #dashOnboard .ob-step{border-top:0;grid-template-columns:30px minmax(0,1fr);align-items:start;padding:8px 0}
+  html.dsk #dashOnboard .ob-step>.btn{grid-column:2;justify-self:start;margin-top:4px}
+  html.dsk #dashOnboard .ob-ex{border-top:1px dashed var(--line);margin-top:6px;padding-top:8px}
+}
+</style>
+<style id="pf299">
+.pr-more{display:none}
+@media (min-width:1100px){
+  html.dsk #leadsTable td[data-label="عملیات"]{white-space:nowrap!important;min-width:0;max-width:none;display:table-cell}
+  html.dsk #leadsTable td[data-label="عملیات"] .lead-more-btn{display:inline-flex!important;order:0;margin:1px;font-size:16px;letter-spacing:1px}
+  html.dsk #leadsTable td[data-label="عملیات"] .btn:not(.btn-tel):not(.btn-wa):not(.btn-ai):not([title="ویرایش"]):not(.lead-more-btn){display:none}
+  html.dsk #leadsTable tr.lead-open td[data-label="عملیات"]{white-space:normal!important;min-width:150px}
+  html.dsk #leadsTable tr.lead-open td[data-label="عملیات"] .btn{display:inline-flex!important}
+  html.dsk #propsTable td[data-label="عملیات"]{white-space:nowrap}
+  html.dsk #propsTable td[data-label="عملیات"] .pr-sec{display:none}
+  html.dsk #propsTable td[data-label="عملیات"] .pr-more{display:inline-flex;align-items:center;justify-content:center;font-size:16px;letter-spacing:1px}
+  html.dsk #propsTable tr.pr-open td[data-label="عملیات"]{white-space:normal;min-width:150px}
+  html.dsk #propsTable tr.pr-open td[data-label="عملیات"] .pr-sec{display:inline-flex}
+  html.dsk #propsTable tr.pr-open td[data-label="عملیات"] .pr-more,html.dsk #leadsTable tr.lead-open .lead-more-btn{background:#0f2a43;color:#f0d990}
+  html.dsk #modalContent.modal:not(.wide){max-width:min(1000px,94vw)}
+  html.dsk #modalContent.modal.wide{max-width:min(1120px,94vw)}
+  html.dsk #modalContent .pf-main{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+  html.dsk #modalContent .lf-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+</style>
+<style id="pf300">
+@media (min-width:1100px){
+  html.dsk #contracts.active{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:16px;align-items:center}
+  html.dsk #contracts.active>*{grid-column:1/-1;min-width:0}
+  html.dsk #contracts.active>.cx-top-tabs{grid-column:1;grid-row:1;margin:0;max-width:none;width:380px}
+  html.dsk #contracts.active>.cx-top-tabs button{padding:7px 8px;font-size:12.5px}
+  html.dsk #contracts.active>.pg-head-contracts{grid-column:2;grid-row:1;margin:0;padding:0}
+  html.dsk #contracts.active>.pg-head-contracts .pg-sub,html.dsk #contracts.active>.pg-head-contracts p,html.dsk #contracts.active>.pg-head-contracts small{display:none}
+  html.dsk #contracts.active>.cx-legal{grid-column:3;grid-row:1;margin:0;position:relative;align-self:center}
+  html.dsk #contracts.active>.cx-legal[open]{grid-column:1/-1;grid-row:2;margin-top:10px}
+  html.dsk #contracts.active>#cxHub{margin-top:10px}
+  html.dsk #contracts.active>#contractBody{margin-top:4px}
+}
+</style>
+<style id="pf303">
+.btn-rb{background:#efe7fb;color:#5a2fa3;border:1px solid #d9c9f3}
+html[data-theme="dark"] .btn-rb{background:#2c2142;color:#cdb6f5;border-color:#4a3a6e}
+.lm-bg{position:fixed;inset:0;z-index:690}
+.lm-bg.sheet{background:rgba(10,28,48,.5);backdrop-filter:blur(3px);display:flex;align-items:flex-end}
+.lm-pop{position:fixed;width:290px;max-height:calc(100vh - 16px);overflow:auto;background:var(--card,#fff);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 50px rgba(8,25,44,.28);padding:6px 6px 8px;z-index:691}
+.lm-pt{font-size:12.5px;font-weight:900;color:var(--navy-800,#12263a);padding:8px 10px 4px;border-bottom:1px solid var(--line);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lm-gt{font-size:11px;font-weight:800;color:var(--muted);padding:9px 10px 4px}
+.lm-it{display:flex;align-items:center;gap:10px;width:100%;min-height:36px;padding:7px 10px;border:0;border-radius:9px;background:transparent;color:var(--ink,#15324b);font:inherit;font-size:13px;font-weight:700;text-align:start;cursor:pointer}
+.lm-it:hover,.lm-it:focus-visible{background:var(--bg-soft,#eef2f7);outline:0}
+.lm-it:disabled{opacity:.4;cursor:not-allowed}
+.lm-it.danger{color:#b43a3a}.lm-it.danger:hover{background:#fdecec}
+.lm-ic{width:22px;text-align:center;font-size:15px;flex:none}
+.lm-comm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0 2px}
+.lm-it.comm{border:1px solid var(--line);justify-content:flex-start}
+.lm-sheet{width:100%;max-height:86vh;display:flex;flex-direction:column;background:var(--card,#fff);border-radius:20px 20px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.25);padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));animation:lmUp .2s ease}
+@keyframes lmUp{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.lm-sh-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px 8px;border-bottom:1px solid var(--line)}
+.lm-sh-t{font-size:15px;font-weight:900;color:var(--navy-900,#0f2a43);display:flex;flex-direction:column}.lm-sh-t small{font-size:12px;color:var(--muted);font-weight:700;margin-top:2px}
+.lm-x{border:0;border-radius:10px;padding:8px 12px;background:var(--bg-soft,#eef2f7);color:var(--ink,#15324b);font:inherit;font-size:12.5px;font-weight:800;cursor:pointer;min-height:40px}
+.lm-body{overflow:auto;padding:4px 10px 6px}
+.lm-sheet .lm-it{min-height:48px;font-size:14px}
+.lm-sheet .lm-comm{grid-template-columns:repeat(4,minmax(0,1fr))}
+.lm-sheet .lm-it.comm{flex-direction:column;justify-content:center;gap:2px;text-align:center;padding:8px 2px;min-height:62px;font-size:12px}
+html[data-theme="dark"] .lm-pop,html[data-theme="dark"] .lm-sheet{background:#182430;border-color:#2a3746}
+html[data-theme="dark"] .lm-it{color:#e3ebf4}html[data-theme="dark"] .lm-it:hover{background:#223347}
+html[data-theme="dark"] .lm-pt,html[data-theme="dark"] .lm-sh-t{color:#e7edf5}
+html[data-theme="dark"] .lm-x{background:#223347;color:#e3ebf4}
+html[data-theme="dark"] .lm-it.danger{color:#ff9a9a}html[data-theme="dark"] .lm-it.danger:hover{background:#3a2226}
+#leadsTable td[data-label="تلفن / تماس"] small{display:grid;grid-template-columns:auto auto;gap:2px 10px;justify-content:start;margin-top:2px}
+#leadsTable td[data-label="تلفن / تماس"] small a{white-space:nowrap}
+</style>
+<style id="pf304">
+.hb-t{display:none}
+button .lm-ic{display:inline}
+html.dsk header .header-bell{width:auto;min-width:36px;padding:0 12px;border-radius:18px;display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800}
+html.dsk header .header-bell .hb-t{display:inline}
+html.dsk header .header-bell .dot{top:6px;left:auto;right:8px}
+html.dsk header .header-tools .ht-t2{display:inline!important}
+html.dsk header .header-tools .ht-more::after{content:" ابزارها";font-size:12px;font-weight:800}
+html.dsk header .header-tools .ht-more{width:auto;padding-inline:12px}
+.btn-xs{white-space:nowrap}
+html.dsk #leadsTable .lead-more-btn,html.dsk #propsTable .pr-more{background:var(--card,#fff)!important;color:var(--ink,#15324b)!important;border:1px solid var(--line)!important;font-size:12px!important;letter-spacing:0!important;font-weight:700}
+html[data-theme="dark"].dsk #leadsTable .lead-more-btn,html[data-theme="dark"].dsk #propsTable .pr-more{background:#1d2e42!important;color:#e3ebf4!important}
+html.dsk #propsTable td[data-label="عملیات"]{white-space:normal!important;min-width:140px;max-width:190px}
+@media (max-width:1099px){#leadsTable td[data-label="عملیات"] .lead-more-btn{font-size:13px!important;letter-spacing:0!important;font-weight:700}}
+html.dsk #propsTable tr.pr-open .pr-more,html.dsk #leadsTable tr.lead-open .lead-more-btn{background:#0f2a43!important;color:#f0d990!important}
+/* جدول لیدها (لپ‌تاپ): تماس و واتساپ در ستون تلفن با عنوان هستند؛ دکمه‌های تکراری ستون عملیات پنهان می‌شوند */
+@media (min-width:1100px){
+  html.dsk #leadsTable td[data-label="عملیات"] .btn:not(.btn-ai):not([title="ویرایش"]):not(.lead-more-btn){display:none}
+  html.dsk #leadsTable td[data-label="عملیات"]{white-space:normal!important;min-width:0}
+  html.dsk #leadsTable td[data-label="عملیات"] .btn-xs,html.dsk #propsTable td[data-label="عملیات"] .btn-xs{margin:1px 1px}
+}
+@media (max-width:1099px){.mbn-btn.mbn-fab{position:relative;overflow:visible}.mbn-btn.mbn-fab .mbn-lbl{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;white-space:nowrap;color:var(--muted)}}
+</style>
 </head>
 <body>
   <!-- صفحه قفل ورود (افزونه v17) -->
@@ -3471,7 +3636,7 @@ html[data-theme="dark"] .osx-go{background:#2a5fa8}
         <input type="search" id="globalSearchInput" placeholder="🔍 جستجوی کد، محله، مالک…" oninput="globalHeaderSearch(this.value)" onkeydown="if(event.key==='Enter')globalHeaderSearchEnter()" autocomplete="off">
         <div id="globalSearchResults" class="global-search-results"></div>
       </div>
-      <button class="header-bell" onclick="switchTab('tasks')" title="کارهای امروز و پیگیری‌ها">🔔<span class="dot" id="headerBellDot" style="display:none"></span></button>
+      <button class="header-bell" onclick="switchTab('tasks')" title="کارهای امروز و پیگیری‌ها"><span class="hb-i">🔔</span><span class="hb-t">اعلان‌ها</span><span class="dot" id="headerBellDot" style="display:none"></span></button>
     </div>
     <nav id="workspaceNav" aria-label="دسته‌بندی‌ها">
       <button class="nav-btn active" data-workspace="home">📊 خانه</button>
@@ -3488,7 +3653,7 @@ html[data-theme="dark"] .osx-go{background:#2a5fa8}
     <button class="mbn-btn" data-mbn="dashboard" onclick="switchTab('dashboard')"><span class="mbn-ic">🏠</span><span class="mbn-lbl">خانه</span></button>
     <button class="mbn-btn" data-mbn="leads" onclick="switchTab('leads')"><span class="mbn-ic">👥</span><span class="mbn-lbl">مشتریان</span></button>
     <button class="mbn-btn" data-mbn="properties" onclick="switchTab('properties')"><span class="mbn-ic">🏘</span><span class="mbn-lbl">فایل‌ها</span></button>
-    <button class="mbn-btn mbn-fab" data-mbn="quickadd" onclick="mbnQuickAdd()"><span class="mbn-ic">➕</span></button>
+    <button class="mbn-btn mbn-fab" data-mbn="quickadd" onclick="mbnQuickAdd()" aria-label="افزودن سریع"><span class="mbn-ic">➕</span><span class="mbn-lbl">افزودن</span></button>
     <button class="mbn-btn" data-mbn="matching" onclick="switchTab('matching')"><span class="mbn-ic">🎯</span><span class="mbn-lbl">مچینگ</span></button>
     <button class="mbn-btn mbn-contract" data-mbn="contracts" onclick="switchTab('contracts')"><span class="mbn-ic">📄</span><span class="mbn-lbl">قرارداد</span></button>
     <button class="mbn-btn" data-mbn="more" onclick="openAllSections()"><span class="mbn-ic">☰</span><span class="mbn-lbl">بیشتر</span></button>
@@ -3902,7 +4067,7 @@ html[data-theme="dark"] .osx-go{background:#2a5fa8}
         <div class="ai-suggest" id="aiSuggest"></div>
         <div class="ai-chat-box" id="aiChat"></div>
         <div class="ai-input-row">
-          <button class="mic-btn" id="micBtn" onclick="toggleVoiceInput()" title="صحبت کنید...">🎙️</button>
+          <button class="mic-btn" id="micBtn" onclick="toggleVoiceInput()" title="صحبت کنید...">🎙️ گفتار</button>
           <input id="aiQuestion" placeholder="سوال خود را بپرسید یا با صوت بگویید (مثلاً: آمار لیدها، متن آگهی برای ویلا، وضعیت چک‌ها)..." onkeypress="if(event.key==='Enter')askAI()">
           <button class="btn btn-ai" onclick="askAI()">ارسال</button>
           <button class="btn btn-sm btn-ghost" onclick="clearAIChat()">🗑 پاک‌سازی</button>
@@ -4095,6 +4260,7 @@ html[data-theme="dark"] .osx-go{background:#2a5fa8}
         </div>
         <input type="file" id="restoreFile" style="display:none" onchange="restoreData(event)">
         <div id="backupHistoryBox" style="margin-top:12px"></div>
+        <div id="autoSnapBox" style="margin-top:16px"></div>
       </div>
 
       <div class="card">
@@ -4291,10 +4457,20 @@ if(!window.CanvasRenderingContext2D || typeof CanvasRenderingContext2D.prototype
 const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
-const APP_VERSION = 'v296 — ۱۴۰۵/۰۹/۱۵ ساعت ۲۱:۰۰';
+const APP_VERSION = 'v306 — ۱۴۰۵/۰۹/۱۶ ساعت ۱۴:۳۰';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v306', date:'۱۴۰۵/۰۹/۱۶ — ۱۴:۳۰', items:['ارسال پشتیبان: وقتی مرورگر ارسال مستقیم فایل را اجازه نمی‌دهد، دیگر پیام گیج‌کنندهٔ «مرورگر اجازه نداد» و دانلود دوبارهٔ فایل نمی‌آید؛ فایل یک بار ذخیره می‌شود و راهنمای ساده با دکمه‌های باز کردن تلگرام، واتساپ و ایمیل نشان داده می‌شود.','اشتراک‌گذاری اطلاعات مشتری و فایل ملک: اگر مرورگر اشتراک مستقیم را رد کند، متن خودکار کپی می‌شود (قبلاً بی‌صدا هیچ اتفاقی نمی‌افتاد). پیام‌های «کپی شد» و «ذخیره شد» یکدست شدند.'] },
+  { v:'v305', date:'۱۴۰۵/۰۹/۱۶ — ۱۳:۴۵', items:['نسخهٔ خودکار: برنامه خودش (حداکثر روزی یک‌بار، بی‌صدا) از اطلاعات نسخه می‌گیرد و ۵ نسخهٔ اخیر را نگه می‌دارد. در «تنظیمات ← پشتیبان» می‌توانید با یک دکمه به یکی از آن‌ها برگردید (پیش از برگشت، وضعیت فعلی هم نگه داشته می‌شود).','یادآوری پشتیبان: متن یادآوری روشن‌تر شد و تعداد روزهای گذشته را می‌گوید؛ اگر هرگز پشتیبان نگرفته باشید هم یادآوری می‌شود.'] },
+  { v:'v304', date:'۱۴۰۵/۰۹/۱۶ — ۱۰:۱۵', items:['عنوان متنی کنار آیکون‌های عملیاتی: ویرایش، حذف، تماس، واتساپ، پیام‌رسان، یادداشت، سوابق، چاپ، تقویم، بیشتر و … در جدول‌ها و کارت‌های مشتریان، فایل‌ها، مذاکره‌ها، چک‌ها، معامله‌ها، پیگیری‌ها، بازدیدها، مدیران و هزینه‌ها. نام هر عملیات در همهٔ صفحات یکسان است.','لپ‌تاپ: کنار دکمه‌های بالای صفحه (اعلان‌ها، ابزارها، پشتیبان‌گیری) هم عنوان نمایش داده می‌شود؛ در جدول لیدها دکمه‌های تماس و واتساپ تکراری حذف شدند (در ستون تلفن با عنوان هستند). موبایل: دکمهٔ ➕ پایین صفحه عنوان «افزودن» گرفت.'] },
+  { v:'v303', date:'۱۴۰۵/۰۹/۱۶ — ۰۹:۳۰', items:['مشتریان: منوی «⋯» به منوی مرتب و دسته‌بندی‌شده تبدیل شد (ارتباط، مدیریت پرونده، عملیات ملکی، وضعیت، عملیات حساس). در لپ‌تاپ منوی شناور داخل صفحه و در موبایل پنجرهٔ پایین‌صفحه است. هیچ قابلیتی حذف نشده است.','مشتریان: روش‌های ارتباطی «تماس، واتساپ، پیامک، روبیکا» با عنوان در جدول، کارت مشتری و منو در دسترس‌اند. برای روبیکا شماره کپی می‌شود و برنامهٔ روبیکا باز می‌شود تا مخاطب را جست‌وجو کنید.'] },
+  { v:'v302', date:'۱۴۰۵/۰۹/۱۶ — ۰۸:۴۵', items:['قراردادها: انتخاب «مقدار دیگر» در کشویی‌های فرم (سهم دانگ، مدت، نحوهٔ پرداخت، بانک و …) حالا با پنجرهٔ خود برنامه انجام می‌شود، نه پنجرهٔ ساده مرورگر.'] },
+  { v:'v301', date:'۱۴۰۵/۰۹/۱۶ — ۰۸:۱۵', items:['قراردادها: هنگام «ذخیرهٔ پیش‌نویس»، پرسیدن نام قرارداد با پنجرهٔ زیبای خود برنامه انجام می‌شود (به‌جای پنجرهٔ ساده و ناهماهنگ مرورگر).'] },
+  { v:'v300', date:'۱۴۰۵/۰۹/۱۶ — ۰۳:۱۵', items:['قراردادها در لپ‌تاپ و مانیتور: ردیف‌های بالای صفحه (تب‌ها، عنوان، هشدار حقوقی) در یک ردیف فشرده جمع شد تا فرم و پیش‌نمایش زودتر دیده شوند. متن و ساختار قراردادها تغییری نکرده است.'] },
+  { v:'v299', date:'۱۴۰۵/۰۹/۱۶ — ۰۲:۳۰', items:['لپ‌تاپ و مانیتور: دکمه‌های عملیات ردیف‌های لیدها و فایل‌ها فشرده شد (موارد کم‌کاربرد پشت دکمهٔ «⋯»)، پنجره‌های ثبت و ویرایش عریض‌تر و فرم‌ها چندستونه شدند. موبایل بدون تغییر است.'] },
+  { v:'v298', date:'۱۴۰۵/۰۹/۱۶ — ۰۱:۴۵', items:['داشبورد در لپ‌تاپ و مانیتور: فضای خالی بالای صفحه حذف شد، اقدامات سریع بالای کارت‌های آمار آمد، کارت‌های آمار هم‌اندازه شدند و کارت «سه قدم برای شروع» فشرده و سه‌ستونه شد. موبایل بدون تغییر است.'] },
+  { v:'v297', date:'۱۴۰۵/۰۹/۱۶ — ۰۱:۰۰', items:['نمای لپ‌تاپ و مانیتور (عرض ۱۱۰۰ به بالا): هدر تک‌ردیفه و کم‌ارتفاع، منوی کناری راست با همهٔ بخش‌ها (قابل جمع‌شدن)، استفادهٔ بهتر از عرض صفحه و نوار هشدار پشتیبان به‌جای کارت شناور. موبایل و تبلت تغییری نکرده‌اند.'] },
   { v:'v296', date:'۱۴۰۵/۰۹/۱۵ — ۲۱:۰۰', items:['حذف: برای ملک، مشتری، چک و هزینه حالا می‌توان بین «آرشیو (قابل برگشت)» و «حذف کامل» انتخاب کرد. حذف کامل ملک و مشتری فقط برای موارد بدون سابقه ممکن است، تأیید جدا دارد و پیش از آن یک نسخهٔ امن گرفته می‌شود (برگشت از تنظیمات ← پشتیبان‌گیری). روی آیتم‌های آرشیوشده هم دکمهٔ حذف کامل اضافه شد.'] },
   { v:'v295', date:'۱۴۰۵/۰۹/۱۵ — ۱۵:۴۵', items:['قراردادها: صفحه به دو بخش «قراردادهای دفتر» (فرم، قراردادهای اخیر، ذخیره/پیش‌نمایش/چاپ) و «سامانه‌های رسمی» (خودنویس، کاتب، ثبت من، سازمان ثبت، املاک و اسکان و راهنمای مدارک) تقسیم شد. منطق و متن قراردادها تغییری نکرده.'] },
   { v:'v294', date:'۱۴۰۵/۰۹/۱۵ — ۱۵:۱۵', items:['قراردادها (ظاهر): سامانه‌های رسمی به انتهای صفحه رفت؛ نوار ذخیره/پیش‌نمایش/چاپ فشرده‌تر و چسبیده به بالای منوی پایین شد و با باز شدن صفحه‌کلید بالای آن می‌ماند؛ آخرین قراردادها در موبایل فهرست عمودی بدون بریدگی شد؛ فاصله‌ها و هشدار حقوقی جمع‌وجورتر شد. منطق قراردادها تغییری نکرده.'] },
@@ -6137,6 +6313,7 @@ function showPropertyMatchSuggestion(p, matches){
 
 // ---------- مودال ----------
 function openModal(html, wide){
+  try{ if(document.getElementById('lmBg')) closeLeadMenu(); }catch(e){}
   $('modalContent').innerHTML = html;
   $('modalContent').classList.toggle('wide', !!wide);
   $('modalBg').classList.add('show');
@@ -6997,7 +7174,7 @@ function renderDashOnboard(){
   extra.push(`<div>💾 اطلاعات روی همین دستگاه ذخیره می‌شود. <a href="#" onclick="quickBackup();return false">پشتیبان‌گیری همین حالا</a></div>`);
   extra.push(`<div>📞 پشتیبانی: <a href="tel:${SUPPORT_PHONE}">${SUPPORT_NAME} — ${SUPPORT_PHONE_FA}</a></div>`);
   box.innerHTML = `<div class="ob-card"><div class="ob-top"><div class="ob-h">🚀 سه قدم برای شروع <span class="ob-c">${faNum(nDone)} از ۳</span></div>
-    <button class="ob-x" onclick="onboardClose()" title="پنهان کردن">✕</button></div>
+    <button class="ob-x" onclick="onboardClose()" title="پنهان کردن">✕ پنهان</button></div>
     <div class="ob-bar"><i style="width:${Math.round(nDone / 3 * 100)}%"></i></div>${lines}<div class="ob-ex">${extra.join('')}</div></div>`;
 }
 function onboardClose(){ DB.settings = DB.settings || {}; DB.settings.onboardHidden = true; saveDB(); renderDashOnboard(); }
@@ -7620,21 +7797,100 @@ function saveRegularNote(id){
   toast(l.isRegular ? '⭐ به مشتریان دائمی اضافه شد' : 'از مشتریان دائمی برداشته شد');
 }
 function regFormToggle(on){ const b=$('f_regularNoteBox'); if(b) b.style.display = on ? '' : 'none'; }
-function openLeadActionsSheet(id){
-  const l = DB.leads.find(x=>x.id===id); if(!l) return;
-  const items = [{ ic:'✏️', label:'ویرایش مشتری', onclick:`openLeadForm(${id})` }];
-  if(l.phone){
-    items.push({ ic:'📞', label:'تماس', onclick:`callPhone('${esc(l.phone)}')` });
-    items.push({ ic:'💬', label:'واتساپ', onclick:`waPhone('${esc(l.phone)}')` });
+function openLeadActionsSheet(id){ openLeadMenu(id,null); }
+// ---------- v303: پیامک، روبیکا و منوی عملیات مشتری ----------
+function smsPhone(phone){
+  const d = clean_keep_plus(phone||'');
+  if(!d){ toast('شماره تلفن ثبت نشده است', true); return; }
+  if(/Android|iPhone|iPad|iPod/i.test(navigator.userAgent||'')){ window.location.href = 'sms:' + d; return; }
+  crmCopyText(d).then(ok => toast(ok ? '✉️ شماره کپی شد؛ این دستگاه پیامک ندارد — از گوشی خود پیام بدهید' : 'شمارهٔ مشتری: ' + d));
+}
+function crmCopyText(t){
+  return new Promise(res => {
+    try{ if(navigator.clipboard && window.isSecureContext){ navigator.clipboard.writeText(t).then(()=>res(true)).catch(()=>res(fallback())); return; } }catch(e){}
+    res(fallback());
+    function fallback(){ try{ const ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.cssText='position:fixed;opacity:0;top:0;left:0'; document.body.appendChild(ta); ta.select(); const ok=document.execCommand('copy'); ta.remove(); return !!ok; }catch(e){ return false; } }
+  });
+}
+// روبیکا لینک رسمی «باز کردن گفت‌وگو با شماره» ندارد؛ پس شماره کپی می‌شود و روبیکا باز می‌شود تا مخاطب جست‌وجو شود
+function rubikaPhone(phone){
+  const d = clean_keep_plus(phone||'');
+  if(!d){ toast('شماره تلفن ثبت نشده است', true); return; }
+  crmCopyText(d).then(ok => {
+    toast(ok ? '🟣 شماره کپی شد — در روبیکا آن را جست‌وجو کنید' : '🟣 شمارهٔ مشتری: ' + d + ' — در روبیکا جست‌وجو کنید');
+    try{ window.open('https://rubika.ir/', '_blank', 'noopener'); }catch(e){}
+  });
+}
+let __lmActs = [];
+function closeLeadMenu(){
+  const e = document.getElementById('lmBg'); if(e) e.remove();
+  document.removeEventListener('keydown', __lmKey, true); window.removeEventListener('resize', closeLeadMenu); window.removeEventListener('scroll', __lmScroll, true);
+  __lmActs = [];
+}
+function __lmScroll(ev){ if(Date.now() - (window.__lmT||0) < 250) return; const bg=document.getElementById('lmBg'); if(bg && ev.target && bg.contains(ev.target)) return; closeLeadMenu(); }
+function __lmKey(ev){ if(ev.key === 'Escape'){ ev.stopPropagation(); closeLeadMenu(); } }
+function lmRun(i){ const f = __lmActs[i]; closeLeadMenu(); if(f) try{ f(); }catch(e){ console.error(e); toast('خطا در اجرای عملیات', true); } }
+function openLeadMenu(id, anchor){
+  const l = DB.leads.find(x => String(x.id) === String(id)); if(!l) return;
+  closeLeadMenu();
+  const q = String(l.phone||''), has = !!clean_keep_plus(q);
+  const G = [];
+  if(l.archived){
+    G.push({t:'وضعیت مشتری', it:[{ic:'↩️', l:'بازگردانی از آرشیو', f:()=>restoreLead(l.id)}]});
+    G.push({t:'مدیریت پرونده', it:[{ic:'🔎', l:'مشاهده جزئیات', f:()=>openLead360(l.id)}]});
+    G.push({t:'عملیات حساس', it:[{ic:'🗑', l:'حذف کامل', f:()=>deleteLead(l.id), danger:true}]});
+  } else {
+    G.push({t:'ارتباط با مشتری', comm:true, it:[
+      {ic:'📞', l:'تماس', f:()=>callPhone(q), dis:!has},
+      {ic:'💬', l:'واتساپ', f:()=>waPhone(q), dis:!has},
+      {ic:'✉️', l:'پیامک', f:()=>smsPhone(q), dis:!has},
+      {ic:'🟣', l:'روبیکا', f:()=>rubikaPhone(q), dis:!has}
+    ]});
+    G.push({t:'مدیریت پرونده', it:[
+      {ic:'🔎', l:'مشاهده جزئیات', f:()=>openLead360(l.id)},
+      {ic:'✏️', l:'ویرایش اطلاعات', f:()=>openLeadForm(l.id)},
+      {ic:'🗂', l:'سوابق', f:()=>openLeadHistory(l.id)},
+      {ic:'📝', l:'یادداشت جدید', f:()=>addNoteToLead(l.id)},
+      {ic:'📨', l:'پیام‌رسان (قالب پیام)', f:()=>openMessengerFor(l.id)}
+    ]});
+    const prop = [
+      {ic:'🎯', l:'مچینگ و فایل‌های مناسب', f:()=>matchLeadWithProperties(l.id)},
+      {ic:'🤝', l:'ایجاد مذاکره', f:()=>openNegotiationForm(null,l.id)},
+      {ic:'📅', l:'ثبت پیگیری', f:()=>v9OpenTaskFormForLead(l.id)}
+    ];
+    if((l.custType==='seller'||l.custType==='landlord'||l.need==='sell') && !DB.properties.some(p=>getCustomerId(p)===getCustomerId(l)))
+      prop.push({ic:'🏠', l:'ثبت ملک این مشتری', f:()=>convertLeadToProperty(l.id)});
+    G.push({t:'عملیات ملکی', it:prop});
+    G.push({t:'وضعیت مشتری', it:[
+      {ic:'🔄', l:'تغییر وضعیت (داغ / گرم / سرد / بسته)', f:()=>ldxChangePriority(l.id)},
+      {ic:'⭐', l: l.isRegular ? 'مشتری دائمی — یادداشت / برداشتن' : 'علامت‌گذاری «مشتری دائمی»', f:()=>openRegularNote(l.id)}
+    ]});
+    G.push({t:'عملیات حساس', it:[{ic:'🗑', l:'آرشیو / حذف مشتری', f:()=>deleteLead(l.id), danger:true}]});
   }
-  items.push(
-    { ic:'⭐', label: l.isRegular ? 'مشتری دائمی — یادداشت / برداشتن' : 'علامت‌گذاری «مشتری دائمی»', onclick:`openRegularNote(${id})` },
-    { ic:'📅', label:'ثبت پیگیری', onclick:`v9OpenTaskFormForLead(${id})` },
-    { ic:'🤝', label:'ایجاد مذاکره', onclick:`openNegotiationForm(null,${id})` },
-    { ic:'🎯', label:'مشاهده فایل‌های مناسب', onclick:`switchTab('matching')` },
-    { ic:'🗑', label:'آرشیو / حذف کامل', onclick:`deleteLead(${id})`, danger:true }
-  );
-  openBottomSheet(l.name || 'عملیات مشتری', items);
+  let n = 0; __lmActs = [];
+  const html = G.map(g => `<div class="lm-grp"><div class="lm-gt">${esc(g.t)}</div><div class="${g.comm?'lm-comm':'lm-list'}">` + g.it.map(x => {
+    const i = n++; __lmActs[i] = x.f;
+    return `<button type="button" role="menuitem" class="lm-it${x.danger?' danger':''}${g.comm?' comm':''}"${x.dis?' disabled title="شماره تلفن ثبت نشده"':''} onclick="lmRun(${i})"><span class="lm-ic">${x.ic}</span><span class="lm-tx">${esc(x.l)}</span></button>`;
+  }).join('') + `</div></div>`).join('');
+  const mobile = window.innerWidth < 760 || !anchor;
+  const bg = document.createElement('div'); bg.id = 'lmBg'; bg.className = 'lm-bg' + (mobile ? ' sheet' : '');
+  bg.innerHTML = mobile
+    ? `<div class="lm-sheet" role="menu" aria-label="عملیات مشتری"><div class="lm-sh-h"><div class="lm-sh-t">عملیات مشتری<small>${esc(l.name||'')}</small></div><button type="button" class="lm-x" aria-label="بستن" onclick="closeLeadMenu()">✕ بستن</button></div><div class="lm-body">${html}</div></div>`
+    : `<div class="lm-pop" role="menu" aria-label="عملیات مشتری"><div class="lm-pt">${esc(l.name||'عملیات مشتری')}</div>${html}</div>`;
+  bg.addEventListener('mousedown', e => { if(e.target === bg) closeLeadMenu(); });
+  bg.addEventListener('touchstart', e => { if(e.target === bg) closeLeadMenu(); }, {passive:true});
+  document.body.appendChild(bg);
+  if(!mobile){
+    const pop = bg.querySelector('.lm-pop'), r = anchor.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, m = 8;
+    let left, top;
+    if(r.bottom + 6 + ph <= innerHeight - m){ top = r.bottom + 6; left = (r.left + pw > innerWidth - m) ? r.right - pw : r.left; }
+    else if(r.top - 6 - ph >= m){ top = r.top - 6 - ph; left = (r.left + pw > innerWidth - m) ? r.right - pw : r.left; }
+    else { top = r.top + r.height/2 - ph/2; left = (r.right + 6 + pw <= innerWidth - m) ? r.right + 6 : r.left - 6 - pw; }
+    left = Math.max(m, Math.min(left, innerWidth - pw - m)); top = Math.max(m, Math.min(top, innerHeight - ph - m));
+    pop.style.left = left + 'px'; pop.style.top = top + 'px';
+  }
+  window.__lmT = Date.now(); document.addEventListener('keydown', __lmKey, true); window.addEventListener('resize', closeLeadMenu); window.addEventListener('scroll', __lmScroll, true);
+  const f = bg.querySelector('.lm-it:not([disabled])'); if(f) f.focus({preventScroll:true});
 }
 function v9OpenTaskFormForLead(leadId){
   v9OpenTaskForm();
@@ -7803,7 +8059,7 @@ function renderLeadCards(list){
           <div class="ltype">${l.isRegular ? '<span class="reg-pill" title="مشتری دائمی">⭐ دائمی</span>' : ''}${l.custType?(custTypeL[l.custType]||''):''}${l.phone?`<span dir="ltr" class="lph">${esc(l.phone)}</span>`:''}</div>
         </div>
         <span class="badge ${PRIO_CLASS[l.priority]||'badge-navy'}">${prioLabel(l.priority)}</span>
-        <button type="button" class="lcard-menu" onclick="event.stopPropagation();openLeadActionsSheet(${l.id})">⋮</button>
+        <button type="button" class="lcard-menu" onclick="event.stopPropagation();openLeadMenu(${l.id},this)" title="عملیات مشتری" aria-haspopup="menu">⋮ عملیات</button>
       </div>
       <div class="lcard-body">
         <div class="lcard-meta">${meta.join('<i></i>')}</div>
@@ -7814,8 +8070,8 @@ function renderLeadCards(list){
         <div class="lcard-next">${leadNextStepChip(l)}</div>
         ${(l.followup||l.lastContact)?`<div class="lcard-loc">${l.followup?`📅 پیگیری: ${faDate(l.followup)}${due!==null&&l.priority!=='closed'?(due<0?' — عقب‌افتاده':due===0?' — امروز':''):''}`:''}${l.followup&&l.lastContact?' &nbsp;·&nbsp; ':''}${l.lastContact?`آخرین تماس: ${faDate(l.lastContact)}`:''}</div>`:''}
         <div class="btn-row lcard-foot" onclick="event.stopPropagation()">
-          ${l.phone?`<button class="btn btn-xs btn-tel" onclick="callPhone('${esc(l.phone)}')">📞 تماس</button><button class="btn btn-xs btn-wa" onclick="waPhone('${esc(l.phone)}')">💬 واتساپ</button>`:''}
-          <button class="btn btn-xs btn-ghost" title="ویرایش" onclick="openLeadForm(${l.id})">✏️</button>
+          ${l.phone?`<button class="btn btn-xs btn-tel" onclick="callPhone('${esc(l.phone)}')">📞 تماس</button><button class="btn btn-xs btn-wa" onclick="waPhone('${esc(l.phone)}')">💬 واتساپ</button><button class="btn btn-xs btn-secondary" onclick="smsPhone('${esc(l.phone)}')">✉️ پیامک</button><button class="btn btn-xs btn-rb" onclick="rubikaPhone('${esc(l.phone)}')">🟣 روبیکا</button>`:''}
+          <button class="btn btn-xs btn-ghost" title="ویرایش" onclick="openLeadForm(${l.id})">✏️ ویرایش</button>
         </div>
       </div>
     </div>`;
@@ -7893,6 +8149,8 @@ function renderLeads(keepPage){
       <td data-label="تلفن / تماس">${l.phone ? `<span dir="ltr">${esc(l.phone)}</span><br><small>
         <a href="#" onclick="callPhone('${esc(l.phone)}');return false" style="color:var(--blue-600)">📞 تماس</a>
         <a href="#" onclick="waPhone('${esc(l.phone)}');return false" style="color:#128c4b">💬 واتساپ</a>
+        <a href="#" onclick="smsPhone('${esc(l.phone)}');return false" style="color:var(--navy-700,#1d4a6e)">✉️ پیامک</a>
+        <a href="#" onclick="rubikaPhone('${esc(l.phone)}');return false" style="color:#6d3fc0">🟣 روبیکا</a>
       </small>` : '—'}</td>
       <td data-label="نیاز">${needLabel(l.need)}</td>
       <td data-label="بودجه"${l.budget ? '' : ' class="td-empty"'}>${l.budget ? budgetLabel(l) : '—'}</td>
@@ -7903,22 +8161,22 @@ function renderLeads(keepPage){
       <td data-label="پیگیری بعدی" style="white-space:nowrap"${l.followup ? '' : ' class="td-empty"'}>${l.followup ? faDate(l.followup) + fdBadge : '—'}</td>
       <td data-label="مچینگ"><button class="btn btn-sm btn-gold" onclick="matchLeadWithProperties(${l.id})">🎯 مچینگ</button></td>
       <td data-label="عملیات" style="white-space:nowrap">
-        ${l.archived ? `<button class="btn btn-xs btn-success" title="بازگردانی از آرشیو" onclick="restoreLead(${l.id})">↩️ بازگردانی</button><button class="btn btn-xs btn-ai" title="پرونده ۳۶۰ درجه" onclick="openLead360(${l.id})">🔎</button><button class="btn btn-xs btn-danger" title="حذف کامل" onclick="deleteLead(${l.id})">🗑</button>` : `
+        ${l.archived ? `<button class="btn btn-xs btn-success" title="بازگردانی از آرشیو" onclick="restoreLead(${l.id})">↩️ بازگردانی</button><button class="btn btn-xs btn-ai" title="پرونده ۳۶۰ درجه" onclick="openLead360(${l.id})">🔎 پرونده</button><button class="btn btn-xs btn-danger" title="حذف کامل" onclick="deleteLead(${l.id})">🗑 حذف کامل</button>` : `
         ${(l.custType === 'seller' || l.custType === 'landlord' || l.need === 'sell') ? (
           DB.properties.some(p => getCustomerId(p)===getCustomerId(l))
             ? `<span class="chip green" title="از این لید یک فایل ملک ثبت شده">🏠 فایل ثبت شده</span>`
             : `<button class="btn btn-xs btn-success" title="ثبت ملک این لید در فایلینگ" onclick="convertLeadToProperty(${l.id})">🏠 ثبت فایل</button>`
         ) : ''}
-        <button class="btn btn-xs btn-tel" title="تماس" onclick="callPhone('${esc(l.phone||'')}')">📞</button>
-        <button class="btn btn-xs btn-wa" title="واتساپ" onclick="waPhone('${esc(l.phone||'')}')">💬</button>
-        <button class="btn btn-xs btn-secondary" title="پیام‌رسان" onclick="openMessengerFor(${l.id})">📨</button>
-        <button class="btn btn-xs btn-ghost" title="یادداشت جدید" onclick="addNoteToLead(${l.id})">📝</button>
-        <button class="btn btn-xs btn-ghost" title="سوابق" onclick="openLeadHistory(${l.id})">🗂</button>
-        <button class="btn btn-xs btn-ai" title="پرونده ۳۶۰ درجه" onclick="openLead360(${l.id})">🔎</button>
-        <button class="btn btn-xs btn-secondary" title="ویرایش" onclick="openLeadForm(${l.id})">✏️</button>
-        <button class="btn btn-xs btn-danger" title="حذف" onclick="deleteLead(${l.id})">🗑</button>
+        <button class="btn btn-xs btn-tel" title="تماس" onclick="callPhone('${esc(l.phone||'')}')">📞 تماس</button>
+        <button class="btn btn-xs btn-wa" title="واتساپ" onclick="waPhone('${esc(l.phone||'')}')">💬 واتساپ</button>
+        <button class="btn btn-xs btn-secondary" title="پیام‌رسان" onclick="openMessengerFor(${l.id})">📨 پیام‌رسان</button>
+        <button class="btn btn-xs btn-ghost" title="یادداشت جدید" onclick="addNoteToLead(${l.id})">📝 یادداشت</button>
+        <button class="btn btn-xs btn-ghost" title="سوابق" onclick="openLeadHistory(${l.id})">🗂 سوابق</button>
+        <button class="btn btn-xs btn-ai" title="پرونده ۳۶۰ درجه" onclick="openLead360(${l.id})">🔎 پرونده</button>
+        <button class="btn btn-xs btn-secondary" title="ویرایش" onclick="openLeadForm(${l.id})">✏️ ویرایش</button>
+        <button class="btn btn-xs btn-danger" title="حذف" onclick="deleteLead(${l.id})">🗑 حذف</button>
         `}
-        <button type="button" class="btn btn-xs lead-more-btn" title="گزینه‌های بیشتر" onclick="this.closest('tr').classList.toggle('lead-open')">⋯</button>
+        <button type="button" class="btn btn-xs lead-more-btn" title="گزینه‌های بیشتر" aria-haspopup="menu" onclick="openLeadMenu(${l.id},this)">⋯ بیشتر</button>
       </td>
     </tr>`;
   }).join('');
@@ -8170,7 +8428,7 @@ function hoodManage(){
     const regs = DB.atlasRegions || [];
     const cnt = id => (DB.properties || []).filter(p => String(p.atlasRegionId) === String(id)).length;
     bg.innerHTML = `<div class="crm-confirm-box" style="max-width:420px;width:92%"><div class="crm-confirm-msg"><b>⚙️ مدیریت محله‌ها</b></div>
-      <div class="hood-mgr-list">${regs.length ? regs.map(r => `<div class="hood-mgr-row"><span>${esc(r.name)} <small>(${faNum(cnt(r.id))} فایل)</small></span><span><button type="button" class="btn btn-xs btn-ghost" data-a="ren" data-id="${r.id}">✏️ تغییر نام</button> <button type="button" class="btn btn-xs btn-ghost" data-a="del" data-id="${r.id}">🗑</button></span></div>`).join('') : '<div class="f-hint">محله‌ای ثبت نشده است.</div>'}</div>
+      <div class="hood-mgr-list">${regs.length ? regs.map(r => `<div class="hood-mgr-row"><span>${esc(r.name)} <small>(${faNum(cnt(r.id))} فایل)</small></span><span><button type="button" class="btn btn-xs btn-ghost" data-a="ren" data-id="${r.id}">✏️ تغییر نام</button> <button type="button" class="btn btn-xs btn-ghost" data-a="del" data-id="${r.id}" title="حذف">🗑 حذف</button></span></div>`).join('') : '<div class="f-hint">محله‌ای ثبت نشده است.</div>'}</div>
       <div class="crm-confirm-actions"><button type="button" class="btn btn-gold" data-a="close">بستن</button></div></div>`;
     bg.classList.add('show');
   };
@@ -9239,7 +9497,7 @@ function renderPropertyCardsFull(list){
       <div class="pmcard-body">
         <div class="pmcard-headrow">
           <span class="pmcard-code">${p.codeFile?esc(p.codeFile):'—'}</span>
-          <button type="button" class="pmcard-menu" onclick="event.stopPropagation();openPropertyActionsSheet(${p.id})">⋮</button>
+          <button type="button" class="pmcard-menu" onclick="event.stopPropagation();openPropertyActionsSheet(${p.id})" title="عملیات">⋮ عملیات</button>
         </div>
         <div class="pmcard-title">${esc(p.title)}</div>
         <div class="pmcard-loc">📍 ${esc(p.neighborhood||p.region||'—')}</div>${dupNoteHTML(p)}${(p.archived||p.status==='archived') ? `<div style="margin-top:6px"><button type="button" class="btn btn-xs btn-success" onclick="event.stopPropagation();restoreProperty(${p.id})">↩️ بازگردانی از آرشیو</button></div>` : ''}
@@ -9270,7 +9528,7 @@ function renderPropertyCardsFull(list){
           <button onclick="${(p.lat&&p.lng)?`showPropertyOnMap(${p.id})`:`toast('موقعیت مکانی ثبت نشده',true)`}">📍 نقشه</button>
           <button onclick="pdxShareProperty(${p.id})">🔗 اشتراک</button>
           <button onclick="openPropertyForm(${p.id})">✏️ ویرایش</button>
-          <button class="more" onclick="openProperty360(${p.id})">⋯</button>
+          <button class="more" onclick="openProperty360(${p.id})" title="بیشتر">⋯ بیشتر</button>
         </div>
         ${p.completionStatus !== 'complete' ? `<div class="pcx-alert"><span class="pcx-al warn" onclick="event.stopPropagation();openPropertyForm(${p.id})">⚠️ فایل ناقص است — تکمیل اطلاعات</span></div>` : ''}
       </div>
@@ -9303,12 +9561,12 @@ function renderPropertyCards(list){
     const pb = cardPriceBlock(p);
     const archived = (p.archived || p.status === 'archived');
     const am = amenityIcons(p, true);
-    const callBtn = `<button type="button" class="pcx-call" aria-label="تماس" onclick="event.stopPropagation();${(p.ownerPhone||p.advisorPhone) ? `callPhone('${esc(p.ownerPhone||p.advisorPhone)}')` : `toast('شماره‌ای ثبت نشده',true)`}">📞</button>`;
+    const callBtn = `<button type="button" class="pcx-call" aria-label="تماس" onclick="event.stopPropagation();${(p.ownerPhone||p.advisorPhone) ? `callPhone('${esc(p.ownerPhone||p.advisorPhone)}')` : `toast('شماره‌ای ثبت نشده',true)`}">📞 تماس</button>`;
     const alerts = [];
     if(p.completionStatus !== 'complete') alerts.push(`<span class="pcx-al warn" onclick="event.stopPropagation();openPropertyForm(${p.id})">⚠️ ناقص — تکمیل</span>`);
     if(na) alerts.push(`<span class="pcx-al next">› ${esc(na.label)}${na.sub ? ' — ' + esc(na.sub) : ''}</span>`);
     return `<div class="pcx pcx2" style="--src:${srcMeta.color || '#cbd5e1'}" onclick="openProperty360(${p.id})">
-      <div class="pcx-row1"><span class="pcx-code">${p.codeFile ? esc(p.codeFile) : '—'}</span><span class="pcx-deal">${dealTxt}</span><span class="pcx-status"><i class="pcx-sd" style="background:${dotColor}"></i>${esc(statusLabel(p.status))}</span><button type="button" class="pcx-more" aria-label="گزینه‌های بیشتر" onclick="event.stopPropagation();openPropertyActionsSheet(${p.id})">⋯</button></div>
+      <div class="pcx-row1"><span class="pcx-code">${p.codeFile ? esc(p.codeFile) : '—'}</span><span class="pcx-deal">${dealTxt}</span><span class="pcx-status"><i class="pcx-sd" style="background:${dotColor}"></i>${esc(statusLabel(p.status))}</span><button type="button" class="pcx-more" aria-label="گزینه‌های بیشتر" onclick="event.stopPropagation();openPropertyActionsSheet(${p.id})">⋯ بیشتر</button></div>
       <div class="pcx-top">
         <div class="pcx-main">
           <div class="pcx-title">${esc(p.title)}</div>
@@ -9474,11 +9732,11 @@ function renderProperties(keepPage){
     <td data-label="وضعیت"><span class="badge ${PSTATUS_CLASS[p.status] || 'badge-navy'}">${statusLabel(p.status)}</span></td>
     <td data-label="نقشه">${(p.lat && p.lng) ? `<button class="btn btn-xs btn-secondary" title="نمایش روی نقشه" onclick="showPropertyOnMap(${p.id})">📍 نقشه</button>` : '<span style="color:var(--muted)">—</span>'}</td>
     <td data-label="عملیات" style="white-space:nowrap">
-      ${p.archived ? `<button class="btn btn-xs btn-success" title="بازگردانی از آرشیو" onclick="restoreProperty(${p.id})">↩️ بازگردانی</button><button class="btn btn-xs btn-danger" title="حذف کامل" onclick="deleteProperty(${p.id})">🗑</button>` : `
-      <button class="btn btn-xs btn-ghost" title="چاپ شناسنامه ملک" onclick="printPropertyCard(${p.id})">🖨️</button>
+      ${p.archived ? `<button class="btn btn-xs btn-success" title="بازگردانی از آرشیو" onclick="restoreProperty(${p.id})">↩️ بازگردانی</button><button class="btn btn-xs btn-danger" title="حذف کامل" onclick="deleteProperty(${p.id})">🗑 حذف کامل</button>` : `
+      <button class="btn btn-xs btn-ghost pr-sec" title="چاپ شناسنامه ملک" onclick="printPropertyCard(${p.id})">🖨️ چاپ</button>
       ${p.completionStatus !== 'complete' ? `<button class="btn btn-xs btn-gold" title="تکمیل اطلاعات فایل" onclick="openPropertyForm(${p.id})">⚠️ تکمیل فایل</button>` : ''}
-      <button class="btn btn-xs btn-ghost" title="ویرایش" onclick="openPropertyForm(${p.id})">✏️</button>
-      <button class="btn btn-xs btn-danger" title="حذف" onclick="deleteProperty(${p.id})">🗑</button>
+      <button class="btn btn-xs btn-ghost" title="ویرایش" onclick="openPropertyForm(${p.id})">✏️ ویرایش</button>
+      <button class="btn btn-xs btn-danger pr-sec" title="حذف" onclick="deleteProperty(${p.id})">🗑 حذف</button><button type="button" class="btn btn-xs pr-more" title="گزینه‌های بیشتر" onclick="this.closest('tr').classList.toggle('pr-open')">⋯ بیشتر</button>
       `}
     </td>
   </tr>`).join('');
@@ -9827,7 +10085,7 @@ function renderNegotiations(){
      ${gap!=null ? `<div class="negcase-gap">🔴 اختلاف قیمت: ${fa(gap)} تومان</div>` : ''}
      ${priceHint ? `<div style="margin-top:6px">${priceHint}</div>` : ''}
      ${lastEvent ? `<div class="negcase-last">آخرین اقدام: ${esc(lastEvent.text)}${lastEvent.created?' — '+pmTimeAgo(lastEvent.created):''}</div>` : ''}
-     <div class="btn-row" style="margin-top:10px" onclick="event.stopPropagation()"><button class="btn btn-xs btn-gold" onclick="addNegotiationEvent(${n.id})">➕ ثبت پیشنهاد/پیگیری</button><button class="btn btn-xs btn-gold" onclick="openNegotiationCoach(${n.id})">🧠 مربی حل بن‌بست</button><button class="btn btn-xs" onclick="openNegotiationTexts(${n.id})">💬 متن مذاکره</button><button class="btn btn-xs btn-ghost" onclick="changeNegotiationStatus(${n.id})">🔄 وضعیت</button><button class="btn btn-xs btn-ghost" onclick="openNegotiationForm(${n.id})">✏️</button></div>
+     <div class="btn-row" style="margin-top:10px" onclick="event.stopPropagation()"><button class="btn btn-xs btn-gold" onclick="addNegotiationEvent(${n.id})">➕ ثبت پیشنهاد/پیگیری</button><button class="btn btn-xs btn-gold" onclick="openNegotiationCoach(${n.id})">🧠 مربی حل بن‌بست</button><button class="btn btn-xs" onclick="openNegotiationTexts(${n.id})">💬 متن مذاکره</button><button class="btn btn-xs btn-ghost" onclick="changeNegotiationStatus(${n.id})">🔄 وضعیت</button><button class="btn btn-xs btn-ghost" onclick="openNegotiationForm(${n.id})" title="ویرایش">✏️ ویرایش</button></div>
      <div class="negcase-more">ادامه و مشاهده Timeline ›</div>
    </div>`;
  }).join('');
@@ -10198,7 +10456,7 @@ function openPaymentForm(id){
   openModal(`<h3>${id?'✏️ ویرایش Payment':'➕ ثبت Payment واقعی'}</h3><div class="f-grid"><div><label class="f-label">معامله *</label><select id="fp_dealId">${opts}</select></div><div><label class="f-label">مبلغ *</label><input id="fp_amount" value="${p.amount?fa(p.amount):''}"></div><div><label class="f-label">تاریخ *</label>${jDateFieldHTML('fp_date',p.date||today())}</div><div><label class="f-label">روش</label><select id="fp_method">${Object.entries(PAYMENT_METHODS).map(([k,v])=>`<option value="${k}" ${p.method===k?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="f-label">جهت</label><select id="fp_direction"><option value="in" ${p.direction!=='out'?'selected':''}>دریافت</option><option value="out" ${p.direction==='out'?'selected':''}>پرداخت</option></select></div><div><label class="f-label">وضعیت</label><select id="fp_status">${Object.entries(PAYMENT_STATUSES).map(([k,v])=>`<option value="${k}" ${(p.status||'completed')===k?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="f-label">مرجع</label><input id="fp_reference" value="${esc(p.reference||'')}"></div><div class="full"><label class="f-label">توضیح</label><textarea id="fp_note">${esc(p.note||'')}</textarea></div></div><div class="btn-row"><button class="btn" onclick="savePaymentFromForm()">💾 ذخیره Payment</button><button class="btn btn-ghost" onclick="closeModal()">انصراف</button></div>`);
 }
 function savePaymentFromForm(){ const dealId=+$('fp_dealId').value||null; const deal=DB.deals.find(d=>d.id==dealId); if(!deal){toast('معامله معتبر انتخاب کنید',true);return;} const _r=savePayment({id:editPayment,dealId,customerId:getCustomerId(deal),propertyId:getPropertyId(deal),amount:clean($('fp_amount').value),date:getJDate('fp_date')||'',method:$('fp_method').value,direction:$('fp_direction').value,status:$('fp_status').value,reference:$('fp_reference').value,note:$('fp_note').value}); if(_r)closeModal(); return _r; }
-function renderPayments(){ const tbody=$('paymentsTable')?.querySelector('tbody'); if(!tbody)return; const list=(DB.payments||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))); $('paymentCount').textContent=faNum(list.length); tbody.innerHTML=list.length?list.map(p=>{const d=DB.deals.find(x=>x.id==p.dealId);return `<tr><td>${faDate(p.date)}</td><td>${fa(p.amount)}</td><td>${esc(PAYMENT_METHODS[p.method]||p.method||'—')}</td><td>${esc(PAYMENT_DIRECTIONS[p.direction]||p.direction||'—')}</td><td>${esc(PAYMENT_STATUSES[p.status]||p.status||'—')}</td><td>${esc(p.reference||'—')}</td><td>${esc(p.note||'—')}</td><td>${d?faDate(d.date):'—'} <button class="btn btn-xs btn-ghost" onclick="openPaymentForm(${p.id})">✏️</button><button class="btn btn-xs btn-danger" onclick="deletePayment(${p.id})">🗑</button></td></tr>`}).join(''):'<tr><td colspan="8" class="empty">Payment واقعی ثبت نشده است.</td></tr>'; }
+function renderPayments(){ const tbody=$('paymentsTable')?.querySelector('tbody'); if(!tbody)return; const list=(DB.payments||[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))); $('paymentCount').textContent=faNum(list.length); tbody.innerHTML=list.length?list.map(p=>{const d=DB.deals.find(x=>x.id==p.dealId);return `<tr><td>${faDate(p.date)}</td><td>${fa(p.amount)}</td><td>${esc(PAYMENT_METHODS[p.method]||p.method||'—')}</td><td>${esc(PAYMENT_DIRECTIONS[p.direction]||p.direction||'—')}</td><td>${esc(PAYMENT_STATUSES[p.status]||p.status||'—')}</td><td>${esc(p.reference||'—')}</td><td>${esc(p.note||'—')}</td><td>${d?faDate(d.date):'—'} <button class="btn btn-xs btn-ghost" onclick="openPaymentForm(${p.id})" title="ویرایش">✏️ ویرایش</button><button class="btn btn-xs btn-danger" onclick="deletePayment(${p.id})" title="حذف">🗑 حذف</button></td></tr>`}).join(''):'<tr><td colspan="8" class="empty">Payment واقعی ثبت نشده است.</td></tr>'; }
 let editCheck = null;
 function openCheckForm(id){
   editCheck = id;
@@ -10282,8 +10540,8 @@ function renderChecks(){
       <td>${c.reason ? esc(c.reason) : (c.dealId ? 'معامله: ' + esc((propById(getPropertyId(DB.deals.find(d=>d.id===c.dealId)||{}))||{title:'—'}).title) : '—')}</td>
       <td><span class="badge ${CHECK_STATUS_CLASS[c.status] || 'badge-navy'}">${CHECK_STATUS[c.status] || c.status}</span></td>
       <td style="white-space:nowrap">
-        <button class="btn btn-xs btn-secondary" onclick="openCheckForm(${c.id})">✏️</button>
-        <button class="btn btn-xs btn-danger" onclick="deleteCheck(${c.id})">🗑</button>
+        <button class="btn btn-xs btn-secondary" onclick="openCheckForm(${c.id})" title="ویرایش">✏️ ویرایش</button>
+        <button class="btn btn-xs btn-danger" onclick="deleteCheck(${c.id})" title="حذف">🗑 حذف</button>
       </td>
     </tr>`;
   }).join('');
@@ -10451,9 +10709,9 @@ function renderDeals(){
     <td>${financial ? fa(financial.paymentCount) : '—'}</td>
     <td><span class="badge ${DEAL_STATUS_CLASS[d.status] || 'badge-navy'}">${DEAL_STATUS[d.status] || d.status}</span></td>
     <td style="white-space:nowrap">
-      <button class="btn btn-xs btn-gold" onclick="openPredealDashboard(${d.id})" title="استعلامات قبل از معامله">🧾</button>
-      <button class="btn btn-xs btn-secondary" onclick="openDealForm(${d.id})">✏️</button>
-      <button class="btn btn-xs btn-danger" onclick="deleteDeal(${d.id})">🗑</button>
+      <button class="btn btn-xs btn-gold" onclick="openPredealDashboard(${d.id})" title="استعلامات قبل از معامله">🧾 استعلام</button>
+      <button class="btn btn-xs btn-secondary" onclick="openDealForm(${d.id})" title="ویرایش">✏️ ویرایش</button>
+      <button class="btn btn-xs btn-danger" onclick="deleteDeal(${d.id})" title="حذف">🗑 حذف</button>
     </td>
     </tr>`; }).join('');
 }
@@ -11566,7 +11824,7 @@ function commitTypedPaymentDate(i,key,el){
 }
 function paymentDateButton(i,key,label,val){
   const id='cp_'+key+'_'+i;
-  return `<div><label class="f-label">${label}</label><div class="payment-date-picker"><input id="${id}" class="jdate-input" inputmode="text" value="${val?esc(faDate(val)):''}" data-iso="${val||''}" placeholder="مثلاً ۱۴۰۵/۰۷/۱۹" onchange="commitTypedPaymentDate(${i},'${key}',this)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"><button type="button" class="btn btn-sm btn-gold" onclick="openContractPaymentDatePicker(${i},'${key}')" aria-label="انتخاب تاریخ شمسی" title="تقویم شمسی">📅</button></div></div>`;
+  return `<div><label class="f-label">${label}</label><div class="payment-date-picker"><input id="${id}" class="jdate-input" inputmode="text" value="${val?esc(faDate(val)):''}" data-iso="${val||''}" placeholder="مثلاً ۱۴۰۵/۰۷/۱۹" onchange="commitTypedPaymentDate(${i},'${key}',this)" onkeydown="if(event.key==='Enter'){event.preventDefault();this.blur();}"><button type="button" class="btn btn-sm btn-gold" onclick="openContractPaymentDatePicker(${i},'${key}')" aria-label="انتخاب تاریخ شمسی" title="تقویم شمسی">📅 تقویم</button></div></div>`;
 }
 function paymentErrors(p){
   const e=[]; if(!paymentNum(p.amount)||Number(paymentNum(p.amount))<=0)e.push('لطفاً مبلغ پرداخت را وارد کنید.');
@@ -11814,11 +12072,14 @@ function rentalSelectOptions(key,val){
 function isRentalSelectField(type,key){ return !!rentalSelectOptions(key,''); }
 // v196: کشویی‌های قابل‌ویرایش — مقدار غیرِفهرست (از فایل/پیش‌نویس) حفظ می‌شود و گزینهٔ «مقدار دیگر» دارند
 const CF_FLEX_SELECTS=['dongShare','copies','lineCount','durationType','payMethod','bankName'];
-function cfSelChange(type,key,el){
+async function cfSelChange(type,key,el){
   if(el.value==='__other'){
     const cur=contractSelected[type][key]||'';
-    const v=prompt('مقدار دلخواه را وارد کنید:', cur);
+    const v=await crmPrompt('مقدار دلخواه را وارد کنید:', {defaultValue:cur, okText:'ثبت', cancelText:'انصراف'});
     if(v&&v.trim()){ el.value=v.trim(); } else { el.value=cur; }
+    contractSelected[type][key]=el.value;
+    try{ el.dispatchEvent(new Event('change',{bubbles:true})); }catch(e){}
+    return;
   }
   contractSelected[type][key]=el.value;
 }
@@ -11875,7 +12136,7 @@ function buildContractForm(type){
       <option value="اختصاصی" ${val==='اختصاصی'?'selected':''}>اختصاصی</option>
       </select></div>`;
     else if(isRentalSelectField(type,k)) { const flex=CF_FLEX_SELECTS.includes(k); let opts=rentalSelectOptions(k,val).slice(); const nv=toEnDigits(String(val||'')); const sel=opts.find(([v])=>toEnDigits(String(v))===nv&&String(val)!==''); if(flex&&String(val||'')!==''&&!sel) opts.push([String(val),String(val)]); if(flex) opts.push(['__other','✏️ مقدار دیگر…']); html += `<div><label class="f-label">${label}</label><select id="cf_${k}" ${flex?'data-flex="1"':''} onchange="cfSelChange('${type}','${k}',this)">${opts.map(([v,t])=>`<option value="${esc(v)}" ${(String(val)!==''&&(String(val)===String(v)||toEnDigits(String(val))===toEnDigits(String(v))))?'selected':''}>${esc(t)}</option>`).join('')}</select></div>`; }
-    else if(CONTRACT_DATE_FIELDS.includes(k)) html += `<div><label class="f-label">${label}</label><div style="display:flex;gap:6px"><input id="cf_${k}" readonly data-iso="${esc(val)}" value="${val ? faDate(val) : ''}" placeholder="انتخاب تاریخ" style="cursor:pointer" onclick="openJalaliPicker('${type}','${k}')"><button type="button" class="btn btn-sm btn-ghost" onclick="openJalaliPicker('${type}','${k}')">📅</button></div></div>`;
+    else if(CONTRACT_DATE_FIELDS.includes(k)) html += `<div><label class="f-label">${label}</label><div style="display:flex;gap:6px"><input id="cf_${k}" readonly data-iso="${esc(val)}" value="${val ? faDate(val) : ''}" placeholder="انتخاب تاریخ" style="cursor:pointer" onclick="openJalaliPicker('${type}','${k}')"><button type="button" class="btn btn-sm btn-ghost" onclick="openJalaliPicker('${type}','${k}')" title="تقویم">📅 تقویم</button></div></div>`;
     else if(CONTRACT_MONEY_FIELDS.includes(k)) {
       // حق‌الزحمه مشاور: ورودی به تومان (مثل بقیهٔ برنامه)؛ مقدار ذخیره‌شده ریال (×۱۰) است چون متن رسمی قرارداد هر دو واحد را چاپ می‌کند.
       const isCommField = TOMAN_INPUT_KEYS.includes(k);
@@ -12690,7 +12951,7 @@ async function saveDraft(){
   if(existing){
     updateExisting = await crmConfirm('این قرارداد قبلاً با عنوان «' + existing.title + '» ذخیره شده است. همان به‌روزرسانی شود یا به‌عنوان قرارداد جدید ذخیره شود؟', {danger:false, okText:'به‌روزرسانی همان', cancelText:'ذخیره به‌عنوان جدید'});
   }
-  const title = updateExisting ? existing.title : prompt('نام قرارداد برای ذخیره (پیشنهاد: ' + (name || 'بدون نام') + '):', name || 'قرارداد ' + faDate(today()));
+  const title = updateExisting ? existing.title : await crmPrompt('نام قرارداد برای ذخیره (پیشنهاد: ' + (name || 'بدون نام') + '):', {defaultValue: name || 'قرارداد ' + faDate(today()), okText:'ذخیره', cancelText:'انصراف'});
   if(title === null) return;
   const linkedDeal = vals.dealId != null ? (DB.deals||[]).find(d => d.id == vals.dealId) : null;
   const resolvedCustomerId = linkedDeal ? getCustomerId(linkedDeal) : (vals.customerId||null);
@@ -12730,7 +12991,7 @@ function zonkanRowsHtml(type, q){
     const d=(c.updated||c.created||'').slice(0,10);
     let sub=''; try{ if(c.propertyId){ const pr=propById(c.propertyId); if(pr) sub=propDisplay(pr); } }catch(e){}
     return `<div class="zk-row"><div class="zk-main"><div class="zk-name">${esc(c.title||'بدون عنوان')}</div><div class="zk-sub">${d?faDate(d):''}${sub?' · '+esc(sub):''}</div></div>
-      <div class="zk-act"><button type="button" class="btn btn-xs btn-gold zk-open" onclick="closeModal();loadContract('${c.type}','${c.id}')">📂 باز کردن</button><button type="button" class="btn btn-xs btn-ghost zk-del" onclick="deleteDraft('${c.id}')" title="حذف قرارداد" aria-label="حذف قرارداد">🗑</button></div></div>`;
+      <div class="zk-act"><button type="button" class="btn btn-xs btn-gold zk-open" onclick="closeModal();loadContract('${c.type}','${c.id}')">📂 باز کردن</button><button type="button" class="btn btn-xs btn-ghost zk-del" onclick="deleteDraft('${c.id}')" title="حذف قرارداد" aria-label="حذف قرارداد">🗑 حذف</button></div></div>`;
   }).join('');
   return {n:arr.length, html: out || '<div class="zk-empty">موردی نیست</div>'};
 }
@@ -13179,7 +13440,7 @@ async function previewContractOutput(mode){
     ? 'در گوشی اندروید، بعد از باز شدن پنجره چاپ، گزینه «Save as PDF / ذخیره به صورت PDF» را بزنید.'
     : 'پیش‌نمایش دقیقاً همان صفحه‌های چاپی است؛ بررسی کنید و سپس دکمه چاپ را بزنید.';
   openModal(`
-    <div class="modal-close-x"><button onclick="closeModal()">✕</button></div>
+    <div class="modal-close-x"><button onclick="closeModal()" title="بستن">✕ بستن</button></div>
     <h3>🖨 پیش‌نمایش ${title}</h3>
     <div class="alert-box info"><div><div class="alert-title">راهنما</div>${help}</div></div>
     <div class="contract-preview" id="printPreviewBox" style="max-height:58vh"></div>
@@ -13340,7 +13601,7 @@ function renderPrintPreview(container, type){
   if(!st || !st.frame.isConnected){
     container.classList.add('pv-print'); container.textContent = '';
     const bar = document.createElement('div'); bar.className = 'pv-bar';
-    bar.innerHTML = '<button type="button" data-z="out">−</button><span class="pv-pct"></span><button type="button" data-z="in">+</button><button type="button" data-z="fit">تناسب با عرض</button>' + pvPaperControlsHtml();
+    bar.innerHTML = '<button type="button" data-z="out" title="کوچک‌نمایی" aria-label="کوچک‌نمایی">−</button><span class="pv-pct"></span><button type="button" data-z="in" title="بزرگ‌نمایی" aria-label="بزرگ‌نمایی">+</button><button type="button" data-z="fit">تناسب با عرض</button>' + pvPaperControlsHtml();
     const note = document.createElement('div'); note.className = 'pv-note'; note.textContent = 'این همان صفحه‌های چاپی (کاغذ ' + toFaDigits(printUserPaper().label) + ') است؛ خط‌چین قرمز جای تقریبی پایان هر برگ را نشان می‌دهد.';
     const holder = document.createElement('div'); holder.className = 'pv-holder'; holder.style.cssText = 'position:relative;margin:0 auto';
     const frame = document.createElement('iframe'); frame.title = 'پیش‌نمایش چاپ'; frame.style.cssText = 'position:absolute;top:0;left:0;width:' + W + 'px;border:0;transform-origin:0 0;background:transparent';
@@ -13942,7 +14203,7 @@ function getOfflineAI(q){
 // ============================================================
 function quickBackup(){ backupData(); }
 // ارسال فایل پشتیبان از طریق منوی اشتراک‌گذاری گوشی (تلگرام، ایمیل، Drive و ...) تا نسخه‌ای خارج از گوشی هم داشته باشید
-async function shareBackup(){
+async function shareBackup(alreadySaved){
   try{
     const now = new Date();
     const stamp = jFileStamp(now);
@@ -13977,12 +14238,29 @@ async function shareBackup(){
       toast('📤 پشتیبان ارسال شد' + used.note);
     } else {
       // اشتراک‌گذاری فایل ممکن نیست: فایل را دانلود می‌کنیم تا دستی از طریق تلگرام/ایمیل بفرستید
-      await backupData();
-      toast((shareErr ? 'مرورگر اجازهٔ ارسال مستقیم فایل را نداد (' + (shareErr.name||'') + ')' : 'این مرورگر اشتراک‌گذاری مستقیم فایل را پشتیبانی نمی‌کند') + '؛ فایل پشتیبان دانلود شد. از پوشهٔ Downloads آن را در تلگرام یا ایمیل پیوست کنید.', true);
+      // ارسال مستقیم فایل در این مرورگر ممکن نیست (در لپتاپ و بعضی گوشی‌ها عادی است): فایل یک بار ذخیره می‌شود و راهنما نشان داده می‌شود
+      if(alreadySaved && window.__lastBk) showBackupShareGuide(window.__lastBk.url, window.__lastBk.fileName);
+      else await backupData(false, true);
     }
   }catch(e){ if(e && e.name !== 'AbortError') toast('ارسال پشتیبان ناموفق بود: ' + ((e && (e.name || e.message)) || ''), true); }
 }
 
+function showBackupShareGuide(url, fileName){
+  openModal(`<h3>📤 فرستادن پشتیبان</h3>
+    <p style="font-size:13px;margin:6px 0 10px"><b>فایل پشتیبان روی دستگاه ذخیره شد</b> (پوشهٔ دانلودها). این مرورگر اجازهٔ فرستادن مستقیم فایل را نمی‌دهد؛ این طبیعی است. برای فرستادن:</p>
+    <ol style="font-size:13px;line-height:2;margin:0 18px 12px;padding:0;list-style-type:persian">
+      <li>یکی از برنامه‌های زیر را باز کنید.</li>
+      <li>در تلگرام «پیام‌های ذخیره‌شده (Saved Messages)» یا در واتساپ گفت‌وگوی خودتان را باز کنید.</li>
+      <li>دکمهٔ پیوست (📎) را بزنید و فایل <span dir="ltr" style="font-weight:700">${esc(fileName)}</span> را از پوشهٔ دانلودها انتخاب کنید.</li>
+    </ol>
+    <div class="btn-row">
+      <a class="btn btn-gold" href="https://web.telegram.org/" target="_blank" rel="noopener" style="text-decoration:none">✈️ باز کردن تلگرام</a>
+      <a class="btn btn-ghost" href="https://web.whatsapp.com/" target="_blank" rel="noopener" style="text-decoration:none">💬 باز کردن واتساپ</a>
+      <a class="btn btn-ghost" href="mailto:?subject=${encodeURIComponent('پشتیبان برنامه')}" style="text-decoration:none">✉️ ایمیل</a>
+      <a class="btn btn-ghost" href="${url}" download="${esc(fileName)}" style="text-decoration:none">⬇️ دانلود دوباره</a>
+      <button class="btn btn-ghost" onclick="closeModal()">بستن</button>
+    </div>`);
+}
 // هشدار زودهنگام پر شدن فضا (v293)
 async function checkStorageHealth(){
   let warn = '';
@@ -13998,7 +14276,7 @@ async function checkStorageHealth(){
   }catch(e){}
   if(warn) setTimeout(() => toast('⚠️ ' + warn + ' پشتیبان بگیرید و عکس‌های اضافه را کم کنید.', true), 3500);
 }
-async function backupData(auto){
+async function backupData(auto, fromShare){
   const now = new Date();
 const stamp = jFileStamp(now);
   const payload = {
@@ -14037,10 +14315,12 @@ const stamp = jFileStamp(now);
     // اگر مرورگر دانلود خودکار را بی‌صدا نادیده گرفت (مثلاً در برنامهٔ نصب‌شده روی گوشی)، کاربر با لینک زیر دستی دانلود می‌کند
     if(!auto){
       const url = a.href;
+      window.__lastBk = { url, fileName };
       setTimeout(() => {
         try{
+          if(fromShare){ showBackupShareGuide(url, fileName); return; }
           openModal(`<h3>💾 پشتیبان آماده است</h3><p style="font-size:13px;color:var(--muted);margin:6px 0 12px">اگر دانلود خودکار شروع نشد، روی «دانلود فایل» بزنید. بعد از دانلود، فایل را در تلگرام یا ایمیل برای خودتان بفرستید.</p>
-          <div class="btn-row"><a class="btn btn-gold" href="${url}" download="${fileName}">⬇️ دانلود فایل</a><button class="btn btn-ghost" onclick="closeModal();shareBackup()">📤 ارسال (تلگرام / ایمیل)</button><button class="btn btn-ghost" onclick="closeModal()">بستن</button></div>
+          <div class="btn-row"><a class="btn btn-gold" href="${url}" download="${fileName}">⬇️ دانلود فایل</a><button class="btn btn-ghost" onclick="closeModal();shareBackup(true)">📤 ارسال (تلگرام / ایمیل)</button><button class="btn btn-ghost" onclick="closeModal()">بستن</button></div>
           <div class="f-hint" style="margin-top:8px" dir="ltr">${fileName}</div>`);
         }catch(e){}
       }, 700);
@@ -14057,6 +14337,7 @@ const stamp = jFileStamp(now);
   return true;
 }
 function renderBackupInfo(){
+  try{ renderAutoSnaps(); }catch(e){}
   const el = $('lastBackupTime');
   if(el){
     el.textContent = DB.settings.lastBackup ? 'آخرین پشتیبان‌گیری: ' + faDate(DB.settings.lastBackup.slice(0,10)) + ' ساعت ' + DB.settings.lastBackup.slice(11,16) : 'تاکنون پشتیبان‌گیری انجام نشده است.';
@@ -14110,6 +14391,59 @@ async function undoLastRestore(){
     setTimeout(() => location.reload(), 400);
   }catch(e){ toast('❌ برگرداندن ناموفق بود', true); }
 }
+// ---------- v305: نسخهٔ خودکار (۵ نسخهٔ اخیر در IndexedDB) ----------
+const AUTO_SNAP_KEY = KEY + '__snaps', AUTO_SNAP_MAX = 5, AUTO_SNAP_GAP = 20 * 3600 * 1000, AUTO_SNAP_BYTES = 40 * 1024 * 1024;
+async function autoSnapList(){
+  try{ await window.__crmDBReady; const v = await window.__crmDB.get(AUTO_SNAP_KEY); return Array.isArray(v) ? v : []; }catch(e){ return []; }
+}
+async function autoSnapTake(force){
+  try{
+    const has = (DB.leads?.length||0) + (DB.properties?.length||0) + (DB.deals?.length||0) + (DB.contracts?.length||0) > 0;
+    if(!has) return false;
+    await window.__crmDBReady;
+    let list = await autoSnapList();
+    const last = list[0];
+    if(!force && last && Date.now() - last.at < AUTO_SNAP_GAP) return false;
+    const raw = JSON.stringify(DB);
+    if(last && last.raw === raw) return false;
+    if(raw.length > 25 * 1024 * 1024){ console.warn('نسخهٔ خودکار: اطلاعات بیش از حد بزرگ است'); return false; }
+    list.unshift({ at: Date.now(), raw, n: { leads: DB.leads?.length||0, properties: DB.properties?.length||0, deals: DB.deals?.length||0, contracts: DB.contracts?.length||0 } });
+    list = list.slice(0, AUTO_SNAP_MAX);
+    while(list.length > 1 && list.reduce((a,x)=>a+(x.raw||'').length,0) > AUTO_SNAP_BYTES) list.pop();
+    await window.__crmDB.set(AUTO_SNAP_KEY, list);
+    try{ renderAutoSnaps(); }catch(e){}
+    return true;
+  }catch(e){ console.error('نسخهٔ خودکار ناموفق بود:', e); return false; }
+}
+async function renderAutoSnaps(){
+  const box = $('autoSnapBox'); if(!box) return;
+  const list = await autoSnapList();
+  const head = '<h4 style="font-size:13px;color:var(--navy-800);margin-bottom:4px">🛟 نسخه‌های خودکار</h4><div class="f-hint" style="margin-bottom:8px">برنامه خودش، روزی حداکثر یک بار، از اطلاعات نسخه می‌گیرد و ۵ نسخهٔ اخیر را نگه می‌دارد. اگر چیزی را اشتباهی پاک یا خراب کردید، به یکی از این نسخه‌ها برگردید. این نسخه‌ها فقط روی همین دستگاه‌اند؛ جایگزین پشتیبان فایل نیستند.</div>';
+  const rows = list.map((x,i) => `<div class="draft-item"><div><span class="d-name">${esc(new Date(x.at).toLocaleString('fa-IR'))}</span><br><small style="color:var(--muted)">${faNum(x.n?.leads||0)} مشتری · ${faNum(x.n?.properties||0)} فایل · ${faNum(x.n?.deals||0)} معامله · ${faNum(x.n?.contracts||0)} قرارداد</small></div><button class="btn btn-xs btn-gold" onclick="autoSnapRestore(${i})">↩️ برگرداندن</button></div>`).join('');
+  box.innerHTML = head + (rows || '<div class="f-hint">هنوز نسخهٔ خودکاری ساخته نشده است (بعد از ورود اطلاعات، خودکار ساخته می‌شود).</div>') + '<div class="btn-row" style="margin-top:8px"><button class="btn btn-ghost btn-sm" onclick="autoSnapNow()">➕ همین حالا یک نسخه بساز</button></div>';
+}
+async function autoSnapNow(){
+  const ok = await autoSnapTake(true);
+  toast(ok ? '✅ نسخهٔ خودکار ساخته شد' : 'تغییری نسبت به آخرین نسخه نیست یا اطلاعاتی برای نسخه‌گیری وجود ندارد');
+}
+async function autoSnapRestore(i){
+  const list = await autoSnapList(); const x = list[i];
+  if(!x || !x.raw){ toast('این نسخه پیدا نشد', true); return; }
+  const msg = '⚠️ اطلاعات فعلی با نسخهٔ ' + new Date(x.at).toLocaleString('fa-IR') + ' جایگزین می‌شود.\n\n' +
+    'مشتری: ' + faNum(x.n?.leads||0) + '\nفایل: ' + faNum(x.n?.properties||0) + '\nمعامله: ' + faNum(x.n?.deals||0) + '\nقرارداد: ' + faNum(x.n?.contracts||0) +
+    '\n\nپیش از برگشت، وضعیت فعلی هم نگه داشته می‌شود و با «برگشت به قبل از آخرین بازیابی/حذف» قابل برگشت است. ادامه می‌دهید؟';
+  if(!(await crmConfirm(msg))) return;
+  let data;
+  try{ data = normalizeDB(JSON.parse(x.raw)); }catch(e){ toast('❌ این نسخه خراب است', true); return; }
+  if(!(await savePreRestoreSnapshot())){
+    if(!(await crmConfirm('ساخت نسخهٔ امن از اطلاعات فعلی ناموفق بود (ممکن است فضا کم باشد). بدون آن ادامه می‌دهید؟'))) return;
+  }
+  DB = data; saveDB(); renderAll(); loadSettingsForms();
+  toast('✅ به نسخهٔ خودکار برگشت');
+  setTimeout(() => location.reload(), 300);
+}
+setTimeout(() => { autoSnapTake(false); }, 8000);
+setInterval(() => { autoSnapTake(false); }, 30 * 60 * 1000);
 async function crmApplyRestore(obj){
   validateBackupObject(obj);
   const data = normalizeImportedData(obj);
@@ -15157,8 +15491,8 @@ function v9RenderTasks(){
   let list=tasks.filter(t=>{const overdue=t.status!=='done'&&t.date<today(); if(filter==='open')return t.status!=='done'&&!overdue; if(filter==='done')return t.status==='done'; if(filter==='overdue')return overdue; return t.date===date||overdue;}).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));
   const todayCount=tasks.filter(t=>t.status!=='done'&&(t.date===today()||t.date<today())).length;
   if($('v9TaskCount'))$('v9TaskCount').textContent=faNum(tasks.filter(t=>t.status!=='done').length); if($('v9TodayTaskCount'))$('v9TodayTaskCount').textContent=faNum(todayCount); if($('v9VisitCount'))$('v9VisitCount').textContent=faNum(visits.length);
-  const tl=$('v9TaskList'); if(tl)tl.innerHTML=list.length?list.map(t=>{const l=customerById(getCustomerId(t))||leadForRecord(t),p=propById(propertyIdFor(t)),ov=t.status!=='done'&&t.date<today();return `<div class="v9-card"><div><input type="checkbox" ${t.status==='done'?'checked':''} onchange="v9ToggleTask(${t.id})"> <b>${v9TaskType(t.type)} ${esc(t.title)}</b></div><small>${faDate(t.date)} ${t.time||''} ${ov?'— 🚨 عقب‌افتاده':''}</small><small>${l?esc(l.name):'بدون مشتری'} ${p?' — '+esc(p.title||p.codeFile):''}</small><div class="btn-row" style="margin-top:5px"><button class="btn btn-xs btn-ghost" onclick="v9OpenTaskForm(${t.id})">✏️</button>${l?`<button class="btn btn-xs btn-ghost" onclick="v9OpenLeadTimeline(${l.id})">🧾</button>`:''}${l?.phone?`<button class="btn btn-xs btn-tel" onclick="callPhone('${esc(l.phone)}')">📞</button>`:''}</div></div>`}).join(''):'<div class="v9-empty">کاری برای این بازه وجود ندارد.</div>';
-  const vl=$('v9VisitList'); const recent=[...visits].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,8); if(vl)vl.innerHTML=recent.length?recent.map(v=>{const l=customerById(getCustomerId(v))||leadForRecord(v),p=propById(propertyIdFor(v));return `<div class="v9-card"><b>👀 ${l?esc(l.name):'—'}</b><small>${p?esc(p.title||p.codeFile):'—'} — ${faDate(v.date)} ${v.time||''}</small><small>${v9Result(v.result)} | امتیاز ${'⭐'.repeat(+v.score||0)}</small>${v.note?`<small>${esc(v.note)}</small>`:''}<div class="btn-row" style="margin-top:5px"><button class="btn btn-xs btn-ghost" onclick="v9OpenVisitForm(${v.id})">✏️</button></div></div>`}).join(''):'<div class="v9-empty">هنوز بازدیدی ثبت نشده است.</div>';
+  const tl=$('v9TaskList'); if(tl)tl.innerHTML=list.length?list.map(t=>{const l=customerById(getCustomerId(t))||leadForRecord(t),p=propById(propertyIdFor(t)),ov=t.status!=='done'&&t.date<today();return `<div class="v9-card"><div><input type="checkbox" ${t.status==='done'?'checked':''} onchange="v9ToggleTask(${t.id})"> <b>${v9TaskType(t.type)} ${esc(t.title)}</b></div><small>${faDate(t.date)} ${t.time||''} ${ov?'— 🚨 عقب‌افتاده':''}</small><small>${l?esc(l.name):'بدون مشتری'} ${p?' — '+esc(p.title||p.codeFile):''}</small><div class="btn-row" style="margin-top:5px"><button class="btn btn-xs btn-ghost" onclick="v9OpenTaskForm(${t.id})" title="ویرایش">✏️ ویرایش</button>${l?`<button class="btn btn-xs btn-ghost" onclick="v9OpenLeadTimeline(${l.id})" title="سوابق">🧾 سوابق</button>`:''}${l?.phone?`<button class="btn btn-xs btn-tel" onclick="callPhone('${esc(l.phone)}')" title="تماس">📞 تماس</button>`:''}</div></div>`}).join(''):'<div class="v9-empty">کاری برای این بازه وجود ندارد.</div>';
+  const vl=$('v9VisitList'); const recent=[...visits].sort((a,b)=>(b.date+b.time).localeCompare(a.date+a.time)).slice(0,8); if(vl)vl.innerHTML=recent.length?recent.map(v=>{const l=customerById(getCustomerId(v))||leadForRecord(v),p=propById(propertyIdFor(v));return `<div class="v9-card"><b>👀 ${l?esc(l.name):'—'}</b><small>${p?esc(p.title||p.codeFile):'—'} — ${faDate(v.date)} ${v.time||''}</small><small>${v9Result(v.result)} | امتیاز ${'⭐'.repeat(+v.score||0)}</small>${v.note?`<small>${esc(v.note)}</small>`:''}<div class="btn-row" style="margin-top:5px"><button class="btn btn-xs btn-ghost" onclick="v9OpenVisitForm(${v.id})" title="ویرایش">✏️ ویرایش</button></div></div>`}).join(''):'<div class="v9-empty">هنوز بازدیدی ثبت نشده است.</div>';
   v9RenderPipeline();
 }
 function v9RenderPipeline(){
@@ -15168,7 +15502,7 @@ function v9RenderPipeline(){
 }
 function v9RenderDashboardMini(){
   const box=$('v9DashboardTasks'); if(!box)return; const list=(DB.tasks||[]).filter(t=>t.status!=='done'&&(t.date<=today())).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,5);
-  box.innerHTML=list.length?list.map(t=>`<div class="followup-item ${t.date<today()?'overdue':'today'}"><div><strong>${esc(t.title)}</strong><br><small>${faDate(t.date)} ${t.time||''} — ${v9TaskType(t.type)}</small></div><button class="btn btn-sm btn-secondary" onclick="v9OpenTaskForm(${t.id})">✏️</button></div>`).join(''):'<div class="empty"><span class="emo">✅</span>پیگیری عقب‌افتاده یا امروز ندارید.</div>';
+  box.innerHTML=list.length?list.map(t=>`<div class="followup-item ${t.date<today()?'overdue':'today'}"><div><strong>${esc(t.title)}</strong><br><small>${faDate(t.date)} ${t.time||''} — ${v9TaskType(t.type)}</small></div><button class="btn btn-sm btn-secondary" onclick="v9OpenTaskForm(${t.id})" title="ویرایش">✏️ ویرایش</button></div>`).join(''):'<div class="empty"><span class="emo">✅</span>پیگیری عقب‌افتاده یا امروز ندارید.</div>';
 }
 
 // ============================================================
@@ -15215,8 +15549,8 @@ function v10CalPick(iso){ V10_CAL.selected=iso; const j=v10ISOToJ(iso); V10_CAL.
 function v10RenderCalDetails(iso){
   const box=$('v10CalDetails'); if(!box)return; const data=v10CalItemsForISO(iso), j=v10ISOToJ(iso);
   const rows=[];
-  data.tasks.forEach(t=>{const l=customerById(getCustomerId(t))||leadForRecord(t),p=propById(propertyIdFor(t)); rows.push(`<div class="v9-card"><b>${v9TaskType(t.type)} ${esc(t.title)}</b><small>${t.time||'—'} | ${l?esc(l.name):'بدون مشتری'}${p?' — '+esc(p.title||p.codeFile):''}</small><small>${t.status==='done'?'✅ انجام‌شده':'⏳ باز'}${t.note?' — '+esc(t.note):''}</small><div class="btn-row"><button class="btn btn-xs btn-ghost" onclick="v9OpenTaskForm(${t.id})">✏️</button></div></div>`);});
-  data.visits.forEach(v=>{const l=customerById(getCustomerId(v))||leadForRecord(v),p=propById(propertyIdFor(v));rows.push(`<div class="v9-card"><b>👀 بازدید — ${l?esc(l.name):'—'}</b><small>${v.time||'—'} | ${p?esc(p.title||p.codeFile):'—'}</small><small>${v9Result(v.result)} | ${'⭐'.repeat(+v.score||0)}</small><div class="btn-row"><button class="btn btn-xs btn-ghost" onclick="v9OpenVisitForm(${v.id})">✏️</button></div></div>`);});
+  data.tasks.forEach(t=>{const l=customerById(getCustomerId(t))||leadForRecord(t),p=propById(propertyIdFor(t)); rows.push(`<div class="v9-card"><b>${v9TaskType(t.type)} ${esc(t.title)}</b><small>${t.time||'—'} | ${l?esc(l.name):'بدون مشتری'}${p?' — '+esc(p.title||p.codeFile):''}</small><small>${t.status==='done'?'✅ انجام‌شده':'⏳ باز'}${t.note?' — '+esc(t.note):''}</small><div class="btn-row"><button class="btn btn-xs btn-ghost" onclick="v9OpenTaskForm(${t.id})" title="ویرایش">✏️ ویرایش</button></div></div>`);});
+  data.visits.forEach(v=>{const l=customerById(getCustomerId(v))||leadForRecord(v),p=propById(propertyIdFor(v));rows.push(`<div class="v9-card"><b>👀 بازدید — ${l?esc(l.name):'—'}</b><small>${v.time||'—'} | ${p?esc(p.title||p.codeFile):'—'}</small><small>${v9Result(v.result)} | ${'⭐'.repeat(+v.score||0)}</small><div class="btn-row"><button class="btn btn-xs btn-ghost" onclick="v9OpenVisitForm(${v.id})" title="ویرایش">✏️ ویرایش</button></div></div>`);});
   box.innerHTML=`<div class="card" style="margin:0;background:var(--surface)"><div class="card-header"><h3 style="font-size:13px">📌 برنامه ${faNum(j[2])} ${['','فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'][j[1]]} ${faNum(j[0])}</h3><span class="chip">${faNum(rows.length)} مورد</span></div>${rows.length?rows.join(''):'<div class="v9-empty">برای این روز کاری ثبت نشده است.</div>'}</div>`;
 }
 
@@ -15306,8 +15640,8 @@ function renderManagers(){
     <td>${m.rating ? '⭐ ' + faNum(m.rating) : '—'}</td>
     <td><small>${esc(m.notes || '—')}</small></td>
     <td>
-      <button class="btn btn-xs btn-ghost" onclick="openManagerForm(${m.id})">✏️</button>
-      <button class="btn btn-xs btn-danger" onclick="deleteManager(${m.id})">🗑️</button>
+      <button class="btn btn-xs btn-ghost" onclick="openManagerForm(${m.id})" title="ویرایش">✏️ ویرایش</button>
+      <button class="btn btn-xs btn-danger" onclick="deleteManager(${m.id})" title="حذف">🗑️ حذف</button>
     </td>
   </tr>`).join('') : '<tr><td colspan="6">هیچ مدیری ثبت‌نشده است.</td></tr>';
 }
@@ -15388,7 +15722,7 @@ async function init(){
     const lastB = DB.settings?.lastBackup ? new Date(DB.settings.lastBackup).getTime() : 0;
     const daysSince = lastB ? (Date.now() - lastB) / 86400000 : Infinity;
     if(hasData && daysSince > 7){
-      setTimeout(() => toast('⚠️ بیش از ۷ روز از آخرین پشتیبان‌گیری گذشته؛ از «تنظیمات» پشتیبان بگیرید.', true), 1500);
+      setTimeout(() => { const m = daysSince === Infinity ? '⚠️ هنوز از اطلاعاتتان پشتیبان‌گیری نکرده‌اید؛ همین حالا یک پشتیبان بگیرید.' : '⚠️ ' + faNum(Math.floor(daysSince)) + ' روز از آخرین پشتیبان‌گیری گذشته؛ یک پشتیبان تازه بگیرید.'; if(window.dskBackupNotice && dskBackupNotice(m)) return; toast(m, true); }, 1500);
     }
   }catch(e){}
 }
@@ -18196,7 +18530,7 @@ function renderAtlasMarket(){
       <div class="card-header"><h3>نمونه‌های ثبت‌شده در بانک قیمت</h3></div>
       ${!list.length ? '<div class="empty"><span class="emo">📭</span>هنوز آگهی‌ای وارد نشده است.</div>' : `
       <div class="table-wrap"><table><thead><tr><th>عنوان</th><th>منبع</th><th>محله</th><th>متراژ</th><th>قیمت</th><th>هر متر</th><th>تاریخ</th><th></th></tr></thead><tbody>
-      ${list.map(m => `<tr><td>${esc(m.title)}</td><td>${esc(pbSourceLabel(m))}${m.colleague?'<br><small>'+esc(m.colleague)+'</small>':''}</td><td>${esc(m.neighborhood||m.region||'—')}</td><td>${m.area?faNum(m.area)+' متر':'—'}</td><td>${m.priceSale?fa(m.priceSale)+' ت':(m.deposit||m.priceRent)?fa(m.deposit)+' / '+fa(m.priceRent)+' ت':'—'}</td><td>${m.priceSale&&m.area?fa(Math.round(m.priceSale/m.area)):'—'}</td><td>${m.publishedAt?faDate(m.publishedAt):'—'}</td><td><button class="btn btn-xs btn-danger" onclick="deleteMarketListing(${m.id})">🗑</button></td></tr>`).join('')}
+      ${list.map(m => `<tr><td>${esc(m.title)}</td><td>${esc(pbSourceLabel(m))}${m.colleague?'<br><small>'+esc(m.colleague)+'</small>':''}</td><td>${esc(m.neighborhood||m.region||'—')}</td><td>${m.area?faNum(m.area)+' متر':'—'}</td><td>${m.priceSale?fa(m.priceSale)+' ت':(m.deposit||m.priceRent)?fa(m.deposit)+' / '+fa(m.priceRent)+' ت':'—'}</td><td>${m.priceSale&&m.area?fa(Math.round(m.priceSale/m.area)):'—'}</td><td>${m.publishedAt?faDate(m.publishedAt):'—'}</td><td><button class="btn btn-xs btn-danger" onclick="deleteMarketListing(${m.id})" title="حذف">🗑 حذف</button></td></tr>`).join('')}
       </tbody></table></div>`}
     </div>`;
 }
@@ -19230,12 +19564,19 @@ function ldxSavePriority(id){
   crmActivity('lead',id,'تغییر اولویت','اولویت مشتری به «'+prioLabel(v)+'» تغییر یافت');
   renderLeads(); toast('✅ اولویت بروزرسانی شد'); openLead360(id);
 }
+// اشتراک متن: اگر اشتراک مرورگر نبود یا رد شد، متن خودکار کپی می‌شود (v306)
+async function crmShareText(title, text, copiedMsg){
+  if(navigator.share){
+    try{ await navigator.share({ title, text }); return; }
+    catch(e){ if(e && e.name === 'AbortError') return; }
+  }
+  try{ await navigator.clipboard.writeText(text); toast(copiedMsg || '🔗 متن کپی شد — در تلگرام یا واتساپ بچسبانید'); }
+  catch(e){ const ok = await crmCopyText(text); toast(ok ? (copiedMsg || '🔗 متن کپی شد — در تلگرام یا واتساپ بچسبانید') : 'کپی انجام نشد', !ok); }
+}
 function ldxShareLead(id){
   const l=leadById(id); if(!l)return;
   const text=`👤 ${l.name||''}\n📌 ${needLabel(l.need)}${l.budget?`\n💰 بودجه: ${fa(l.budget)} تومان`:''}${l.neighborhood?`\n📍 ${esc(l.neighborhood)}`:''}`;
-  if(navigator.share){ navigator.share({title:l.name||'مشتری', text}).catch(()=>{}); }
-  else if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=>toast('🔗 اطلاعات کپی شد')).catch(()=>toast('کپی انجام نشد', true)); }
-  else toast('این مرورگر از اشتراک‌گذاری پشتیبانی نمی‌کند', true);
+  crmShareText(l.name||'مشتری', text, '🔗 اطلاعات مشتری کپی شد — در تلگرام یا واتساپ بچسبانید');
 }
 function buildLdxDetailPage(l){
   const id=l.id;
@@ -19496,14 +19837,12 @@ async function pdxShareCard(id){
   }catch(e){ if(e && e.name === 'AbortError') return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-  toast('🖼 کارت ذخیره شد');
+  toast('🖼 کارت ذخیره شد (پوشهٔ دانلودها) — برای فرستادن، آن را در تلگرام یا واتساپ پیوست کنید');
 }
 function pdxShareProperty(id){
   const p=propById(id); if(!p)return;
   const text=customerFileMsg(p, null);
-  if(navigator.share){ navigator.share({title:p.title||'فایل ملک', text}).catch(()=>{}); }
-  else if(navigator.clipboard){ navigator.clipboard.writeText(text).then(()=>toast('🔗 اطلاعات فایل کپی شد')).catch(()=>toast('کپی انجام نشد', true)); }
-  else toast('این مرورگر از اشتراک‌گذاری پشتیبانی نمی‌کند', true);
+  crmShareText(p.title||'فایل ملک', text, '🔗 اطلاعات فایل کپی شد — در تلگرام یا واتساپ بچسبانید');
 }
 
 // ===== v249: کاشی‌های خلاصه و گروه‌بندی مشخصات در برگهٔ فایل =====
@@ -19553,7 +19892,7 @@ function buildPdxDetailPage(p){
       <span class="pdx-photocount" id="pdxPhotoCounter">📷 ${faNum(1)} / ${faNum(photos.length)}</span>
       <span class="pdx-status-badge badge ${PSTATUS_CLASS[p.status]||'badge-navy'}">${statusLabel(p.status)}</span>
       ${srcMeta360.cls ? `<span class="pdx-source-badge src-tag-${fileSourceKey(p)}">${srcMeta360.icon} ${srcMeta360.label}</span>` : ''}
-      ${photos.length>1?`<button class="pdx-arrow prev" onclick="pdxPrevPhoto(${id})">‹</button><button class="pdx-arrow next" onclick="pdxNextPhoto(${id})">›</button>
+      ${photos.length>1?`<button class="pdx-arrow prev" onclick="pdxPrevPhoto(${id})" title="عکس قبلی" aria-label="عکس قبلی">‹</button><button class="pdx-arrow next" onclick="pdxNextPhoto(${id})" title="عکس بعدی" aria-label="عکس بعدی">›</button>
       <div class="pdx-dots" id="pdxDots">${photos.map((_,i)=>`<span class="pdx-dot ${i===0?'active':''}" onclick="pdxSetPhoto(${id},${i})"></span>`).join('')}</div>`:''}
     </div>` : `<div class="pdx-gallery"><div class="pdx-noimg">🏠</div><span class="pdx-status-badge badge ${PSTATUS_CLASS[p.status]||'badge-navy'}">${statusLabel(p.status)}</span>${srcMeta360.cls ? `<span class="pdx-source-badge src-tag-${fileSourceKey(p)}">${srcMeta360.icon} ${srcMeta360.label}</span>` : ''}</div>`;
 
@@ -19577,7 +19916,7 @@ function buildPdxDetailPage(p){
   const matchesSection = (p.status==='free') ? (() => {
     let matches=[]; try{ matches=matchingLeadsForProperty(p,50).slice(0,8); }catch(e){}
     return `<div class="card pdx-matches-box" id="pdxMatches"><div class="card-header"><h3>🎯 مشتریان مناسب این فایل</h3><span class="chip gold">${faNum(matches.length)}</span></div>
-      ${matches.length ? matches.map(r=>`<div class="followup-item"><div><strong>${esc(r.l.name)}</strong> — ${esc(needLabel(r.l.need))}${r.l.budget?' | بودجه: '+fa(r.l.budget):''}<br><small style="color:var(--muted)">تطابق: ${faNum(r.score)}٪</small></div><div style="display:flex;gap:6px">${r.l.phone?`<button class="btn btn-sm btn-tel" onclick="callPhone('${esc(r.l.phone)}')">📞</button>`:''}<button class="btn btn-sm btn-gold" onclick="closeModal();openNegotiationForm(0,${r.l.id},${id})">🤝 مذاکره</button><button class="btn btn-sm btn-gold" onclick="closeModal();startContractFromLink(${r.l.id},${id})">📄 قرارداد</button></div></div>`).join('') : `<div class="empty"><span class="emo">🎯</span>در حال حاضر مشتری مناسبی یافت نشد.</div>`}
+      ${matches.length ? matches.map(r=>`<div class="followup-item"><div><strong>${esc(r.l.name)}</strong> — ${esc(needLabel(r.l.need))}${r.l.budget?' | بودجه: '+fa(r.l.budget):''}<br><small style="color:var(--muted)">تطابق: ${faNum(r.score)}٪</small></div><div style="display:flex;gap:6px">${r.l.phone?`<button class="btn btn-sm btn-tel" onclick="callPhone('${esc(r.l.phone)}')" title="تماس">📞 تماس</button>`:''}<button class="btn btn-sm btn-gold" onclick="closeModal();openNegotiationForm(0,${r.l.id},${id})">🤝 مذاکره</button><button class="btn btn-sm btn-gold" onclick="closeModal();startContractFromLink(${r.l.id},${id})">📄 قرارداد</button></div></div>`).join('') : `<div class="empty"><span class="emo">🎯</span>در حال حاضر مشتری مناسبی یافت نشد.</div>`}
     </div>`;
   })() : '';
 
@@ -19712,7 +20051,7 @@ function saveExpense(x){DB.expenses=DB.expenses||[];const v=validateExpense(x);i
 async function deleteExpense(id){const e=(DB.expenses||[]).find(x=>x.id==id);if(!e||e.archived)return;const _ch=await crmChoose('با این هزینه چه کنیم؟',[{key:'archive',label:'📦 آرشیو (قابل برگشت)',cls:'btn-gold'},{key:'hard',label:'🗑 حذف کامل (برگشت‌ناپذیر)',cls:'btn-danger'},{key:null,label:'انصراف',cls:'btn-ghost'}]);if(!_ch)return;if(_ch==='hard'){if(!(await crmHardDeleteConfirm('این هزینه')))return;DB.expenses=DB.expenses.filter(x=>x.id!=id);saveDB();renderExpenses();renderDeals();renderDashboard();toast('🗑 هزینه برای همیشه حذف شد');return;}const n=new Date().toISOString();DB.expenses=DB.expenses.map(x=>x.id==id?Object.assign({},x,{archived:true,archivedAt:n,updatedAt:n,status:'cancelled'}):x);saveDB();renderExpenses();renderDeals();renderDashboard();}
 function openExpenseForm(id){editExp=id;const e=normalizeExpenseRecord(id?(DB.expenses||[]).find(x=>x.id==id):{}),opts=(DB.deals||[]).map(d=>`<option value="${d.id}" ${e.dealId==d.id?'selected':''}>${faDate(d.date)} — ${fa(d.amount||0)}</option>`).join('');openModal(`<h3>${id?'ویرایش':'ثبت'} هزینه</h3><div class="f-grid"><div><label class="f-label">عنوان *</label><input id="ex_title" value="${esc(e.title||'')}"></div><div><label class="f-label">دسته</label><select id="ex_cat">${Object.keys(EXP_CATS).map(k=>`<option value="${k}" ${(e.category||'other')==k?'selected':''}>${EXP_CATS[k]}</option>`).join('')}</select></div><div><label class="f-label">مبلغ *</label><input id="ex_amount" value="${e.amount?fa(e.amount):''}"></div><div><label class="f-label">تاریخ *</label>${jDateFieldHTML('ex_date',e.date||today())}</div><div><label class="f-label">Scope</label><select id="ex_scope" onchange="$('ex_deal_wrap').style.display=this.value==='deal'?'block':'none'"><option value="office" ${e.scope!=='deal'?'selected':''}>office</option><option value="deal" ${e.scope==='deal'?'selected':''}>deal</option></select></div><div id="ex_deal_wrap" style="display:${e.scope==='deal'?'block':'none'}"><label class="f-label">معامله</label><select id="ex_dealId"><option value="">—</option>${opts}</select></div><div><label class="f-label">روش</label><select id="ex_method">${Object.entries(EXPENSE_METHODS).map(([k,v])=>`<option value="${k}" ${e.method==k?'selected':''}>${v}</option>`).join('')}</select></div><div><label class="f-label">مرجع</label><input id="ex_reference" value="${esc(e.reference||'')}"></div><div class="full"><label class="f-label">توضیح</label><textarea id="ex_note">${esc(e.note||'')}</textarea></div></div><div class="btn-row"><button class="btn" onclick="saveExpenseFromForm()">ذخیره</button><button class="btn btn-ghost" onclick="closeModal()">انصراف</button></div>`);}
 function saveExpenseFromForm(){return saveExpense({id:editExp,title:$('ex_title').value.trim(),category:$('ex_cat').value,amount:clean($('ex_amount').value),date:getJDate('ex_date'),scope:$('ex_scope').value,dealId:$('ex_scope').value==='deal'?(+$('ex_dealId').value||null):null,method:$('ex_method').value,reference:$('ex_reference').value,note:$('ex_note').value});}
-function renderExpenses(){const tb=$('expensesTable')?.querySelector('tbody');if(!tb)return;const list=activeExpenses(),total=list.reduce((s,e)=>s+e.amount,0);$('expCount').textContent=faNum(list.length);if($('expStats'))$('expStats').innerHTML=`<div class="stat red"><div class="lbl">هزینه فعال</div><div class="num">${fa(total)}</div></div>`;tb.innerHTML=list.length?list.map(e=>`<tr><td>${faDate(e.date)}</td><td>${esc(e.title||e.note||'هزینه')}<br><small>${e.scope}</small></td><td>${EXP_CATS[e.category]||'سایر'}</td><td>${fa(e.amount)}</td><td><button class="btn btn-xs" onclick="openExpenseForm(${e.id})">✏️</button><button class="btn btn-xs btn-danger" onclick="deleteExpense(${e.id})">🗑</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">هزینه فعالی ثبت نشده است.</td></tr>';}
+function renderExpenses(){const tb=$('expensesTable')?.querySelector('tbody');if(!tb)return;const list=activeExpenses(),total=list.reduce((s,e)=>s+e.amount,0);$('expCount').textContent=faNum(list.length);if($('expStats'))$('expStats').innerHTML=`<div class="stat red"><div class="lbl">هزینه فعال</div><div class="num">${fa(total)}</div></div>`;tb.innerHTML=list.length?list.map(e=>`<tr><td>${faDate(e.date)}</td><td>${esc(e.title||e.note||'هزینه')}<br><small>${e.scope}</small></td><td>${EXP_CATS[e.category]||'سایر'}</td><td>${fa(e.amount)}</td><td><button class="btn btn-xs" onclick="openExpenseForm(${e.id})" title="ویرایش">✏️ ویرایش</button><button class="btn btn-xs btn-danger" onclick="deleteExpense(${e.id})" title="حذف">🗑 حذف</button></td></tr>`).join(''):'<tr><td colspan="5" class="empty">هزینه فعالی ثبت نشده است.</td></tr>';}
 function calculateCommissionCore(d){const p=propById(getPropertyId(d)),a=Number(d.amount)||0;let c=Number(d.commission)||0;if(!c)c=d.type==='sale'?a*(DB.settings?.saleCommRate||.5)/100:d.type==='rent'?(Number(p?.priceRent)||0)*(DB.settings?.rentCommRate||1):0;const pct=Number(DB.settings?.agentSharePct||60),agent=Number(d.agentShare)>0?Number(d.agentShare):Math.round(c*pct/100),office=Number(d.officeShare)>0?Number(d.officeShare):c-agent;return{commission:c,agentShare:agent,officeShare:office};}
 function calculateDealFinancialPreview(d){const c=calculateCommissionCore(d);return{dealAmount:Number(d.amount)||0,commission:c.commission,agentShare:c.agentShare,officeShare:c.officeShare,dealCost:Number(d.dealCost)||0,grossCommission:c.commission,dealExpense:0,netProfit:null,netProfitStatus:'pending'};}
 function calculateDealFinancials(id){const d=(DB.deals||[]).find(x=>x.id==id);if(!d)return null;const c=calculateCommissionCore(d),ps=(DB.payments||[]).filter(p=>p.dealId==id),valid=ps.filter(p=>p.direction!=='out'&&PAYMENT_PAID_STATUSES.has(String(p.status||'').toLowerCase())),paid=valid.reduce((s,p)=>s+(Number(p.amount)||0),0),cs=(DB.checks||[]).filter(x=>x.dealId==id&&!x.archived),ex=activeExpenses().filter(x=>x.scope==='deal'&&x.dealId==id),expense=ex.reduce((s,e)=>s+e.amount,0)+(Number(d.dealCost)||0),over=Math.max(0,paid-(Number(d.amount)||0));return{dealId:id,customerId:getCustomerId(d),propertyId:getPropertyId(d),dealAmount:Number(d.amount)||0,commission:c.commission,grossCommission:c.commission,agentShare:c.agentShare,officeShare:c.officeShare,dealExpense:expense,dealCost:Number(d.dealCost)||0,netProfit:c.commission-expense,netProfitStatus:'final',paidAmount:paid,paymentCount:ps.length,validPaymentCount:valid.length,checkAmount:cs.filter(x=>x.status!=='cancelled').reduce((s,x)=>s+(Number(x.amount)||0),0),outstandingAmount:(Number(d.amount)||0)-paid,overpayment:over,overpaymentAmount:over,financialStatus:over?'overpaid':paid>=(Number(d.amount)||0)&&d.amount?'paid':paid?'partially_paid':cs.length?'has_checks':'no_payment',reconciliationStatus:'computed',checkIds:cs.map(x=>x.id)};}
@@ -20031,7 +20370,7 @@ pwaUpdateNetStatus();
     body.insertBefore(nav,body.firstChild);
     var grp=body.querySelector('.card-header > div[style*="display:flex"]'); if(grp) grp.classList.add('cx-topbtns');
     var bar=document.createElement('div'); bar.id='cxBar'; bar.className='cx-bar';
-    bar.innerHTML='<button type="button" class="cx-b-save" onclick="saveDraft()">💾 ذخیره</button><button type="button" class="cx-b-prev" onclick="cxPreview()">👁 پیش‌نمایش</button><button type="button" class="cx-b-print" onclick="printContract()">🖨 چاپ</button><button type="button" class="cx-b-more" aria-label="بخش‌ها و ابزارها" onclick="cxMenu()">☰</button>';
+    bar.innerHTML='<button type="button" class="cx-b-save" onclick="saveDraft()">💾 ذخیره</button><button type="button" class="cx-b-prev" onclick="cxPreview()">👁 پیش‌نمایش</button><button type="button" class="cx-b-print" onclick="printContract()">🖨 چاپ</button><button type="button" class="cx-b-more" aria-label="بخش‌ها و ابزارها" onclick="cxMenu()">☰ منو</button>';
     body.appendChild(bar);
     var tm=null; var upd=function(){ clearTimeout(tm); tm=setTimeout(cxProgress,250); };
     body.addEventListener('input',upd); body.addEventListener('change',upd);
@@ -20326,6 +20665,80 @@ function stShowFor(elId){ const el=document.getElementById(elId); const pane=el&
       window[n]=w; try{ eval(n+'=w'); }catch(e){}
     }catch(e){}
   });
+})();
+</script>
+<script id="dsk297js">
+(function(){
+  /* v297: منوی کناری و پوسته دسکتاپ — گره‌های منوی قبلی و تمام توابع سر جایشان هستند؛ فقط نمایش عوض می‌شود. */
+  var root=document.documentElement, side=null, pref=null, MQ=1100;
+  try{ pref = localStorage.getItem('crm_dsk_col'); }catch(e){}
+  function isCol(){ return pref==='1' || (pref!=='0' && window.innerWidth<1280); }
+  function build(){
+    if(side || typeof WORKSPACES==='undefined') return;
+    side=document.createElement('aside'); side.id='dskSide'; side.setAttribute('aria-label','منوی اصلی');
+    var h='<button type="button" class="dsk-it dsk-toggle" data-dsktoggle="1" title="جمع / باز کردن منو"><span class="dsk-ic">↔️</span><span class="dsk-tx">جمع کردن منو</span></button>';
+    Object.keys(WORKSPACES).forEach(function(k){
+      var ws=WORKSPACES[k]; h+='<div class="dsk-g"><div class="dsk-gt">'+esc(ws.label)+'</div>';
+      ws.tabs.forEach(function(t){
+        var m=String(t[1]).match(/^(\S+)\s+(.*)$/u), ic=m?m[1]:'•', tx=m?m[2]:t[1];
+        h+='<button type="button" class="dsk-it" data-dsk="'+t[0]+'" title="'+esc(tx)+'"><span class="dsk-ic">'+ic+'</span><span class="dsk-tx">'+esc(tx)+'</span></button>';
+      });
+      h+='</div>';
+    });
+    h+='<div class="dsk-foot"><button type="button" class="dsk-it" data-dskall="1" title="همه بخش‌ها"><span class="dsk-ic">📚</span><span class="dsk-tx">همه بخش‌ها</span></button></div>';
+    side.innerHTML=h;
+    var mainEl=document.querySelector('main'); document.body.insertBefore(side, mainEl);
+    side.addEventListener('click',function(e){
+      var b=e.target.closest('[data-dsk]'); if(b){ switchTab(b.getAttribute('data-dsk')); return; }
+      if(e.target.closest('[data-dskall]')){ openAllSections(); return; }
+      if(e.target.closest('[data-dsktoggle]')){ pref=isCol()?'0':'1'; try{ localStorage.setItem('crm_dsk_col',pref); }catch(x){} apply(); }
+    });
+  }
+  function sync(){
+    if(!side) return;
+    var id=(document.querySelector('.tab-content.active')||{}).id||'';
+    [].forEach.call(side.querySelectorAll('[data-dsk]'),function(b){ b.classList.toggle('on', b.getAttribute('data-dsk')===id); });
+    var t=side.querySelector('.dsk-toggle .dsk-tx'); if(t) t.textContent = isCol()?'باز کردن منو':'جمع کردن منو';
+  }
+  function apply(){
+    var on = window.innerWidth>=MQ;
+    root.classList.toggle('dsk',on);
+    if(on) build();
+    root.classList.toggle('dsk-col',on&&isCol());
+    sync();
+  }
+  window.dskBackupNotice=function(msg){
+    if(!root.classList.contains('dsk')) return false;
+    try{
+      var m=document.querySelector('main'); if(!m) return false;
+      var n=document.getElementById('dskNotice');
+      if(!n){ n=document.createElement('div'); n.id='dskNotice'; n.setAttribute('role','status'); m.insertBefore(n,m.firstChild); }
+      n.innerHTML='<span class="dn-t"></span><button type="button" class="dn-go" onclick="quickBackup();document.getElementById(\'dskNotice\').remove()">💾 پشتیبان‌گیری</button><button type="button" class="dn-x" aria-label="بستن" onclick="document.getElementById(\'dskNotice\').remove()">✕ بستن</button>';
+      n.querySelector('.dn-t').textContent=msg;
+      return true;
+    }catch(e){ return false; }
+  };
+  try{
+    var f=window.switchTab;
+    if(typeof f==='function'){ var w=function(){ var r=f.apply(this,arguments); setTimeout(sync,0); return r; }; window.switchTab=w; try{ eval('switchTab=w'); }catch(e){} }
+  }catch(e){}
+  apply(); setTimeout(apply,400);
+  window.addEventListener('resize',function(){ clearTimeout(apply._t); apply._t=setTimeout(apply,120); });
+})();
+</script>
+<script id="dsk298js">
+(function(){
+  function place(){
+    try{
+      var d=document.getElementById('dashboard'),q=d&&d.querySelector(':scope>.quick-actions-row'),g=document.getElementById('dashGreeting');
+      if(!d||!q||!g)return;
+      var on=document.documentElement.classList.contains('dsk');
+      if(on){ if(g.nextElementSibling!==q) g.after(q); q.dataset.dskMoved='1'; }
+      else if(q.dataset.dskMoved){ var k=document.getElementById('dashKpis'),a=document.getElementById('aiInsightBanner'),r=a||k; if(r&&r.nextElementSibling!==q){ (a?a:k).after(q);} delete q.dataset.dskMoved; }
+    }catch(e){}
+  }
+  window.addEventListener('resize',function(){setTimeout(place,450)});
+  setTimeout(place,300);setTimeout(place,1200);
 })();
 </script>
 </body>
