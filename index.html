@@ -3592,6 +3592,123 @@ html.dsk #propsTable tr.pr-open .pr-more,html.dsk #leadsTable tr.lead-open .lead
 }
 @media (max-width:1099px){.mbn-btn.mbn-fab{position:relative;overflow:visible}.mbn-btn.mbn-fab .mbn-lbl{position:absolute;top:calc(100% + 1px);left:50%;transform:translateX(-50%);font-size:10px;font-weight:700;white-space:nowrap;color:var(--muted)}}
 </style>
+<style id="pf307">
+/* v307: حاشیه‌های مشخص‌تر */
+:root{--line:#bfc9d6;--ds-line:#c2ccd8;--field-bd:#8d9db0}
+html[data-theme="dark"]{--line:#3f5167;--ds-line:#3f5167;--field-bd:#5d7490}
+html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]),
+html body select,html body textarea{border-color:var(--field-bd)}
+html body input:focus,html body select:focus,html body textarea:focus{border-color:#2677b8}
+html[data-theme="dark"] body input:focus,html[data-theme="dark"] body select:focus,html[data-theme="dark"] body textarea:focus{border-color:#69aee0}
+html:not([data-theme="dark"]) .card,html:not([data-theme="dark"]) .pg-card,html:not([data-theme="dark"]) .lcard,html:not([data-theme="dark"]) .pmcard,html:not([data-theme="dark"]) .pcx,html:not([data-theme="dark"]) .table-wrap,html:not([data-theme="dark"]) .quick-actions-row{border-color:var(--line)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .pg-card,html[data-theme="dark"] .lcard,html[data-theme="dark"] .pmcard,html[data-theme="dark"] .pcx,html[data-theme="dark"] .table-wrap,html[data-theme="dark"] .quick-actions-row{border-color:var(--line)}
+html[data-theme="dark"] .pcx{border-color:var(--line)}
+html:not([data-theme="dark"]) :is(#dashboard,#leads,#properties) :is(.card,.pg-card){border-color:var(--ds-line)!important}
+html:not([data-theme="dark"]) #dashboard .quick-actions-row{border-color:var(--ds-line)!important}
+html:not([data-theme="dark"]) #dashboard .qar-btn{border-color:var(--ds-line)}
+html[data-theme="dark"] :is(#dashboard,#leads,#properties) :is(.card,.pg-card){border-color:var(--line)!important}
+
+/* دکمه‌های کارت فایل: کپسولی تا عنوان متنی بیرون نزند */
+html body .pcx-act button,html body .pcx2 .pcx-more,html body .pcx-call,html body .pcx-more{width:auto;min-width:40px;height:34px;padding:0 13px;border-radius:999px;font-size:12.5px!important;font-weight:800;gap:5px;white-space:nowrap}
+html body .pcx-act{align-items:stretch}
+html body .pmcard-menu{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:800;white-space:nowrap;background:transparent}
+html body .pcx2 .pcx-more{width:auto}
+
+/* خوانایی متن‌ها در تم روشن */
+:root{--success:#1b7a43;--info:#1f6aa5}
+html:not([data-theme="dark"]) .chip{color:#1c5f96}
+html:not([data-theme="dark"]) .chip.gold,html:not([data-theme="dark"]) .hfc-price{color:#7a5a0a}
+html:not([data-theme="dark"]) .chip.green{color:#1b7a43}
+html:not([data-theme="dark"]) .chip.red,html:not([data-theme="dark"]) .badge-hot,html:not([data-theme="dark"]) .badge-returned{color:#a52a2a}
+html:not([data-theme="dark"]) .badge-warm,html:not([data-theme="dark"]) .badge-pending{color:#85580a}
+html:not([data-theme="dark"]) .badge-cold{color:#1f5f96}
+html:not([data-theme="dark"]) .badge-free,html:not([data-theme="dark"]) .badge-closed{color:#1b7a43}
+html:not([data-theme="dark"]) .btn:not(.btn-gold):not(.btn-ghost):not(.btn-secondary):not(.btn-danger):not(.btn-success):not(.btn-ai):not(.btn-wa):not(.btn-tel):not(.btn-rb){background:linear-gradient(135deg,#2a73ad,#1b5688)}
+.btn-secondary{background:linear-gradient(135deg,#55748c,#3f5d74)}
+.btn-danger{background:linear-gradient(135deg,#cf4a4a,#b03030)}
+.btn-success{background:linear-gradient(135deg,#2a9a5f,#1b7a43)}
+.btn-ai{background:linear-gradient(135deg,#7466e0,#5b4bd0)}
+.btn-wa{background:linear-gradient(135deg,#1fa862,#0f7a40)}
+.btn-tel{background:linear-gradient(135deg,#2f7fc0,#1d5486)}
+html:not([data-theme="dark"]) #dashboard .cx-big.mb small{color:#d9e4ef!important;opacity:1}
+html:not([data-theme="dark"]) #dashboard .cx-big.ej small{color:#4b5d72!important;opacity:1}
+.cx-big small{opacity:1}
+html:not([data-theme="dark"]) .src-tag-own{background:#1b7a43;color:#fff}
+.property-status-chip small,.qf-btn small{color:inherit;opacity:.85}
+html:not([data-theme="dark"]) #dashboard :is(a,button.link-btn){--lk:#1c5f96}
+html:not([data-theme="dark"]) .stat .num small,html:not([data-theme="dark"]) .pdx-spec small{color:#586b80}
+html:not([data-theme="dark"]) .st-pane-s{color:#56697d}
+html:not([data-theme="dark"]) a.btn-wa-link,html:not([data-theme="dark"]) .wa-link{color:#0d7040}
+
+html:not([data-theme="dark"]) a[style*="var(--blue-600)"]{color:#1c5f96!important}
+html:not([data-theme="dark"]) a[style*="#128c4b"]{color:#0d7040!important}
+html:not([data-theme="dark"]) .cx-rh button{color:#1c5f96!important}
+html:not([data-theme="dark"]) .cx-chip small{color:#4b5d72!important;opacity:1}
+html:not([data-theme="dark"]){--ds-line:#c2ccd8}
+html[data-theme="dark"]{--ds-line:#3f5167}
+html body .card,html body details.dsec,html body .dk-card,html body .quick-actions-row{border-color:var(--line)!important}
+html:not([data-theme="dark"]) body :is(#dashboard,#leads,#properties) :is(.card,.pg-card,details.dsec,.quick-actions-row){border-color:var(--ds-line)!important}
+html body select{border-color:var(--field-bd)!important}
+html body .pcx-foot .pcx-act button,html body .pcx2 .pcx-act button,html body .pcx-act .pcx-call{width:auto!important;min-width:40px;height:34px!important;padding:0 14px!important;border-radius:999px!important;font-size:12.5px!important}
+html:not([data-theme="dark"]) .pcx-code{color:#1c5f96}
+html[data-theme="dark"] a[onclick*="smsPhone"]{color:#8cc4f0!important}
+html[data-theme="dark"] a[onclick*="rubikaPhone"]{color:#cdb6f5!important}
+html[data-theme="dark"] a[onclick*="waPhone"]{color:#6fdca0!important}
+html[data-theme="dark"] .property-status-chip.active small{color:inherit!important;opacity:1}
+html[data-theme="dark"] .property-status-chip small{color:inherit}
+/* تم تیره: پیامک و روبیکا */
+html[data-theme="dark"] .btn-secondary{background:linear-gradient(135deg,#46627c,#385068);color:#fff}
+html[data-theme="dark"] .btn-rb{background:#33264f;color:#e0d0fa;border-color:#5a4885}
+</style>
+<style id="pf309">
+/* v309: گروه‌های کشویی بندها */
+details.cl-sec{border:1px solid var(--line);border-radius:13px;margin:0 0 11px;background:var(--card)}
+details.cl-sec>summary{display:flex;align-items:center;gap:10px;padding:11px 14px;cursor:pointer;list-style:none;font-weight:900;font-size:13.5px;color:var(--navy-800,#173f5f);border-radius:13px;user-select:none}
+details.cl-sec>summary::-webkit-details-marker{display:none}
+details.cl-sec>summary::before{content:"◂";font-size:12px;color:var(--muted);transition:transform .15s}
+details.cl-sec[open]>summary::before{transform:rotate(-90deg)}
+details.cl-sec[open]>summary{border-bottom:1px solid var(--line);border-bottom-left-radius:0;border-bottom-right-radius:0}
+details.cl-sec>summary .cl-sec-cnt{margin-inline-start:auto}
+details.cl-sec>.cl-sec-body{padding:10px 12px 4px}
+details.cl-sec>.cl-sec-body>div:first-child:not(.clause-row):not(#clExtraBox) strong{display:none}
+details.cl-sec>.cl-sec-body>div:first-child:not(.clause-row){margin-top:0!important}
+html[data-theme="dark"] details.cl-sec>summary{color:#e7edf5}
+.cl-search-all{width:100%;margin:0 0 10px}
+/* v309: تکرار بلوک امضا در هر صفحهٔ چاپی */
+#printArea table.of-rep{width:100%;border-collapse:collapse;border:0!important}
+#printArea table.of-rep>tbody>tr>td,#printArea table.of-rep>tfoot>tr>td{border:0!important;padding:0!important;background:none!important}
+#printArea table.of-rep>tbody>tr{break-inside:auto;page-break-inside:auto}
+#printArea table.of-rep>tfoot{display:table-footer-group}
+#printArea .of-rep-sign .p-sign{margin-top:2mm!important;gap:1.5mm 4mm!important;page-break-inside:avoid;break-inside:avoid}
+#printArea .of-rep-sign .p-sign .sig{min-height:11mm!important;padding-top:1mm!important;font-size:9.5px!important;line-height:1.5}
+#printArea .of-rep-sign .p-sign .sig small{font-size:7.5px!important;line-height:1.4}
+</style>
+<style id="pf310">
+/* v310: تکمیل مرحله‌ای قرارداد */
+#contractBody.cx-wiz>.cx-step:not(.cx-cur){display:none!important}
+#contractBody .cx-stepinfo{margin-bottom:8px}
+#contractBody .cx-stepinfo .cx-prog .sl{font-weight:900;color:var(--navy-800,#173f5f);font-size:13px}
+.cx-wiznav{display:flex;gap:8px;align-items:center;margin:8px 0}
+.cx-wiznav button{border:1px solid var(--line);background:var(--card);color:var(--navy-800,#173f5f);border-radius:12px;padding:9px 16px;font:inherit;font-size:12.5px;font-weight:900;cursor:pointer}
+.cx-wiznav .cx-wn-next{background:linear-gradient(135deg,#2a73ad,#1b5688);color:#fff;border-color:transparent;flex:1}
+.cx-wiznav .cx-wn-prev{flex:0 0 auto}
+.cx-wiznav .cx-wn-all{margin-inline-start:auto;font-weight:700;font-size:11.5px;padding:8px 12px}
+.cx-wiznav button:disabled{opacity:.45;cursor:default}
+.cx-wiznav-bot{margin:12px 0 6px}
+.cx-wiznav-bot .cx-wn-prev{flex:1}
+#contractBody:not(.cx-wiz) .cx-wiznav-bot{display:none}
+.cx-chip .cx-no{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:#e3e9f0;color:#173f5f;font-size:10.5px;margin-inline-end:6px}
+.cx-chip.cur{border-color:#1b5688;background:#1b5688;color:#fff}
+.cx-chip.cur .cx-no{background:#fff;color:#1b5688}
+.cx-chip.cur small{color:#dce9f5!important}
+.cx-chip.req::after{content:"";width:7px;height:7px;border-radius:50%;background:#d64545;display:inline-block;margin-inline-start:6px}
+.cx-reqtag{display:inline-block;margin-inline-start:6px;padding:0 6px;border-radius:8px;background:#fdeaea;color:#a52a2a;font-size:10px;font-weight:800;vertical-align:middle}
+.cx-stephint{margin:2px 14px 10px;padding:7px 11px;border-radius:10px;background:var(--blue-100,#edf6fd);color:var(--navy-800,#173f5f);font-size:12px;line-height:1.8}
+html[data-theme="dark"] .cx-chip .cx-no{background:#2a3746;color:#e7edf5}
+html[data-theme="dark"] .cx-chip.cur{background:#2f6da3;border-color:#2f6da3}
+html[data-theme="dark"] .cx-reqtag{background:#3a1f22;color:#ffb4ab}
+html[data-theme="dark"] .cx-stephint{background:#1b2735;color:#c9d6e3}
+</style>
 </head>
 <body>
   <!-- صفحه قفل ورود (افزونه v17) -->
@@ -4457,10 +4574,14 @@ if(!window.CanvasRenderingContext2D || typeof CanvasRenderingContext2D.prototype
 const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
-const APP_VERSION = 'v306 — ۱۴۰۵/۰۹/۱۶ ساعت ۱۴:۳۰';
+const APP_VERSION = 'v310 — ۱۴۰۵/۰۹/۱۷ ساعت ۱۱:۰۰';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v310', date:'۱۴۰۵/۰۹/۱۷ — ۱۱:۰۰', items:['تکمیل مرحله‌ای قرارداد: هر بخش فرم (اطلاعات اصلی، طرفین، [ملک ورثه‌ای در صورت فعال‌بودن]، شاهدان، ملک، ثمن/رهن و پرداخت، سایر موارد، بندها، پیش‌نمایش) یک مرحله است، دقیقاً با همان ترتیب قبلی. نوار پیشرفت با شمارهٔ مرحله، دکمه‌های «مرحله قبل/بعد»، رفت‌وبرگشت آزاد از روی شماره‌ها و گزینهٔ «همه بخش‌ها» برای دیدن یکجای فرم اضافه شد.','فیلدهای ضروری با برچسب «ضروری» و نقطهٔ قرمز روی مرحلهٔ ناقص مشخص شدند؛ فیلد اختیاری خالی هیچ‌جا مانع ادامه نیست. با رفتن به مرحلهٔ بعد، اطلاعات به‌صورت خودکار در همان پیش‌نویس قرارداد ذخیره می‌شود تا بعداً از «بارگذاری قرارداد ذخیره‌شده» ادامه دهید.','پیش‌نمایش قرارداد حالا مثل چاپ صفحه‌به‌صفحه است و بلوک امضاها (طرفین، شاهدان، مشاور، کارشناس) در پایین هر صفحه تکرار می‌شود.']},
+  { v:'v309', date:'۱۴۰۵/۰۹/۱۷ — ۰۰:۳۰', items:['بندهای قرارداد: هر گروه (اصلی، ملک ورثه‌ای، تکمیلی و اختیاری، افزودهٔ شما) به‌صورت کشویی درآمد؛ بندهای اصلی باز و گروه تکمیلی بسته است و تعداد بندهای فعال کنار عنوان هر گروه دیده می‌شود. حالت باز/بسته هنگام کار حفظ می‌شود.','جست‌وجوی جدید در همهٔ بندها؛ گروه‌های بسته‌ای که نتیجه دارند خودکار باز می‌شوند و با پاک‌کردن جست‌وجو به حالت قبل برمی‌گردند.','چاپ قرارداد: بلوک امضاها (طرفین، شاهدان، مشاور، کارشناس حقوقی) در پایین هر صفحه تکرار می‌شود و فضای آن در هر صفحه رزرو می‌شود؛ فاصله‌ها فشرده‌تر شد. اگر امضاکنندگان خیلی زیاد باشند، امضاها مثل قبل فقط در انتها چاپ می‌شوند.']},
+  { v:'v308', date:'۱۴۰۵/۰۹/۱۶ — ۲۲:۴۵', items:['مبایعه‌نامه: بخش «بندهای ملک ورثه‌ای» فقط وقتی تیک ملک ورثه‌ای روشن است نمایش داده می‌شود؛ با خاموش‌کردن تیک، کل بخش از فرم، پیش‌نمایش و چاپ حذف می‌شود ولی اطلاعات وراث، متن‌ها و تیک‌های قبلی نگه داشته می‌شوند و با روشن‌کردن دوباره برمی‌گردند.','ترتیب بندها: اصلی ← ملک ورثه‌ای (در صورت فعال‌بودن) ← تکمیلی و اختیاری ← بندهای اختصاصی کاربر، در فرم و پیش‌نمایش و چاپ یکسان است. ترتیب مواد رسمی تغییر نکرد.','ویرایش متن بند و «بازگشت به متن پیش‌فرض»: دیگر صفحهٔ قرارداد از نو ساخته نمی‌شود؛ فقط کارت همان بند به‌روز می‌شود و اطلاعات فرم، تیک‌ها، اسکرول و جست‌وجو حفظ می‌ماند.']},
+  { v:'v307', date:'۱۴۰۵/۰۹/۱۶ — ۲۲:۰۰', items:['کارت فایل‌ها: دکمه‌های «تماس»، «بیشتر» و «عملیات» به شکل کپسولی درآمد تا نوشته از دکمه بیرون نزند.','حاشیهٔ کادرها، کارت‌ها، جدول‌ها و فیلدها در تم روشن و تیره پررنگ‌تر و مشخص‌تر شد.','خوانایی متن‌ها بهتر شد: زیرنویس دکمهٔ مبایعه‌نامه/اجاره‌نامه در داشبورد، برچسب «اختصاصی دفتر»، شمارنده‌های فیلتر، «باقی‌مانده»، برچسب‌ها و دکمه‌های رنگی، و دکمه‌های پیامک و روبیکا در تم تیره.','لحن پیام‌های آماده، پیام اشتراک فایل برای مشتری، پیام‌های مذاکره، پیامک و متن آگهی واتساپ رسمی‌تر و مؤدبانه‌تر شد.']},
   { v:'v306', date:'۱۴۰۵/۰۹/۱۶ — ۱۴:۳۰', items:['ارسال پشتیبان: وقتی مرورگر ارسال مستقیم فایل را اجازه نمی‌دهد، دیگر پیام گیج‌کنندهٔ «مرورگر اجازه نداد» و دانلود دوبارهٔ فایل نمی‌آید؛ فایل یک بار ذخیره می‌شود و راهنمای ساده با دکمه‌های باز کردن تلگرام، واتساپ و ایمیل نشان داده می‌شود.','اشتراک‌گذاری اطلاعات مشتری و فایل ملک: اگر مرورگر اشتراک مستقیم را رد کند، متن خودکار کپی می‌شود (قبلاً بی‌صدا هیچ اتفاقی نمی‌افتاد). پیام‌های «کپی شد» و «ذخیره شد» یکدست شدند.'] },
   { v:'v305', date:'۱۴۰۵/۰۹/۱۶ — ۱۳:۴۵', items:['نسخهٔ خودکار: برنامه خودش (حداکثر روزی یک‌بار، بی‌صدا) از اطلاعات نسخه می‌گیرد و ۵ نسخهٔ اخیر را نگه می‌دارد. در «تنظیمات ← پشتیبان» می‌توانید با یک دکمه به یکی از آن‌ها برگردید (پیش از برگشت، وضعیت فعلی هم نگه داشته می‌شود).','یادآوری پشتیبان: متن یادآوری روشن‌تر شد و تعداد روزهای گذشته را می‌گوید؛ اگر هرگز پشتیبان نگرفته باشید هم یادآوری می‌شود.'] },
   { v:'v304', date:'۱۴۰۵/۰۹/۱۶ — ۱۰:۱۵', items:['عنوان متنی کنار آیکون‌های عملیاتی: ویرایش، حذف، تماس، واتساپ، پیام‌رسان، یادداشت، سوابق، چاپ، تقویم، بیشتر و … در جدول‌ها و کارت‌های مشتریان، فایل‌ها، مذاکره‌ها، چک‌ها، معامله‌ها، پیگیری‌ها، بازدیدها، مدیران و هزینه‌ها. نام هر عملیات در همهٔ صفحات یکسان است.','لپ‌تاپ: کنار دکمه‌های بالای صفحه (اعلان‌ها، ابزارها، پشتیبان‌گیری) هم عنوان نمایش داده می‌شود؛ در جدول لیدها دکمه‌های تماس و واتساپ تکراری حذف شدند (در ستون تلفن با عنوان هستند). موبایل: دکمهٔ ➕ پایین صفحه عنوان «افزودن» گرفت.'] },
@@ -9838,8 +9959,8 @@ function craftPropertyAdText(f, plat){
 
   const openers = {
     divar: [ `${typeW}${f.area?' '+faNum(f.area)+' متری':''} در ${where}`, `فرصت ${dealW} — ${typeW} در ${where}`, `${typeW} خوش‌نقشه و آماده بازدید در ${where}` ],
-    wa: [ 'سلام، وقت بخیر 🌿', 'سلام و درود 🙏', 'سلام، امیدوارم حالتون خوب باشه' ],
-    ig: [ `یک پیشنهاد متفاوت برای ${dealW} 🏡`, 'فرصتی که کمتر پیش می‌آید ✨', 'این یکی رو از دست ندید 🌟' ],
+    wa: [ 'با سلام و وقت بخیر 🌿', 'با سلام و احترام 🙏', 'با سلام؛ امیدوارم در سلامت باشید' ],
+    ig: [ `یک پیشنهاد متفاوت برای ${dealW} 🏡`, 'فرصتی که کمتر پیش می‌آید ✨', 'این فرصت را از دست ندهید 🌟' ],
     tg: [ `📢 آگهی جدید — ${typeW} در ${where}`, `🏢 فرصت ${dealW} در ${where}`, `🔑 پیشنهاد ویژه: ${typeW} در ${where}` ],
     story: [ `${typeW} در ${where}`, 'پیشنهاد ویژه امروز', `فرصت ${dealW}` ]
   };
@@ -9847,7 +9968,7 @@ function craftPropertyAdText(f, plat){
   const bodyLine = [areaBedsTxt?areaBedsTxt+'.':'', featTxt?`از امکانات این واحد می‌توان به ${featTxt} اشاره کرد.`:''].filter(Boolean).join(' ');
 
   if(plat==='wa'){
-    return `${opener}\nیک ${typeW} مناسب براتون پیدا کردم:\n\n📍 ${where}\n${areaBedsTxt?'📐 '+areaBedsTxt+'\n':''}${featTxt?'✨ '+featTxt+'\n':''}💰 ${f.priceText}\n\nاگر مایل باشید هماهنگ کنیم برای بازدید در خدمتتون هستم 🙏${brand?'\n'+brand:''}`.trim();
+    return `${opener}\nیک ${typeW} متناسب با نیاز شما معرفی می‌شود:\n\n📍 ${where}\n${areaBedsTxt?'📐 '+areaBedsTxt+'\n':''}${featTxt?'✨ '+featTxt+'\n':''}💰 ${f.priceText}\n\nدر صورت تمایل، جهت هماهنگی بازدید در خدمت شما هستم 🙏${brand?'\n'+brand:''}`.trim();
   }
   if(plat==='ig'){
     return `${opener}\n\n🏠 ${typeW} در ${where}\n${areaBedsTxt?'📐 '+areaBedsTxt+'\n':''}${featTxt?'✨ '+featTxt+'\n':''}💰 ${f.priceText}\n\n📩 برای هماهنگی بازدید دایرکت بدید یا تماس بگیرید\n\n${adInstaHashtags(f)}`.trim();
@@ -10150,14 +10271,14 @@ function openNegotiationTexts(id){
  const owner=n?.ownerPrice?fa(n.ownerPrice):'قیمت مالک'; const offer=n?.lastOffer?fa(n.lastOffer):'پیشنهاد مشتری';
  const name=l?.name||'مشتری'; const prop=p?propDisplay(p):'ملک موردنظر';
  const templates=[
-  ['شروع مذاکره با مالک',`سلام وقت بخیر. در مورد ${prop}، مشتری جدی دارم و مشخصات ملک مورد تأیید ایشان است. اگر روی قیمت ${owner} امکان همکاری و تخفیف منطقی داشته باشید، می‌توانیم مذاکره را جدی‌تر کنیم. لطفاً بهترین قیمت مدنظرتان را بفرمایید.`],
-  ['شروع مذاکره با مشتری',`سلام ${name} عزیز. در مورد ${prop} با مالک صحبت کردم. قیمت فعلی ${owner} اعلام شده، ولی امکان مذاکره وجود دارد. اگر مورد از نظر شما مناسب است، پیشنهاد قیمتی شما را منتقل می‌کنم تا ببینیم به عدد مشترک می‌رسیم یا نه.`],
-  ['وقتی مذاکره گیر کرده',`سلام، برای اینکه معامله به خاطر اختلاف قیمت متوقف نشود، پیشنهاد می‌کنم هر دو طرف یک قدم منطقی به سمت هم بردارند. من سعی می‌کنم بهترین عدد ممکن را از طرف مقابل بگیرم؛ اگر شما هم کمی در پیشنهادتان انعطاف داشته باشید، احتمال توافق بیشتر می‌شود.`],
-  ['گرفتن آخرین قیمت مالک',`سلام وقت بخیر. مشتری در مرحله تصمیم‌گیری است و اگر قیمت نهایی و قابل معامله را اعلام کنید، می‌توانم همین مورد را جمع‌بندی کنم. لطفاً عددی را بفرمایید که واقعاً در صورت توافق، روی آن معامله را نهایی می‌کنید.`],
-  ['گرفتن آخرین پیشنهاد مشتری',`سلام ${name} عزیز. برای اینکه بتوانم مذاکره را با مالک جمع‌بندی کنم، لطفاً بهترین و آخرین عددی که برای این ملک در نظر دارید را بفرمایید. من همان عدد را شفاف و جدی به مالک منتقل می‌کنم.`],
+  ['شروع مذاکره با مالک',`با سلام و وقت بخیر. در مورد ${prop}، مشتری جدی دارم و مشخصات ملک مورد تأیید ایشان است. اگر روی قیمت ${owner} امکان همکاری و تخفیف منطقی داشته باشید، می‌توانیم مذاکره را جدی‌تر کنیم. لطفاً بهترین قیمت مدنظرتان را بفرمایید.`],
+  ['شروع مذاکره با مشتری',`با سلام و احترام، ${name} گرامی. در مورد ${prop} با مالک گفت‌وگو کردم. قیمت فعلی ${owner} اعلام شده، ولی امکان مذاکره وجود دارد. اگر مورد از نظر شما مناسب است، پیشنهاد قیمتی شما را منتقل می‌کنم تا ببینیم به عدد مشترک می‌رسیم یا نه.`],
+  ['وقتی مذاکره گیر کرده',`با سلام، برای اینکه معامله به خاطر اختلاف قیمت متوقف نشود، پیشنهاد می‌کنم هر دو طرف یک قدم منطقی به سمت هم بردارند. من سعی می‌کنم بهترین عدد ممکن را از طرف مقابل بگیرم؛ اگر شما هم کمی در پیشنهادتان انعطاف داشته باشید، احتمال توافق بیشتر می‌شود.`],
+  ['گرفتن آخرین قیمت مالک',`با سلام و وقت بخیر. مشتری در مرحله تصمیم‌گیری است و اگر قیمت نهایی و قابل معامله را اعلام کنید، می‌توانم همین مورد را جمع‌بندی کنم. لطفاً عددی را بفرمایید که واقعاً در صورت توافق، روی آن معامله را نهایی می‌کنید.`],
+  ['گرفتن آخرین پیشنهاد مشتری',`با سلام و احترام، ${name} گرامی. برای اینکه بتوانم مذاکره را با مالک جمع‌بندی کنم، لطفاً بهترین و آخرین عددی که برای این ملک در نظر دارید را بفرمایید. من همان عدد را شفاف و جدی به مالک منتقل می‌کنم.`],
   ['ایجاد فوریت بدون فشار',`این مورد از نظر شرایط با نیاز شما همخوانی خوبی دارد. قبل از اینکه فایل از دست برود، اگر قصد جدی دارید بهتر است پیشنهاد نهایی‌تان را اعلام کنیم تا بتوانم سریع با مالک مذاکره کنم.`],
   ['نزدیک شدن به توافق',`فکر می‌کنم فاصله دو طرف به اندازه‌ای نیست که معامله را از بین ببرد. اگر هر دو طرف کمی انعطاف داشته باشند، می‌توانیم روی یک عدد منطقی به توافق برسیم. اجازه بدهید یک پیشنهاد نهایی بین دو طرف رد و بدل کنیم.`],
-  ['بعد از بازدید',`سلام، ممنون که از ملک بازدید کردید. می‌خواستم نظر نهایی‌تان را بدانم؛ اگر از نظر ملک مورد تأیید است، فقط روی عدد مذاکره کنیم تا ببینیم امکان توافق با مالک وجود دارد یا خیر.`],
+  ['بعد از بازدید',`با سلام، از اینکه از ملک بازدید کردید سپاسگزارم. می‌خواستم نظر نهایی‌تان را بدانم؛ اگر از نظر ملک مورد تأیید است، فقط روی عدد مذاکره کنیم تا ببینیم امکان توافق با مالک وجود دارد یا خیر.`],
   ['پیگیری بعد از بی‌پاسخی',`سلام وقت بخیر. فقط برای پیگیری پیام قبلی مزاحم شدم. اگر هنوز مورد برایتان قابل بررسی است، بفرمایید تا مذاکره را ادامه بدهم؛ اگر هم منصرف شده‌اید اطلاع دهید تا مزاحم وقتتان نشوم.`]
  ];
  openModal(`<h3>💬 متن‌های آماده مذاکره</h3><p style="font-size:12px;color:var(--muted)">متن مناسب را انتخاب کن، کپی کن و در واتساپ/پیام‌رسان بفرست. متن‌ها با اطلاعات پرونده ساخته می‌شوند.</p><div class="form-grid"><label>نوع مذاکره<select id="negTextType">${templates.map((x,i)=>`<option value="${i}">${x[0]}</option>`).join('')}</select></label><label style="grid-column:1/-1">متن پیشنهادی<textarea id="negTextOut" style="min-height:180px"></textarea></label></div><div class="btn-row"><button class="btn btn-gold" onclick="copyNegotiationText()">📋 کپی متن</button><button class="btn btn-ghost" onclick="closeModal()">بستن</button></div>`,true);
@@ -10337,8 +10458,8 @@ function renderMatchList(results, l){
 function customerFileMsg(p, l){
   const st = DB.settings || {};
   const L = [];
-  L.push(l && l.name ? 'سلام ' + l.name + ' عزیز 🌿' : 'سلام 🌿');
-  L.push('این فایل را برای شما انتخاب کردم:');
+  L.push(l && l.name ? 'با سلام و احترام، ' + l.name + ' گرامی' : 'با سلام و احترام');
+  L.push('فایل زیر متناسب با نیاز شما معرفی می‌شود:');
   L.push('');
   L.push('🏠 ' + (p.title || 'ملک') + (p.type ? ' — ' + typeLabel(p.type) : ''));
   const loc = [propRegionName(p), p.neighborhood].filter((v,i,a) => v && a.indexOf(v) === i).join(' - ');
@@ -10356,7 +10477,7 @@ function customerFileMsg(p, l){
   if(p.lat && p.lng){ L.push(''); L.push('🗺 موقعیت روی نقشه:'); L.push('https://www.google.com/maps?q=' + p.lat + ',' + p.lng); }
   if(p.tour360) { L.push(''); L.push('🧭 بازدید مجازی ۳۶۰°:'); L.push(p.tour360); }
   L.push('');
-  L.push('برای هماهنگی بازدید در خدمتم.');
+  L.push('جهت هماهنگی بازدید، در خدمت شما هستم.');
   const sign = [st.agentName, st.brandName].filter(Boolean).join(' - ');
   if(sign) L.push(sign);
   if(st.agentPhone || st.officePhone) L.push('📞 ' + (st.agentPhone || st.officePhone));
@@ -10373,7 +10494,7 @@ function sendMatchSms(phone, propText){
   if(!phone){ toast('مشتری شماره تلفن ندارد', true); return; }
   const digits = clean_keep_plus(phone);
   if(!digits){ toast('شماره تلفن معتبر نیست', true); return; }
-  const msg = 'سلام، برای شما ملک «' + decodeURIComponent(propText) + '» پیدا کردیم. برای اطلاعات بیشتر تماس بگیرید.';
+  const msg = 'با سلام و احترام، ملک «' + decodeURIComponent(propText) + '» متناسب با نیاز شما معرفی می‌شود. جهت دریافت اطلاعات بیشتر، لطفاً تماس بگیرید.';
   window.location.href = 'sms:' + digits + '?body=' + encodeURIComponent(msg);
 }
 function matchingLeadsForProperty(p, minScore){
@@ -12184,6 +12305,7 @@ function buildContractForm(type){
 
   // بندها
   html += `<div class="card"><div class="card-header"><h3>📋 بندهای قرارداد (فعال/غیرفعال)</h3><span class="chip gold" id="activeClauseCount"></span></div>
+    <input type="search" class="cl-search cl-search-all" placeholder="🔍 جست‌وجو در همهٔ بندها (گروه‌های بسته در صورت وجود نتیجه باز می‌شوند)…" oninput="filterAllClauses(this.value)">
     <div class="btn-row" style="margin-bottom:8px"><button class="btn btn-sm btn-gold" onclick="openAddCustomClause('${type}')">➕ افزودن بند حقوقی جدید به کتابخانه</button></div>
     <div class="alert-box info cl-help"><div><div class="alert-title">💡 راهنما</div><ul><li>هر بند را با تیک «فعال» روشن یا خاموش کنید.</li><li>متن هر بند با «ویرایش متن» قابل تغییر است و با «پیش‌فرض» به متن اصلی برمی‌گردد.</li><li>جای‌گذاری‌هایی مثل <span class="cl-var">[سهم دانگ]</span> هنگام پیش‌نمایش و چاپ با مقدارهای فرم بالا پر می‌شوند.</li></ul></div></div>
     <div id="clauseList">`;
@@ -12194,24 +12316,27 @@ function buildContractForm(type){
   const inheritanceStart = baseLen - inheritanceCount;
   const customStart = baseLen;
   const extraRows = [];
+  const _sec = { core:'', extra:'', inh:'', custom:'' }; let _cur = 'core';
+  const _inhShow = contractType === 'mb' && inhActive();
   clauses.forEach((c, i) => {
     const inExtra = i >= extraStart && i < extraStart + extraCount;
-    if(i === extraStart) html += `<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 9px;padding:9px 13px;background:var(--gold-100);border:1px solid #efdfae;border-radius:11px">
+    if(contractType === 'mb' && isInhClauseIdx(i) && !_inhShow) return;   // v308: بخش ورثه‌ای وقتی تیک خاموش است کلاً از رابط حذف می‌شود
+    if(i === extraStart){ _cur = 'extra'; _sec.extra += `<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 9px;padding:9px 13px;background:var(--gold-100);border:1px solid #efdfae;border-radius:11px">
       <strong style="font-size:12.5px;color:var(--gold-600)">🗂 بندهای تکمیلی «توضیحات» (اختیاری — ${faNum(extraCount)} بند)</strong>
       <button class="btn btn-xs btn-gold" onclick="toggleAllExtra(true)">✔ فعال‌سازی همه</button>
       <button class="btn btn-xs btn-ghost" onclick="toggleAllExtra(false)">✖ غیرفعال‌سازی همه</button>
       <span class="cl-ext-count" id="clExtCount"></span>
       <input type="search" class="cl-search" placeholder="🔍 جست‌وجو در بندهای تکمیلی…" oninput="filterExtraClauses(this.value)">
-    </div><div class="cl-note">بندهای این بخش اختیاری‌اند و به‌صورت پیش‌فرض غیرفعال هستند. فقط بندهایی را فعال کنید که با شرایط همین معامله می‌خوانند؛ هر بند فعال در متن قرارداد چاپ می‌شود. متن بندها نمونه است و پیش از امضا باید با نظر مشاور حقوقی نهایی شود.</div><div id="clExtraBox">@@EXTRA@@</div>`;
-    if(contractType === 'mb' && i === inheritanceStart) html += `<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 9px;padding:9px 13px;background:#f3e8ff;border:1px solid #d8b4fe;border-radius:11px">
+    </div><div class="cl-note">بندهای این بخش اختیاری‌اند و به‌صورت پیش‌فرض غیرفعال هستند. فقط بندهایی را فعال کنید که با شرایط همین معامله می‌خوانند؛ هر بند فعال در متن قرارداد چاپ می‌شود. متن بندها نمونه است و پیش از امضا باید با نظر مشاور حقوقی نهایی شود.</div><div id="clExtraBox">@@EXTRA@@</div>`; }
+    if(contractType === 'mb' && i === inheritanceStart){ _cur = 'inh'; _sec.inh += `<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 9px;padding:9px 13px;background:#f3e8ff;border:1px solid #d8b4fe;border-radius:11px">
       <strong style="font-size:12.5px;color:#7c3aed">🧬 ملک ورثه‌ای (اختیاری — ${faNum(inheritanceCount)} بند)</strong>
       ${inhActive()?'<span style="font-size:11.5px;color:#6b21a8">بندهای عمومی ورثه با فعال‌شدن این تیک خودکار روشن می‌شوند؛ بندهای دو حالت «همهٔ وراث امضا» و «برخی وراث امضا» با هم فعال نمی‌شوند.</span>':'<span style="font-size:11.5px;color:#b45309">⛔ این بندها فقط وقتی فعال می‌شوند که در پنل «ملک ورثه‌ای» تیک «این معامله مربوط به ملک ورثه‌ای است» زده شود.</span>'}
       <button class="btn btn-xs btn-gold" onclick="toggleAllInheritanceClauses(true)">✔ فعال‌سازی همه</button>
       <button class="btn btn-xs btn-ghost" onclick="toggleAllInheritanceClauses(false)">✖ غیرفعال‌سازی همه</button>
-    </div>`;
-    if(i === customStart && i < clauses.length) html += `<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 9px;padding:9px 13px;background:var(--blue-100);border-radius:11px">
+    </div>`; }
+    if(i === customStart && i < clauses.length){ _cur = 'custom'; _sec.custom += `<div style="display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:16px 0 9px;padding:9px 13px;background:var(--blue-100);border-radius:11px">
       <strong style="font-size:12.5px;color:var(--navy-800)">✍️ بندهای حقوقی افزوده‌شده توسط شما</strong>
-    </div>`;
+    </div>`; }
     const on = clauseOn(type, i);
     const _bl = type === 'mb' ? inhClauseBlocked(i) : '';
     const _md = (type === 'mb' && isInhClauseIdx(i)) ? inhModeOf(i) : '';
@@ -12232,8 +12357,20 @@ function buildContractForm(type){
       </div>
       <div class="clause-text" id="clauseTxt_${i}">${clauseTextHtml(txt)}</div>
     </div>`;
-    if(inExtra) extraRows.push([i, c[0], rowHtml, on]); else html += rowHtml;
+    if(inExtra) extraRows.push([i, c[0], rowHtml, on]); else _sec[_cur] += rowHtml;
   });
+  // v308: ترتیب نمایش: اصلی ← (ورثه‌ای، فقط در حالت فعال) ← تکمیلی ← اختصاصی کاربر
+  const _typeLbl = type === 'mb' ? 'مبایعه‌نامه' : 'اجاره‌نامه';
+  const _wrapSec = (key, title, inner, defOpen) => {
+    if(!inner) return '';
+    const k = 'sec|' + type + '|' + key, open = clauseGrpOpen[k] !== undefined ? clauseGrpOpen[k] : defOpen;
+    return `<details class="cl-sec" data-key="${k}" ${open ? 'open' : ''} ontoggle="if(!window.__clSearching)clauseGrpOpen[this.dataset.key]=this.open"><summary><span class="cl-sec-t">${title}</span><span class="cl-cnt cl-sec-cnt"></span></summary><div class="cl-sec-body">${inner}</div></details>`;
+  };
+  html += _wrapSec('core', '📜 بندهای اصلی ' + _typeLbl, _sec.core, true)
+        + _wrapSec('inh', '🧬 بندهای ملک ورثه‌ای', _sec.inh, true)
+        + _wrapSec('extra', '🗂 بندهای تکمیلی و اختیاری', _sec.extra, false)
+        + _wrapSec('custom', '✍️ بندهای افزوده‌شده توسط شما', _sec.custom, true);
+  setTimeout(updateSecCounts, 0);
   html = html.replace('@@EXTRA@@', clauseGroupsHTML(type, extraRows));
   html += `</div></div>`;
 
@@ -12344,23 +12481,54 @@ function editClauseText(i){
     </div>
   `);
 }
+// v308: فقط کارت همان بند به‌روز می‌شود؛ فرم قرارداد از نو ساخته نمی‌شود (اطلاعات، تیک‌ها، اسکرول و جست‌وجو سالم می‌مانند)
+function refreshClauseRow(i){
+  const type = contractType, sel = contractSelected[type];
+  const c = (type === 'mb' ? MB_CLAUSES : EJ_CLAUSES)[i];
+  const box = $('clauseTxt_' + i);
+  if(box && c) box.innerHTML = clauseTextHtml(sel['t_' + i] || c[1]);
+  const row = $('clauseRow_' + i);
+  if(row){ const on = clauseOn(type, i); row.classList.toggle('off', !on); const cb = row.querySelector('input[type=checkbox]'); if(cb) cb.checked = !!on; }
+  try{ updateClauseCount(); updateExtraCount(); }catch(e){}
+}
 function saveClauseText(i){
   contractSelected[contractType]['t_' + i] = clauseFromLabels($('clauseEdit').value);
-  closeModal(); renderContractTab();
+  closeModal(); refreshClauseRow(i);
   toast('✅ متن بند ذخیره شد');
 }
 function restoreClause(i){
   const def = (contractType === 'mb' ? MB_CLAUSES : EJ_CLAUSES)[i][1];
   contractSelected[contractType]['t_' + i] = def;
   contractSelected[contractType]['c_' + i] = true;
-  renderContractTab();
+  refreshClauseRow(i);
   toast('↩️ متن پیش‌فرض بازیابی شد');
+}
+function updateSecCounts(){
+  document.querySelectorAll('#clauseList details.cl-sec').forEach(d => {
+    const rows = d.querySelectorAll('.clause-row'), on = d.querySelectorAll('.clause-row:not(.off)').length;
+    const c = d.querySelector(':scope > summary .cl-sec-cnt'); if(c){ c.textContent = faNum(on) + ' از ' + faNum(rows.length) + ' فعال'; c.classList.toggle('on', on > 0); }
+  });
+}
+function filterAllClauses(q){
+  q = String(q || '').trim();
+  const root = $('clauseList'); if(!root) return;
+  const dets = root.querySelectorAll('details');
+  if(q && !window.__clSearching){ window.__clSearching = true; dets.forEach(d => { d.dataset.po = d.open ? '1' : '0'; }); }
+  root.querySelectorAll('.clause-row').forEach(r => { r.style.display = (!q || r.textContent.indexOf(q) > -1) ? '' : 'none'; });
+  // از داخلی‌ترین گروه به بیرون
+  [...dets].reverse().forEach(d => {
+    if(!q){ d.style.display = ''; if(d.dataset.po !== undefined){ d.open = d.dataset.po === '1'; delete d.dataset.po; } return; }
+    const any = [...d.querySelectorAll('.clause-row')].some(r => r.style.display !== 'none');
+    d.style.display = any ? '' : 'none'; if(any) d.open = true;
+  });
+  if(!q){ window.__clSearching = false; }
 }
 function updateClauseCount(){
   const clauses = contractType === 'mb' ? MB_CLAUSES : EJ_CLAUSES;
   const n = clauses.filter((c,i) => clauseOn(contractType, i)).length;
   const el = $('activeClauseCount');
   if(el) el.textContent = faNum(n) + ' بند فعال از ' + faNum(clauses.length);
+  updateSecCounts();
 }
 // ذخیره وضعیت فرم در حافظه (و localStorage برای پیش‌نویس)
 function collectForm(){
@@ -12873,13 +13041,15 @@ function buildContractText(type){
   const inheritanceStartForText = isMB ? MB_CLAUSES_BASE_LEN - inheritanceCountForText : -1;
   const explanationLines = [];
   const inheritanceLines = [];
+  const customLines = [];
   let _deedTxtDone = false;
   clauses.forEach((c, i) => {
     if(!clauseOn(type, i)) return;
     if(i >= extraStartForText){
       const txt = normalizeDeedSubjectClauseText(contractSelected[type]['t_' + i] || c[1]);
       const line = c[0] + ':\n' + (!isMB ? fillExtraClauseBlanks(c[0], fillTemplate(txt, dvals), dvals).replaceAll('ثمن معامله','مبلغ قرض‌الحسنه و ودیعه و اجاره‌بها') : fillExtraClauseBlanks(c[0], fillTemplate(txt, dvals), dvals));
-      if(isMB && i >= inheritanceStartForText) inheritanceLines.push(line);
+      if(isMB && i >= MB_CLAUSES_BASE_LEN) customLines.push(line);
+      else if(isMB && i >= inheritanceStartForText) inheritanceLines.push(line);
       else explanationLines.push(line);
       return;
     }
@@ -12902,13 +13072,17 @@ function buildContractText(type){
     lines.push('');
   });
   if(vals.specialConditions) explanationLines.unshift('توضیحات اختصاصی طرفین:\n' + vals.specialConditions);
+  if(inheritanceLines.length){
+    lines.push('🧬 ملک ورثه‌ای:');
+    inheritanceLines.forEach(x => { lines.push(x); lines.push(''); });
+  }
   if(explanationLines.length){
     lines.push('توضیحات:');
     explanationLines.forEach(x => { lines.push(x); lines.push(''); });
   }
-  if(inheritanceLines.length){
-    lines.push('🧬 ملک ورثه‌ای:');
-    inheritanceLines.forEach(x => { lines.push(x); lines.push(''); });
+  if(customLines.length){
+    lines.push('بندهای اختصاصی افزوده‌شده:');
+    customLines.forEach(x => { lines.push(x); lines.push(''); });
   }
   lines.push('');
   lines.push('امضا و اثر انگشت طرفین:');
@@ -13338,14 +13512,14 @@ function buildContractPrintHTML(type){
   const inheritanceCount=isMB?MB_CLAUSES_INHERITANCE.length:0;
   const extraStart=(isMB?MB_CLAUSES_BASE_LEN:EJ_CLAUSES_BASE_LEN)-extraList.length-inheritanceCount;
   const inheritanceStart=isMB?MB_CLAUSES_BASE_LEN-inheritanceCount:-1;
-  const explanationBlocks=[],inheritanceBlocks=[];
+  const explanationBlocks=[],inheritanceBlocks=[],customBlocks=[];
   clauses.forEach((c,i)=>{
     if(!clauseOn(type,i)) return;
     if(i>=extraStart){
       const txt=contractSelected[type]['t_'+i]||c[1];
       const body=esc(fillExtraClauseBlanks(c[0], fillTemplate(txt,jalaliizeVals(vals)), vals)).replace(/\n/g,'<br>');
       const block=`<div class="extra-clause"><b>${esc(c[0])}</b><div>${body}</div></div>`;
-      if(isMB&&i>=inheritanceStart&&i<MB_CLAUSES_BASE_LEN) inheritanceBlocks.push(block); else explanationBlocks.push(block);
+      if(isMB&&i>=MB_CLAUSES_BASE_LEN) customBlocks.push(block); else if(isMB&&i>=inheritanceStart) inheritanceBlocks.push(block); else explanationBlocks.push(block);
       return;
     }
     const rawTitle=String(c[0]||'');
@@ -13373,7 +13547,7 @@ function buildContractPrintHTML(type){
     if(!isMB && rawTitle==='ماده ۴-۲ — قرض الحسنه') rentalPaymentsClauseRows(vals).forEach(r=>rows.push(r));
   });
 
-  const hasExplain = explanationBlocks.length>0 || inheritanceBlocks.length>0 || !!vals.specialConditions;
+  const hasExplain = explanationBlocks.length>0 || inheritanceBlocks.length>0 || customBlocks.length>0 || !!vals.specialConditions;
   const tailMatter = hasExplain ? null : matterOrder[matterOrder.length-1];
   const buildMatterTable=n=>{
     const heading=matterTitles[n]||('ماده '+fa(n));
@@ -13388,8 +13562,9 @@ function buildContractPrintHTML(type){
   const articles=matterOrder.map(n=>({n,html:buildMatterTable(n)}));
   if(vals.specialConditions) explanationBlocks.unshift(`<div class="extra-clause"><b>توضیحات اختصاصی طرفین</b><div>${esc(vals.specialConditions).replace(/\n/g,'<br>')}</div></div>`);
   const explanationHTML=[
+    inheritanceBlocks.length?`<section class="of-explanations"><div class="of-explanation-title">ملک ورثه‌ای</div>${inheritanceBlocks.join('')}</section>`:'',
     explanationBlocks.length?`<section class="of-explanations"><div class="of-explanation-title">توضیحات</div>${explanationBlocks.join('')}</section>`:'',
-    inheritanceBlocks.length?`<section class="of-explanations"><div class="of-explanation-title">ملک ورثه‌ای</div>${inheritanceBlocks.join('')}</section>`:''
+    customBlocks.length?`<section class="of-explanations"><div class="of-explanation-title">بندهای اختصاصی افزوده‌شده</div>${customBlocks.join('')}</section>`:''
   ].join('');
   function partySignBlock(parties,groupLabel){
     parties=(parties||[]).filter((p,i)=>i===0||String(p.name||'').trim()||String(p.family||'').trim());
@@ -13401,9 +13576,11 @@ function buildContractPrintHTML(type){
       return `<div class="sig">${label}<br><span style="font-size:10px">${fullName}</span>${poaNote}</div>`;
     }).join('');
   }
-  const signHTML=`<div class="p-sign">${isMB?partySignBlock(vals.sellers,'فروشنده/فروشندگان'):partySignBlock(vals.landlords,'موجر/موجرین')}${isMB?partySignBlock(vals.buyers,'خریدار/خریداران'):partySignBlock(vals.tenants,'مستأجر/مستأجرین')}${witnessSignHTML(vals,isMB)}<div class="sig" style="width:100%">مهر و امضاء مشاور املاک</div><div class="sig" style="width:100%">نام و نام‌خانوادگی کارشناس حقوقی<br><small>با احراز هویت طرفین قرارداد و مدارک و اسناد مورد معامله، تمام مراتب مندرج در این قرارداد به تأیید و گواهی اینجانب رسید.</small></div></div>`;
+  const _repSign = !!window.__printRepeatSign;
+  const signFull=`<div class="p-sign">${isMB?partySignBlock(vals.sellers,'فروشنده/فروشندگان'):partySignBlock(vals.landlords,'موجر/موجرین')}${isMB?partySignBlock(vals.buyers,'خریدار/خریداران'):partySignBlock(vals.tenants,'مستأجر/مستأجرین')}${witnessSignHTML(vals,isMB)}<div class="sig" style="width:100%">مهر و امضاء مشاور املاک</div><div class="sig" style="width:100%">نام و نام‌خانوادگی کارشناس حقوقی<br><small>با احراز هویت طرفین قرارداد و مدارک و اسناد مورد معامله، تمام مراتب مندرج در این قرارداد به تأیید و گواهی اینجانب رسید.</small></div></div>`;
+  const signHTML = _repSign ? '' : signFull;   // v309: در حالت «تکرار امضا در هر صفحه» بلوک امضا در فوتر جدول چاپی می‌آید
   // وقتی بخش «توضیحات / ملک ورثه‌ای» هست: آخرین بند و امضا داخل همان کادر یک گروه جدانشدنی می‌شوند
-  const _secs=[]; if(explanationBlocks.length) _secs.push(['توضیحات',explanationBlocks]); if(inheritanceBlocks.length) _secs.push(['ملک ورثه‌ای',inheritanceBlocks]);
+  const _secs=[]; if(inheritanceBlocks.length) _secs.push(['ملک ورثه‌ای',inheritanceBlocks]); if(explanationBlocks.length) _secs.push(['توضیحات',explanationBlocks]); if(customBlocks.length) _secs.push(['بندهای اختصاصی افزوده‌شده',customBlocks]);
   const explanationTailHTML=_secs.map(([t,bl],k)=>{
     const lastSec=k===_secs.length-1;
     if(!lastSec) return `<section class="of-explanations"><div class="of-explanation-title">${t}</div>${bl.join('')}</section>`;
@@ -13421,7 +13598,8 @@ function buildContractPrintHTML(type){
   const last=segments.length-1;
   const tailUsed=segments[last].indexOf('@@SIGN@@')>-1;
   segments[last]=segments[last].replace('@@SIGN@@',signHTML);
-  return segments.map((segment,idx)=>`<div class="of-page${idx?' of-page-next':''}">${headerHTML}${segment}${idx===last?(hasExplain?explanationTailHTML:'') :''}${(idx===last&&(hasExplain||tailUsed))?'':signHTML}</div>`).join('');
+  const _pagesHTML = segments.map((segment,idx)=>`<div class="of-page${idx?' of-page-next':''}">${headerHTML}${segment}${idx===last?(hasExplain?explanationTailHTML:'') :''}${(idx===last&&(hasExplain||tailUsed))?'':signHTML}</div>`).join('');
+  return _repSign ? `<table class="of-rep" dir="rtl"><tbody><tr><td>${_pagesHTML}</td></tr></tbody><tfoot><tr><td class="of-rep-sign">${signFull}</td></tr></tfoot></table>` : _pagesHTML;
 }
 const CONTRACT_NOTICE_KEY = 'crm_contract_notice_v1';
 function contractNoticeAccepted(){ try{ return localStorage.getItem(CONTRACT_NOTICE_KEY) === '1'; }catch(e){ return false; } }
@@ -13543,6 +13721,7 @@ function planPrintPages(root){
 function fitPrintPagesToA4(){
   const area = $('printArea'); if(!area) return;
   if(!area.querySelector('.of-page')) return;
+  if(area.querySelector('.of-rep')) return;   // v309: در حالت امضای تکراری، شکست صفحه را خود مرورگر با فوتر جدول انجام می‌دهد
   let frame = null;
   try{
     const mm = v => v * 96 / 25.4;
@@ -13569,6 +13748,10 @@ body{padding:12px 0 2px!important}
 #printArea{display:block!important;position:static!important;width:${d.W}px!important;margin:0 auto!important;background:transparent!important;padding:0!important;visibility:visible!important}
 #printArea .pv-sheet{width:${d.W}px;box-sizing:border-box;background:#fff;padding:8mm ${d.side}mm 14mm;margin:0 auto 14px;box-shadow:0 1px 8px rgba(0,0,0,.3);position:relative;min-height:${d.H}px;direction:rtl}
 #printArea .of-page{position:relative!important;break-before:auto!important;page-break-before:auto!important;margin:0!important}
+#printArea .pv-signwrap{margin-top:0}
+#printArea .of-rep-sign .p-sign{margin-top:2mm!important;gap:1.5mm 4mm!important}
+#printArea .of-rep-sign .p-sign .sig{min-height:11mm!important;padding-top:1mm!important;font-size:9.5px!important;line-height:1.5}
+#printArea .of-rep-sign .p-sign .sig small{font-size:7.5px!important;line-height:1.4}
 #printArea .pv-mark{position:absolute;left:-${d.side}mm;right:-${d.side}mm;height:0;border-top:2px dashed #d33;pointer-events:none;z-index:3}
 #printArea .pv-mark span{position:absolute;left:10px;top:-9px;background:#fff;color:#d33;font:10px Tahoma,Arial,sans-serif;padding:0 6px}
 #printArea .pv-pageno{position:absolute;left:${d.side}mm;bottom:5mm;font:11px Tahoma,Arial,sans-serif;color:#444;direction:rtl}
@@ -13590,6 +13773,62 @@ function pvPaperControlsHtml(){
   const cs = cur.key === 'custom' ? '' : 'display:none';
   return `<span style="margin-inline-start:8px">کاغذ:</span><select class="pv-paper" style="width:auto;padding:2px 6px;font-size:12px">${opts}</select>`
     + `<span class="pv-cust" style="${cs}">عرض <input class="pv-cw" type="number" min="100" max="600" value="${cur.w}" style="width:62px;padding:2px 4px;font-size:12px"> × ارتفاع <input class="pv-ch" type="number" min="140" max="900" value="${cur.h}" style="width:62px;padding:2px 4px;font-size:12px"> میلی‌متر <button type="button" class="pv-apply" style="padding:2px 10px;border:1px solid #999;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;font-size:12px">اعمال</button></span>`;
+}
+// v310: پیش‌نمایش هم‌شکل با چاپ — بلوک امضا در پایین هر صفحه؛ صفحه‌بندی با اندازه‌گیری ردیف‌ها (جدول‌ها مثل چاپ با سرتیتر تکرارشونده ادامه می‌یابند)
+function pvPaginateRepeat(d, area, type){
+  window.__printRepeatSign = true; let html = '';
+  try{ html = buildContractPrintHTML(type); }finally{ window.__printRepeatSign = false; }
+  area.innerHTML = html;
+  const w0 = d.createTreeWalker(area, NodeFilter.SHOW_TEXT); const nds = []; let n0; while(n0 = w0.nextNode()) nds.push(n0);
+  nds.forEach(x => { x.nodeValue = toFaDigits(x.nodeValue); });
+  const rep = area.querySelector('table.of-rep'); if(!rep) return false;
+  const signSrc = rep.querySelector('.of-rep-sign'), pg = rep.querySelector('.of-page'); if(!signSrc || !pg) return false;
+  const probe = d.createElement('div'); probe.className = 'pv-sheet'; area.textContent = ''; area.appendChild(probe);
+  probe.appendChild(pg);
+  const sgn = signSrc.cloneNode(true); sgn.classList.add('pv-signwrap'); probe.appendChild(sgn);
+  const mh = el => { const cs = d.defaultView.getComputedStyle(el); return el.getBoundingClientRect().height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0); };
+  const signH = mh(sgn);
+  if(signH > PRINT_AVAIL_PX * 0.245){ return false; }       // مثل چاپ: امضاکنندگان زیاد ← امضا فقط در انتها
+  const units = [];
+  [...pg.children].forEach(ch => {
+    if(ch.matches('table.official-matter-table')){
+      const th = ch.querySelector('thead'), headH = th ? th.getBoundingClientRect().height + 6 : 6;
+      [...ch.querySelectorAll(':scope > tbody > tr')].forEach(tr => units.push({ t:'row', host:ch, el:tr, h:tr.getBoundingClientRect().height, headH }));
+    } else if(ch.matches('section.of-explanations')){
+      [...ch.children].forEach(c => units.push({ t:'sec', host:ch, el:c, h:mh(c), headH:0, keep:c.classList.contains('of-explanation-title') }));
+    } else units.push({ t:'el', host:null, el:ch, h:mh(ch), headH:0 });
+  });
+  const cap = PRINT_AVAIL_PX - 24 - signH - 6;
+  const pages = [[]]; let used = 0, lastHost = null;
+  for(let i = 0; i < units.length; i++){
+    const u = units[i], nx = u.keep && units[i + 1] ? units[i + 1] : null;
+    let need = u.h + (u.host && u.host !== lastHost ? u.headH : 0) + (nx ? nx.h : 0);
+    if(used + need > cap && pages[pages.length - 1].length){ pages.push([]); used = 0; lastHost = null; need = u.h + (u.host ? u.headH : 0) + (nx ? nx.h : 0); }
+    pages[pages.length - 1].push(u); used += u.h + (u.host && u.host !== lastHost ? u.headH : 0); lastHost = u.host;
+  }
+  const hdrOnly = [...pg.children].filter(c => !units.some(u => u.el === c)).length;   // (برای اطمینان؛ عناصر ناشناخته به‌عنوان 'el' ثبت شده‌اند)
+  area.textContent = '';
+  const total = pages.length;
+  pages.forEach((list, pi) => {
+    const sheet = d.createElement('div'); sheet.className = 'pv-sheet';
+    const pgd = d.createElement('div'); pgd.className = 'of-page pv-pg'; sheet.appendChild(pgd);
+    let curHost = null, curFrag = null, curBody = null;
+    list.forEach(u => {
+      if(u.t === 'el'){ pgd.appendChild(u.el); curHost = null; return; }
+      if(u.host !== curHost){
+        curHost = u.host; curFrag = u.host.cloneNode(false);
+        if(u.t === 'row'){ const th = u.host.querySelector('thead'); if(th) curFrag.appendChild(th.cloneNode(true)); curBody = d.createElement('tbody'); curFrag.appendChild(curBody); }
+        pgd.appendChild(curFrag);
+      }
+      (u.t === 'row' ? curBody : curFrag).appendChild(u.el);
+    });
+    const sw = sgn.cloneNode(true);
+    if(pi < total - 1){ pgd.style.cssText = 'display:flex;flex-direction:column;min-height:' + Math.round(PRINT_AVAIL_PX - 24) + 'px'; sw.style.marginTop = 'auto'; }
+    pgd.appendChild(sw);
+    const tag = d.createElement('div'); tag.className = 'pv-pageno'; tag.textContent = toFaDigits(String(pi + 1)) + ' از ' + toFaDigits(String(total)); sheet.appendChild(tag);
+    area.appendChild(sheet);
+  });
+  return true;
 }
 function renderPrintPreview(container, type){
   if(!container) return;
@@ -13633,6 +13872,9 @@ function renderPrintPreview(container, type){
     window.addEventListener('resize', () => { if(container.isConnected) pvApplyScale(container); });
   }
   const d = st.d, area = d.getElementById('printArea');
+  let _repOk = false;
+  try{ _repOk = (type === 'mb' || type === 'ej') && pvPaginateRepeat(d, area, type); }catch(e){ console.error(e); _repOk = false; }
+  if(!_repOk){
   area.innerHTML = buildContractPrintHTML(type);
   const w = d.createTreeWalker(area, NodeFilter.SHOW_TEXT); const nodes = []; let nd;
   while(nd = w.nextNode()) nodes.push(nd);
@@ -13655,6 +13897,7 @@ function renderPrintPreview(container, type){
     const tag = d.createElement('div'); tag.className = 'pv-pageno'; tag.textContent = toFaDigits(String(no)) + ' از ' + toFaDigits(String(total)); sheets[i].appendChild(tag);
 
   });
+  }
   pvApplyScale(container);
 }
 function fillPrintArea(html){
@@ -13683,8 +13926,33 @@ function contractFileTitle(type){
     return bits.join(' - ').replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim();
   }catch(e){ return ''; }
 }
+// ارتفاع بلوک امضا (px) در عرض واقعی صفحهٔ چاپ؛ برای تصمیم دربارهٔ تکرار آن در هر صفحه
+function measureSignFooter(html){
+  let frame = null, h = 0;
+  try{
+    const mm = v => v * 96 / 25.4;
+    frame = document.createElement('iframe'); frame.setAttribute('aria-hidden','true');
+    frame.style.cssText = 'position:fixed;left:-99999px;top:0;width:' + mm(PRINT_PAPER.w - 2 * printSideMm(PRINT_PAPER.w)) + 'px;height:' + mm(PRINT_PAPER.h) + 'px;border:0;visibility:hidden';
+    document.body.appendChild(frame);
+    const d = frame.contentDocument; d.open(); d.write('<!doctype html><html dir="rtl"><head><meta charset="utf-8"></head><body></body></html>'); d.close();
+    const st = d.createElement('style'); st.textContent = printFlatCss() + '\nbody{margin:0!important;background:#fff!important;display:block!important}#printArea{display:block!important;width:100%!important}'; d.head.appendChild(st);
+    d.body.innerHTML = '<div id="printArea">' + html + '</div>';
+    const f = d.querySelector('.of-rep-sign'); h = f ? f.getBoundingClientRect().height : 0;
+  }catch(e){ h = 0; }
+  finally{ if(frame && frame.parentNode) frame.parentNode.removeChild(frame); }
+  return h;
+}
 async function startPrintJob(mode){
-  const officialPrintHTML = buildContractPrintHTML(contractType);
+  const paper0 = printUserPaper(); setActivePaper(paper0);
+  window.__printRepeatSign = true;
+  let officialPrintHTML = '';
+  try{ officialPrintHTML = buildContractPrintHTML(contractType); }finally{ window.__printRepeatSign = false; }
+  // اگر امضاکنندگان آن‌قدر زیاد باشند که بلوک امضا بیش از ~یک‌چهارم برگ شود (مرورگر فوتر بلندتر را قابل‌اعتماد تکرار نمی‌کند)، امضاها فقط در انتها چاپ می‌شوند (رفتار قبلی)
+  const _sh = measureSignFooter(officialPrintHTML);
+  if(_sh > PRINT_AVAIL_PX * 0.245){
+    officialPrintHTML = buildContractPrintHTML(contractType);
+    toast('تعداد امضاکنندگان زیاد است؛ برای حفظ فضای متن، امضاها فقط در انتهای قرارداد چاپ شد', true);
+  }
   if(!assertContractOutputSafe(officialPrintHTML, 'چاپ')) return;
   const paper = printUserPaper();
   setActivePaper(paper);
@@ -15874,20 +16142,20 @@ const EJ_CLAUSES_EXTRA = [
    پیام‌رسان چندکاناله — پیامک، واتساپ، تلگرام، اینستاگرام
    ============================================================ */
 const MESSAGE_TEMPLATES = {
-  welcome:{label:'خوش‌آمدگویی', text:'سلام {name} عزیز 🌹\nبه {brand} خوش آمدید. هر نیاز ملکی‌ای داشتید در خدمتیم.\n📞 {phone}'},
-  intro:{label:'معرفی فایل', text:'سلام {name} عزیز 🌹\nمطابق نیاز شما این فایل را داریم:\n🏠 {property}\n📍 {region}\n💰 {price}\nبرای هماهنگی بازدید تماس بگیرید.\n📞 {phone} — {brand}'},
-  remind:{label:'یادآوری قرارداد', text:'سلام {name} عزیز 🌹\nیادآوری: {contract} شما در تاریخ {date} تنظیم می‌شود.\nلطفاً مدارک لازم را همراه داشته باشید.\n{brand}'},
-  visit:{label:'پیگیری بازدید', text:'سلام {name} عزیز 🌹\nنظر شما درباره بازدید {property} چه بود؟\nاگر سوالی دارید در خدمتیم.\n📞 {phone}'},
-  gift:{label:'تبریک', text:'سلام {name} عزیز 🌹\nاین مناسبت را صمیمانه تبریک می‌گوییم 🎉\n{brand} همیشه در کنار شماست.'},
-  follow:{label:'پیگیری فالوآپ', text:'سلام {name} عزیز 🌹\nطبق هماهنگی قبلی برای پیگیری نیاز شما تماس گرفتیم.\nاگر وقت مناسبی دارید در خدمتیم.\n📞 {phone}'},
-  visitReminder:{label:'یادآوری بازدید (قبل از موعد)', text:'سلام {name} عزیز 🌹\nیادآوری بازدید فایل {property} در تاریخ {date}.\nلطفاً از حضور به‌موقع خود مطمئن شوید.\n📞 {phone} — {brand}'},
-  priceUpdate:{label:'تغییر قیمت فایل', text:'سلام {name} عزیز 🌹\nقیمت فایل {property} به‌روزرسانی شد:\n💰 {price}\nدر صورت تمایل برای هماهنگی بازدید تماس بگیرید.\n📞 {phone}'},
-  newMatch:{label:'فایل جدید مطابق نیاز', text:'سلام {name} عزیز 🌹\nفایل جدیدی مطابق با نیاز شما ثبت شد:\n🏠 {property}\n📍 {region}\n💰 {price}\n📞 {phone} — {brand}'},
-  dealDone:{label:'تبریک معامله موفق', text:'سلام {name} عزیز 🌹\nمعامله شما با موفقیت نهایی شد 🎉\nاز اعتماد شما به {brand} سپاسگزاریم و برای زندگی جدیدتان آرزوی خوشبختی داریم.\n📞 {phone}'},
-  leaseEnding:{label:'یادآوری پایان مدت اجاره', text:'سلام {name} عزیز 🌹\nیادآوری: مدت اجاره فایل {property} در تاریخ {date} به پایان می‌رسد.\nلطفاً برای تمدید یا تخلیه، هماهنگی لازم را انجام دهید.\n📞 {phone} — {brand}'},
-  checkReminder:{label:'یادآوری سررسید چک', text:'سلام {name} عزیز 🌹\nیادآوری: سررسید چک مرتبط با فایل {property} نزدیک است.\nلطفاً هماهنگی لازم را انجام دهید.\n📞 {phone} — {brand}'},
-  docRequest:{label:'درخواست مدارک', text:'سلام {name} عزیز 🌹\nبرای ادامه فرآیند {contract}، لطفاً مدارک هویتی و مالکیت خود را در اسرع وقت ارسال یا همراه بیاورید.\n📞 {phone} — {brand}'},
-  missedCall:{label:'تماس از دست رفته', text:'سلام {name} عزیز 🌹\nمتوجه تماس شما شدیم اما امکان پاسخگویی نبود.\nهر زمان مناسب بود با شماره زیر تماس بگیرید:\n📞 {phone} — {brand}'}
+  welcome:{label:'خوش‌آمدگویی', text:'با سلام و احترام، {name} گرامی\nبه {brand} خوش آمدید. در هر زمینهٔ ملکی در خدمت شما هستیم.\n📞 {phone}'},
+  intro:{label:'معرفی فایل', text:'با سلام و احترام، {name} گرامی\nمطابق نیاز شما این فایل را داریم:\n🏠 {property}\n📍 {region}\n💰 {price}\nجهت هماهنگی بازدید، لطفاً تماس بگیرید.\n📞 {phone} — {brand}'},
+  remind:{label:'یادآوری قرارداد', text:'با سلام و احترام، {name} گرامی\nیادآوری: {contract} شما در تاریخ {date} تنظیم می‌شود.\nلطفاً مدارک لازم را همراه داشته باشید.\n{brand}'},
+  visit:{label:'پیگیری بازدید', text:'با سلام و احترام، {name} گرامی\nلطفاً نظر خود را دربارهٔ بازدید از {property} بفرمایید.\nدر صورت هرگونه پرسش، در خدمت شما هستیم.\n📞 {phone}'},
+  gift:{label:'تبریک', text:'با سلام و احترام، {name} گرامی\nاین مناسبت را صمیمانه تبریک عرض می‌کنیم 🎉\n{brand} همواره در کنار شماست.'},
+  follow:{label:'پیگیری فالوآپ', text:'با سلام و احترام، {name} گرامی\nطبق هماهنگی قبلی برای پیگیری نیاز شما تماس گرفتیم.\nدر صورت صلاحدید، در خدمت شما هستیم.\n📞 {phone}'},
+  visitReminder:{label:'یادآوری بازدید (قبل از موعد)', text:'با سلام و احترام، {name} گرامی\nیادآوری بازدید فایل {property} در تاریخ {date}.\nلطفاً از حضور به‌موقع خود مطمئن شوید.\n📞 {phone} — {brand}'},
+  priceUpdate:{label:'تغییر قیمت فایل', text:'با سلام و احترام، {name} گرامی\nقیمت فایل {property} به‌روزرسانی شد:\n💰 {price}\nدر صورت تمایل، جهت هماهنگی بازدید تماس بگیرید.\n📞 {phone}'},
+  newMatch:{label:'فایل جدید مطابق نیاز', text:'با سلام و احترام، {name} گرامی\nفایل جدیدی مطابق با نیاز شما ثبت شد:\n🏠 {property}\n📍 {region}\n💰 {price}\n📞 {phone} — {brand}'},
+  dealDone:{label:'تبریک معامله موفق', text:'با سلام و احترام، {name} گرامی\nمعامله شما با موفقیت نهایی شد 🎉\nاز اعتماد شما به {brand} سپاسگزاریم و برای شما آرزوی موفقیت و خوشبختی داریم.\n📞 {phone}'},
+  leaseEnding:{label:'یادآوری پایان مدت اجاره', text:'با سلام و احترام، {name} گرامی\nیادآوری: مدت اجاره فایل {property} در تاریخ {date} به پایان می‌رسد.\nلطفاً برای تمدید یا تخلیه، هماهنگی لازم را انجام دهید.\n📞 {phone} — {brand}'},
+  checkReminder:{label:'یادآوری سررسید چک', text:'با سلام و احترام، {name} گرامی\nیادآوری: سررسید چک مرتبط با فایل {property} نزدیک است.\nلطفاً هماهنگی لازم را انجام دهید.\n📞 {phone} — {brand}'},
+  docRequest:{label:'درخواست مدارک', text:'با سلام و احترام، {name} گرامی\nبرای ادامه فرآیند {contract}، لطفاً مدارک هویتی و مالکیت خود را در اسرع وقت ارسال یا همراه بیاورید.\n📞 {phone} — {brand}'},
+  missedCall:{label:'تماس از دست رفته', text:'با سلام و احترام، {name} گرامی\nتماس شما را دریافت کردیم، اما امکان پاسخگویی نبود.\nدر هر زمان که صلاح می‌دانید، با شمارهٔ زیر تماس بگیرید:\n📞 {phone} — {brand}'}
 };
 
 function buildMessengerHTML(selLeadId){
@@ -17307,8 +17575,7 @@ function inhAutoEnable(){
   return n;
 }
 function inhAutoDisable(){
-  const baseLen = MB_CLAUSES_BASE_LEN, base = baseLen - MB_CLAUSES_INHERITANCE.length;
-  for(let i = base; i < baseLen; i++) contractSelected.mb['c_' + i] = false;
+  // v308: تیک‌ها و متن‌های بندهای ورثه‌ای پاک نمی‌شوند؛ clauseOn() تا زمانی که ملک ورثه‌ای خاموش است آن‌ها را از همهٔ خروجی‌ها کنار می‌گذارد
 }
 function toggleAllInheritanceClauses(on){
   if(contractType !== 'mb') return;
@@ -20323,6 +20590,8 @@ pwaUpdateNetStatus();
     if(bar) bar.style.width=pct+'%'; if(pl) pl.textContent='تکمیل فرم: '+fnum(pct)+'٪';
   };
   window.cxGo=function(key){
+    var wz=window.__cxWiz;
+    if(wz&&wz.on&&wz.steps){ for(var i=0;i<wz.steps.length;i++){ if(wz.steps[i].key===key){ window.cxStep(i,true); return; } } }
     var el=$id('cxs-'+key); if(!el) return;
     if(el.classList.contains('cx-collapsed')) el.classList.remove('cx-collapsed');
     try{ el.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ el.scrollIntoView(); }
@@ -20340,6 +20609,120 @@ pwaUpdateNetStatus();
     items.push({ic:'🔄',label:'پاک کردن فرم',onclick:'resetContractForm()',danger:true});
     if(typeof openBottomSheet==='function') openBottomSheet('بخش‌ها و ابزارهای قرارداد',items);
   };
+
+  /* ---------- v310: تکمیل مرحله‌ای قرارداد (همان ترتیب فعلی بخش‌های فرم) ---------- */
+  var REQ_KEYS={mb:['propAddress','area','contractDate','deliveryDate'],ej:['propertyDesc','area','contractDate','deliveryDate','startDate','endDate']};
+  function wideNow(){ return window.innerWidth>=1100; }
+  function wizSteps(body,found){
+    var out=[];
+    [].slice.call(body.children).forEach(function(e){
+      if(e.id==='cxNav'||e.id==='cxBar'||e.id==='cxWizBot'||e.classList.contains('f-hint')) return;
+      if(e.id==='cxPvCard' && wideNow()) return;               // در دسکتاپ پیش‌نمایش زنده کنار فرم می‌ماند
+      var isBox=e.id==='inheritancePanelBox';
+      if(isBox && !e.querySelector('.card')) return;           // مرحلهٔ ملک ورثه‌ای فقط وقتی تیکش روشن است
+      if(!(e.classList.contains('card')||isBox)) return;
+      var key=null,label=null;
+      for(var i=0;i<found.length;i++){ if(found[i].card===e||e.contains(found[i].card)){ key=found[i].key; label=found[i].label; break; } }
+      if(!key){ var h=e.querySelector('h3,h4'); key='step'+out.length; label=h?h.textContent.trim():'مرحله'; }
+      e.classList.add('cx-step'); e.setAttribute('data-wizkey',key);
+      out.push({el:e,key:key,label:label});
+    });
+    return out;
+  }
+  window.cxAutoSave=function(){
+    try{
+      if(typeof collectForm!=='function'||typeof contractSelected==='undefined') return false;
+      var type=contractType; if(type!=='mb'&&type!=='ej') return false;
+      var vals=collectForm();
+      var firstOf=function(a){ return (a&&a[0])?[a[0].name,a[0].family].filter(Boolean).join(' '):''; };
+      var g=type==='mb'?['sellers','buyers']:['landlords','tenants'];
+      var named=firstOf(vals[g[0]])||firstOf(vals[g[1]]);
+      var any=!!named||['propAddress','propertyDesc','area','contractTotalToman','monthlyRent','depositAmount'].some(function(k){return String(vals[k]||'').trim()!=='';});
+      if(!any) return false;                                   // فرم کاملاً خالی ذخیره نمی‌شود
+      DB.contracts=DB.contracts||[];
+      var sel=contractSelected[type];
+      var clean=JSON.parse(JSON.stringify(sel,function(k,v){return k==='_draftId'?undefined:v;})); clean._layout=CLAUSE_LAYOUT;
+      var ex=sel._draftId!=null?DB.contracts.find(function(x){return String(x.id)===String(sel._draftId);}):null;
+      var now=new Date().toISOString();
+      if(ex){ ex.fields=JSON.parse(JSON.stringify(vals)); ex.clauses=clean; ex.updated=now; }
+      else{
+        var t=(firstOf(vals[g[0]])+' → '+firstOf(vals[g[1]])).trim();
+        var rec={id:nowId(),recordModelVersion:2,type:type,customerId:vals.customerId||null,propertyId:vals.propertyId||null,dealId:vals.dealId||null,negotiationId:vals.negotiationId||null,
+          title:'پیش‌نویس — '+(named?t:'بدون نام'),fields:JSON.parse(JSON.stringify(vals)),clauses:clean,created:now,updated:now};
+        DB.contracts.push(rec); sel._draftId=rec.id;
+      }
+      saveDB(); try{cxRenderHubs();}catch(e){}
+      return true;
+    }catch(e){ console.error(e); return false; }
+  };
+  window.cxStep=function(i,scroll,noSave){
+    var wz=window.__cxWiz; if(!wz||!wz.steps||!wz.steps.length) return;
+    i=Math.max(0,Math.min(wz.steps.length-1,i));
+    if(!noSave && wz.cur!=null && i>wz.cur){ if(cxAutoSave()) try{toast('💾 اطلاعات به‌صورت خودکار ذخیره شد');}catch(e){} }
+    wz.cur=i; window.__cxWizKey=wz.steps[i].key;
+    wz.steps.forEach(function(s,j){ s.el.classList.toggle('cx-cur',j===i); });
+    var cur=wz.steps[i].el; var cd=cur.classList.contains('card')?cur:cur.querySelector('.card'); if(cd) cd.classList.remove('cx-collapsed');
+    var body=$id('contractBody'); if(body){ var fh=body.querySelector(':scope>.f-hint'); if(fh) fh.style.display=(wz.steps[i].key==='preview')?'':'none'; }
+    cxWizRender();
+    if(scroll){ var nav=$id('cxNav'); if(nav){ try{ nav.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){ nav.scrollIntoView(); } } }
+    if(wz.steps[i].key==='preview'){ try{ if(typeof refreshPreview==='function') refreshPreview(); }catch(e){} }
+  };
+  window.cxStepNext=function(){ var wz=window.__cxWiz; if(wz) cxStep(wz.cur+1,true); };
+  window.cxStepPrev=function(){ var wz=window.__cxWiz; if(wz) cxStep(wz.cur-1,true); };
+  window.cxWizToggle=function(){
+    var wz=window.__cxWiz,body=$id('contractBody'); if(!wz||!body) return;
+    wz.on=!wz.on; body.classList.toggle('cx-wiz',wz.on); cxWizRender();
+    if(!wz.on) wz.steps.forEach(function(s){ s.el.classList.remove('cx-cur'); }); else cxStep(wz.cur||0,false,true);
+  };
+  function reqMissing(key){
+    try{
+      var v=collectForm(), type=contractType, n=0;
+      if(key==='parties'){ (type==='mb'?['sellers','buyers']:['landlords','tenants']).forEach(function(g){ var p=(v[g]||[])[0]||{}; if(!String(p.name||'').trim()||!String(p.family||'').trim()||!String(p.national||'').trim()||!String(p.phone||'').trim()) n++; }); return n; }
+      if(key==='money'){ if(type==='mb'){ if(!Number(String(v.contractTotalToman||'').replace(/\D/g,''))) n++; } return n; }
+      (REQ_KEYS[type]||[]).forEach(function(k){ var el=$id('cf_'+k); if(!el) return; var st=el.closest('.cx-step'); if(st&&st.getAttribute('data-wizkey')===key&&!String(v[k]||'').trim()) n++; });
+      return n;
+    }catch(e){ return 0; }
+  }
+  window.cxWizRender=function(){
+    var wz=window.__cxWiz,nav=$id('cxNav'); if(!wz||!nav) return;
+    var N=wz.steps.length,i=wz.cur||0;
+    var info=nav.querySelector('.cx-stepinfo'); if(info){
+      info.querySelector('.sl').textContent='مرحله '+fnum(i+1)+' از '+fnum(N)+' — '+wz.steps[i].label.replace(/^\S+\s/,'');
+      info.querySelector('.bar i').style.width=Math.round((i+1)*100/N)+'%';
+    }
+    nav.querySelectorAll('.cx-chip').forEach(function(c){ var k=c.getAttribute('data-k'); var idx=-1; for(var j=0;j<N;j++) if(wz.steps[j].key===k) idx=j; c.classList.toggle('cur',wz.on&&idx===i); });
+    document.querySelectorAll('.cx-wn-prev').forEach(function(b){ b.disabled=(i===0); });
+    document.querySelectorAll('.cx-wn-next').forEach(function(b){ var last=(i===N-1); b.disabled=last; b.textContent=last?'آخرین مرحله':'مرحله بعد ‹'; });
+    cxWizMark();
+  };
+  window.cxWizMark=function(){
+    var wz=window.__cxWiz,nav=$id('cxNav'); if(!wz||!nav) return;
+    wz.steps.forEach(function(s){ var c=nav.querySelector('.cx-chip[data-k="'+s.key+'"]'); if(!c) return; var m=reqMissing(s.key); c.classList.toggle('req',m>0); c.title=m>0?'فیلد ضروری تکمیل‌نشده دارد':''; });
+  };
+  function wizInit(body,found,nav){
+    var steps=wizSteps(body,found); if(steps.length<2) return;
+    var prevOn=window.__cxWiz?window.__cxWiz.on:true;
+    var wz=window.__cxWiz={on:prevOn,steps:steps,cur:null};
+    /* برچسب «ضروری» روی فیلدهای الزامی (همان فهرست اعتبارسنجی فعلی؛ فیلد اختیاری خالی مانع ادامه نیست) */
+    (REQ_KEYS[contractType]||[]).forEach(function(k){ var el=$id('cf_'+k); if(!el) return; var f=el.closest('.f-field,div'); var lb=f&&f.querySelector('label'); if(lb&&!lb.querySelector('.cx-reqtag')){ var t=document.createElement('span'); t.className='cx-reqtag'; t.textContent='ضروری'; lb.appendChild(t); } });
+    var gh={parties:'نام، نام‌خانوادگی، کد ملی و تلفن نفر اول هر طرف ضروری است؛ بقیهٔ فیلدها اختیاری‌اند.',money:contractType==='mb'?'مبلغ کل ثمن ضروری است؛ بقیه اختیاری است.':'',main:'فیلدهای دارای برچسب «ضروری» برای چاپ نهایی لازم‌اند؛ فیلدهای اختیاری را می‌توانید خالی بگذارید.'};
+    /* نوار مرحله + دکمه‌ها */
+    var chips=nav.querySelector('.cx-chips'); if(chips){
+      chips.innerHTML=steps.map(function(s,j){ return '<button type="button" class="cx-chip" data-k="'+s.key+'" onclick="cxGo(\''+s.key+'\')"><b class="cx-no">'+fnum(j+1)+'</b>'+s.label.replace(/^\S+\s/,'')+'<small></small></button>'; }).join('');
+    }
+    var info=document.createElement('div'); info.className='cx-stepinfo';
+    info.innerHTML='<div class="cx-prog"><span class="sl"></span><span class="bar"><i></i></span></div><div class="cx-wiznav"><button type="button" class="cx-wn-prev" onclick="cxStepPrev()">› مرحله قبل</button><button type="button" class="cx-wn-next" onclick="cxStepNext()">مرحله بعد ‹</button><button type="button" class="cx-wn-all" onclick="cxWizToggle()" title="نمایش همهٔ بخش‌ها یکجا / مرحله‌ای">☰ همه بخش‌ها</button></div>';
+    nav.insertBefore(info,nav.firstChild);
+    var bot=document.createElement('div'); bot.id='cxWizBot'; bot.className='cx-wiznav cx-wiznav-bot';
+    bot.innerHTML='<button type="button" class="cx-wn-prev" onclick="cxStepPrev()">› مرحله قبل</button><button type="button" class="cx-wn-next" onclick="cxStepNext()">مرحله بعد ‹</button>';
+    var bar=body.querySelector(':scope>#cxBar'); body.insertBefore(bot,bar||null);
+    steps.forEach(function(s){ var h=gh[s.key]; if(h&&!s.el.querySelector('.cx-stephint')){ var d=document.createElement('div'); d.className='cx-stephint'; d.textContent='ℹ️ '+h; var hd=s.el.querySelector('.card-header')||s.el.firstChild; hd.insertAdjacentElement?hd.insertAdjacentElement('afterend',d):s.el.appendChild(d); } });
+    body.classList.toggle('cx-wiz',wz.on);
+    var start=0; if(window.__cxWizKey){ for(var q=0;q<steps.length;q++) if(steps[q].key===window.__cxWizKey) start=q; }
+    cxStep(start,false,true);
+    if(!wz.on){ steps.forEach(function(s){ s.el.classList.remove('cx-cur'); }); }
+    var rz=null; window.addEventListener('resize',function(){ clearTimeout(rz); rz=setTimeout(function(){ var b=$id('contractBody'); if(b&&b.querySelector('#cxNav')){ var f=window.__cxSecs||[]; var st=wizSteps(b,f); if(window.__cxWiz&&st.length!==window.__cxWiz.steps.length){ window.__cxWiz.steps=st; cxStep(Math.min(window.__cxWiz.cur||0,st.length-1),false,true); } } },300); });
+  }
   function enhance(){
     try{cxRenderHubs();}catch(e){}
     var body=$id('contractBody'); if(!body||body.querySelector('#cxNav')) return;
@@ -20372,7 +20755,8 @@ pwaUpdateNetStatus();
     var bar=document.createElement('div'); bar.id='cxBar'; bar.className='cx-bar';
     bar.innerHTML='<button type="button" class="cx-b-save" onclick="saveDraft()">💾 ذخیره</button><button type="button" class="cx-b-prev" onclick="cxPreview()">👁 پیش‌نمایش</button><button type="button" class="cx-b-print" onclick="printContract()">🖨 چاپ</button><button type="button" class="cx-b-more" aria-label="بخش‌ها و ابزارها" onclick="cxMenu()">☰ منو</button>';
     body.appendChild(bar);
-    var tm=null; var upd=function(){ clearTimeout(tm); tm=setTimeout(cxProgress,250); };
+    try{ wizInit(body,found,nav); }catch(e){ console.error(e); }
+    var tm=null; var upd=function(){ clearTimeout(tm); tm=setTimeout(function(){ cxProgress(); try{cxWizMark();}catch(e){} },250); };
     body.addEventListener('input',upd); body.addEventListener('change',upd);
     setTimeout(cxProgress,300); setTimeout(cxProgress,1200);
   }
