@@ -3683,6 +3683,29 @@ html[data-theme="dark"] details.cl-sec>summary{color:#e7edf5}
 #printArea .of-rep-sign .p-sign .sig{min-height:11mm!important;padding-top:1mm!important;font-size:9.5px!important;line-height:1.5}
 #printArea .of-rep-sign .p-sign .sig small{font-size:7.5px!important;line-height:1.4}
 </style>
+<style id="pf314">
+/* اقدامات سریع: شبکهٔ همیشه‌پیدا (بدون اسکرول افقی) */
+#dashboard .quick-actions-row .qar-scroll{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:visible!important;padding:2px 0 0!important;scroll-snap-type:none}
+#dashboard .quick-actions-row .qar-btn{min-width:0!important;width:100%;height:64px;padding:6px 4px!important;gap:5px;justify-content:center;white-space:normal!important;text-align:center;line-height:1.3;font-size:11.5px;font-weight:800;border-radius:14px}
+#dashboard .quick-actions-row .qar-btn .qar-ic{font-size:22px;line-height:1}
+@media (min-width:600px) and (max-width:1099px){#dashboard .quick-actions-row .qar-scroll{grid-template-columns:repeat(5,minmax(0,1fr))}}
+html.dsk #dashboard .quick-actions-row .qar-scroll{grid-template-columns:repeat(9,minmax(0,1fr))!important}
+html.dsk #dashboard .quick-actions-row .qar-btn{height:58px}
+</style>
+<style id="pf313">
+#todayQueueList .empty.tq-none{padding:10px 8px;font-size:13px}
+#todayQueueList .empty.tq-none .emo{display:inline;font-size:16px;margin-inline-end:6px}
+</style>
+<style id="pf312">
+#contracts #cxHub .cx-new{max-width:none;margin-bottom:10px}
+#contracts #cxHub .cx-big{padding:10px 14px;border-radius:14px}
+#contracts #cxHub .cx-big .ic{font-size:22px}
+#contracts #cxHub .cx-big b{font-size:13.5px}
+#contracts #cxHub .cx-big b,#contracts #cxHub .cx-big small{color:#fff!important}
+#contracts #cxHub .cx-big small{opacity:.92}
+#contracts #cxHub .cx-big b::before{content:"＋ ";font-weight:900}
+@media (min-width:1100px){#contracts #cxHub .cx-new{max-width:620px}}
+</style>
 <style id="pf310">
 /* v310: تکمیل مرحله‌ای قرارداد */
 #contractBody.cx-wiz>.cx-step:not(.cx-cur){display:none!important}
@@ -3790,7 +3813,6 @@ html[data-theme="dark"] .cx-stephint{background:#1b2735;color:#c9d6e3}
 <div class="quick-actions-row">
         <div class="qar-label"><b>اقدامات سریع</b><span>با یک لمس، کارتو شروع کن</span></div>
         <div class="qar-scroll">
-          <button class="qar-btn qar-gold" onclick="cxNew('mb')"><span class="qar-ic">📄</span>قرارداد جدید</button>
           <button class="qar-btn" onclick="openPropertyForm(null)"><span class="qar-ic">🏠</span>فایل جدید</button>
           <button class="qar-btn" onclick="openLeadForm(null,'quick')"><span class="qar-ic">👤</span>مشتری جدید</button>
           <button class="qar-btn" onclick="switchTab('matching')"><span class="qar-ic">🎯</span>مچینگ</button>
@@ -4155,7 +4177,7 @@ html[data-theme="dark"] .cx-stephint{background:#1b2735;color:#c9d6e3}
           <div class="osx-h">تنظیم و ثبت قرارداد</div>
           <div class="osx-grid"><div class="osx-card"><div class="osx-ic">📝</div><div class="osx-nm">سامانه خودنویس</div><div class="osx-ds">دسترسی به سامانه تنظیم و ثبت قراردادهای ملکی.</div><a class="osx-go" href="https://khodnevis.mrud.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div><div class="osx-card"><div class="osx-ic">🧾</div><div class="osx-nm">سامانه کاتب</div><div class="osx-ds">دسترسی به خدمات ثبتی و فرایندهای مرتبط با معاملات املاک.</div><a class="osx-go" href="https://kateb.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div></div>
           <div class="osx-h">استعلام و بررسی اسناد</div>
-          <div class="osx-grid"><div class="osx-card"><div class="osx-ic">🔎</div><div class="osx-nm">ثبت من</div><div class="osx-ds">دسترسی به خدمات الکترونیک سازمان ثبت اسناد و املاک کشور، از جمله خدمات تصدیق اصالت اسناد و پیگیری درخواست‌های استعلام در صورت ارائه این خدمات.</div><a class="osx-go" href="https://my.ssaa.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div><div class="osx-card"><div class="osx-ic">🏛</div><div class="osx-nm">سازمان ثبت اسناد و املاک کشور</div><div class="osx-ds">دسترسی به درگاه رسمی سازمان و خدمات ثبتی.</div><a class="osx-go" href="https://ssaa.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div></div>
+          <div class="osx-grid"><div class="osx-card"><div class="osx-ic">🔎</div><div class="osx-nm">ثبت من</div><div class="osx-ds">دسترسی به خدمات الکترونیک سازمان ثبت اسناد و املاک کشور، از جمله خدمات تصدیق اصالت اسناد و پیگیری درخواست‌های استعلام در صورت ارائه این خدمات.</div><a class="osx-go" href="https://my.ssaa.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div><div class="osx-card"><div class="osx-ic">🏛</div><div class="osx-nm">سازمان ثبت اسناد و املاک کشور</div><div class="osx-ds">دسترسی به درگاه رسمی سازمان و خدمات ثبتی.</div><a class="osx-go" href="https://ssaa.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div><div class="osx-card"><div class="osx-ic">📮</div><div class="osx-nm">یافتن کد پستی</div><div class="osx-ds">جستجوی کد پستی نشانی ملک در سامانهٔ رسمی پست؛ برای تکمیل کد پستی در قرارداد.</div><a class="osx-go" href="https://gnaf.post.ir/portal/#/postcodeFinder" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div></div>
           <div class="osx-h">خدمات ملکی و اطلاعات سکونتی</div>
           <div class="osx-grid"><div class="osx-card"><div class="osx-ic">🏘</div><div class="osx-nm">سامانه ملی املاک و اسکان</div><div class="osx-ds">دسترسی به خدمات ملکی و اطلاعات سکونتی، از جمله پیگیری کد رهگیری و اطلاعات مرتبط با معاملات و اجاره.</div><a class="osx-go" href="https://amlak.mrud.ir" target="_blank" rel="noopener noreferrer">ورود به سامانه</a></div></div>
           <div class="osx-h">راهنمای بررسی مدارک ملکی</div>
@@ -4574,10 +4596,14 @@ if(!window.CanvasRenderingContext2D || typeof CanvasRenderingContext2D.prototype
 const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
-const APP_VERSION = 'v310 — ۱۴۰۵/۰۹/۱۷ ساعت ۱۱:۰۰';
+const APP_VERSION = 'v314 — ۱۴۰۵/۰۹/۱۷ ساعت ۱۳:۵۵';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v314', date:'۱۴۰۵/۰۹/۱۷ — ۱۳:۵۵', items:['صفحهٔ خانه: «اقدامات سریع» به‌صورت شبکهٔ کاشی‌مانند همیشه جلوی چشم است (موبایل ۳ ستون، تبلت ۵ ستون، لپ‌تاپ یک ردیف)؛ دیگر لازم نیست به کنار اسکرول کنید.'] },
+  { v:'v313', date:'۱۴۰۵/۰۹/۱۷ — ۱۳:۴۰', items:['صفحهٔ خانه: حذف موارد تکراری — دکمهٔ «قرارداد جدید» از اقدامات سریع برداشته شد (کارت‌های «مبایعه‌نامه جدید» و «اجاره‌نامه جدید» می‌مانند)، کارت «مچینگ امروز» از دستیار هوشمند حذف شد (مچینگ در اقدامات سریع و منو هست)، «کارهای امروز» در حالت خالی فشرده شد و لینک پشتیبان‌گیری تکراری از «سه قدم برای شروع» برداشته شد.'] },
+  { v:'v312', date:'۱۴۰۵/۰۹/۱۷ — ۱۳:۱۵', items:['قراردادها: دکمه‌های واضح «＋ مبایعه‌نامه جدید» و «＋ اجاره‌نامه جدید» بالای صفحهٔ قراردادها اضافه شد؛ با یک لمس وارد فرم همان نوع می‌شوید. فهرست قراردادها و ذخیره/ویرایش/چاپ تغییری نکرد.','سامانه‌های رسمی: گزینهٔ «یافتن کد پستی» (در تب جدید) به بخش استعلام و بررسی اسناد اضافه شد.','امضاها: بررسی و آزمون مبایعه‌نامه و اجاره‌نامه (طرفین، شاهدان، مشاور و مهر) در پیش‌نمایش و چاپ؛ متن بندها تغییری نکرده.'] },
+  { v:'v311', date:'۱۴۰۵/۰۹/۱۷ — ۱۲:۳۰', items:['چاپ و PDF قرارداد: صفحه‌ها را خود برنامه می‌چیند (همان صفحه‌بندی پیش‌نمایش) و شمارهٔ صفحه («۳ از ۹») و بلوک امضا روی هر صفحه نوشته می‌شود؛ پس شمارهٔ صفحه در همهٔ مرورگرها و گوشی‌ها (از جمله مرورگرهای بدون پشتیبانی از شمارهٔ صفحهٔ خودکار) چاپ می‌شود و چاپ دقیقاً هم‌شکل پیش‌نمایش است. اگر امضاکنندگان خیلی زیاد باشند، مثل قبل امضا فقط در انتها چاپ می‌شود.']},
   { v:'v310', date:'۱۴۰۵/۰۹/۱۷ — ۱۱:۰۰', items:['تکمیل مرحله‌ای قرارداد: هر بخش فرم (اطلاعات اصلی، طرفین، [ملک ورثه‌ای در صورت فعال‌بودن]، شاهدان، ملک، ثمن/رهن و پرداخت، سایر موارد، بندها، پیش‌نمایش) یک مرحله است، دقیقاً با همان ترتیب قبلی. نوار پیشرفت با شمارهٔ مرحله، دکمه‌های «مرحله قبل/بعد»، رفت‌وبرگشت آزاد از روی شماره‌ها و گزینهٔ «همه بخش‌ها» برای دیدن یکجای فرم اضافه شد.','فیلدهای ضروری با برچسب «ضروری» و نقطهٔ قرمز روی مرحلهٔ ناقص مشخص شدند؛ فیلد اختیاری خالی هیچ‌جا مانع ادامه نیست. با رفتن به مرحلهٔ بعد، اطلاعات به‌صورت خودکار در همان پیش‌نویس قرارداد ذخیره می‌شود تا بعداً از «بارگذاری قرارداد ذخیره‌شده» ادامه دهید.','پیش‌نمایش قرارداد حالا مثل چاپ صفحه‌به‌صفحه است و بلوک امضاها (طرفین، شاهدان، مشاور، کارشناس) در پایین هر صفحه تکرار می‌شود.']},
   { v:'v309', date:'۱۴۰۵/۰۹/۱۷ — ۰۰:۳۰', items:['بندهای قرارداد: هر گروه (اصلی، ملک ورثه‌ای، تکمیلی و اختیاری، افزودهٔ شما) به‌صورت کشویی درآمد؛ بندهای اصلی باز و گروه تکمیلی بسته است و تعداد بندهای فعال کنار عنوان هر گروه دیده می‌شود. حالت باز/بسته هنگام کار حفظ می‌شود.','جست‌وجوی جدید در همهٔ بندها؛ گروه‌های بسته‌ای که نتیجه دارند خودکار باز می‌شوند و با پاک‌کردن جست‌وجو به حالت قبل برمی‌گردند.','چاپ قرارداد: بلوک امضاها (طرفین، شاهدان، مشاور، کارشناس حقوقی) در پایین هر صفحه تکرار می‌شود و فضای آن در هر صفحه رزرو می‌شود؛ فاصله‌ها فشرده‌تر شد. اگر امضاکنندگان خیلی زیاد باشند، امضاها مثل قبل فقط در انتها چاپ می‌شوند.']},
   { v:'v308', date:'۱۴۰۵/۰۹/۱۶ — ۲۲:۴۵', items:['مبایعه‌نامه: بخش «بندهای ملک ورثه‌ای» فقط وقتی تیک ملک ورثه‌ای روشن است نمایش داده می‌شود؛ با خاموش‌کردن تیک، کل بخش از فرم، پیش‌نمایش و چاپ حذف می‌شود ولی اطلاعات وراث، متن‌ها و تیک‌های قبلی نگه داشته می‌شوند و با روشن‌کردن دوباره برمی‌گردند.','ترتیب بندها: اصلی ← ملک ورثه‌ای (در صورت فعال‌بودن) ← تکمیلی و اختیاری ← بندهای اختصاصی کاربر، در فرم و پیش‌نمایش و چاپ یکسان است. ترتیب مواد رسمی تغییر نکرد.','ویرایش متن بند و «بازگشت به متن پیش‌فرض»: دیگر صفحهٔ قرارداد از نو ساخته نمی‌شود؛ فقط کارت همان بند به‌روز می‌شود و اطلاعات فرم، تیک‌ها، اسکرول و جست‌وجو حفظ می‌ماند.']},
@@ -6991,10 +7017,11 @@ function renderTodayQueue(overdueFollow, todayFollow, upcomingChecks, leads){
   items.sort((a,b) => tierRank[a.tier] - tierRank[b.tier]);
   const urgentN = items.filter(x=>x.tier==='urgent').length, importantN = items.filter(x=>x.tier==='important').length;
   window.__tqCount = items.length;
-  chip.textContent = items.length ? `${faNum(urgentN)} فوری | ${faNum(importantN)} مهم | ${faNum(items.length)} مورد` : '✅ خالی';
+  chip.textContent = items.length ? `${faNum(urgentN)} فوری | ${faNum(importantN)} مهم | ${faNum(items.length)} مورد` : '';
+  chip.style.display = items.length ? '' : 'none';
   const tierMeta = { urgent:{cls:'overdue', badge:'🔴 فوری'}, important:{cls:'today', badge:'🟠 مهم'}, normal:{cls:'', badge:'🟡 عادی'} };
   box.innerHTML = !items.length
-    ? '<div class="empty"><span class="emo">✅</span>برای امروز کار باز و عقب‌افتاده‌ای ندارید — عالیه!</div>'
+    ? '<div class="empty tq-none"><span class="emo">✅</span>برای امروز کار باز و عقب‌افتاده‌ای ندارید — عالیه!</div>'
     : items.map(x => `
     <div class="followup-item tq261 t-${x.tier}">
       <span class="tq-badge">${tierMeta[x.tier].badge}</span>
@@ -7024,7 +7051,6 @@ function renderAIInsightBanner(leads, deals, checks){
     <div class="ai-insight-banner">
       <div class="ai-insight-head">
         <div class="ai-insight-title"><span class="aib-ic">🧠</span> دستیار هوشمند امروز</div>
-        <div class="ai-insight-match" onclick="switchTab('matching')"><b>${fa(readyMatchLeads.length)}</b><span>🎯 مچینگ امروز</span></div>
       </div>
       <div class="ai-insight-list">
         ${items.length ? items.map(i => `<div class="ai-insight-item" onclick="${i.nav}" style="cursor:pointer"><span>${i.ic}</span><span>${i.html}</span></div>`).join('') : '<div class="ai-insight-empty">👌 امروز کار فوری معلقی نیست</div>'}
@@ -7292,7 +7318,6 @@ function renderDashOnboard(){
     <div class="ob-t"><b>${it[1]}</b><small>${it[2]}</small></div>${o.steps[i] ? '<span class="ob-ok">انجام شد</span>' : `<button class="btn btn-sm btn-gold" onclick="${it[3]}">${it[4]}</button>`}</div>`).join('');
   const extra = [];
   if(!demoCount() && !o.rp && !o.rl) extra.push(`<div>🎓 می‌خواهید اول بدون ریسک امتحان کنید؟ <a href="#" onclick="demoCreate();return false">داده نمونه بساز</a> — با یک کلیک پاک می‌شود.</div>`);
-  extra.push(`<div>💾 اطلاعات روی همین دستگاه ذخیره می‌شود. <a href="#" onclick="quickBackup();return false">پشتیبان‌گیری همین حالا</a></div>`);
   extra.push(`<div>📞 پشتیبانی: <a href="tel:${SUPPORT_PHONE}">${SUPPORT_NAME} — ${SUPPORT_PHONE_FA}</a></div>`);
   box.innerHTML = `<div class="ob-card"><div class="ob-top"><div class="ob-h">🚀 سه قدم برای شروع <span class="ob-c">${faNum(nDone)} از ۳</span></div>
     <button class="ob-x" onclick="onboardClose()" title="پنهان کردن">✕ پنهان</button></div>
@@ -13775,12 +13800,13 @@ function pvPaperControlsHtml(){
     + `<span class="pv-cust" style="${cs}">عرض <input class="pv-cw" type="number" min="100" max="600" value="${cur.w}" style="width:62px;padding:2px 4px;font-size:12px"> × ارتفاع <input class="pv-ch" type="number" min="140" max="900" value="${cur.h}" style="width:62px;padding:2px 4px;font-size:12px"> میلی‌متر <button type="button" class="pv-apply" style="padding:2px 10px;border:1px solid #999;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;font-size:12px">اعمال</button></span>`;
 }
 // v310: پیش‌نمایش هم‌شکل با چاپ — بلوک امضا در پایین هر صفحه؛ صفحه‌بندی با اندازه‌گیری ردیف‌ها (جدول‌ها مثل چاپ با سرتیتر تکرارشونده ادامه می‌یابند)
-function pvPaginateRepeat(d, area, type){
+function pvPaginateRepeat(d, area, type, post){
   window.__printRepeatSign = true; let html = '';
   try{ html = buildContractPrintHTML(type); }finally{ window.__printRepeatSign = false; }
   area.innerHTML = html;
   const w0 = d.createTreeWalker(area, NodeFilter.SHOW_TEXT); const nds = []; let n0; while(n0 = w0.nextNode()) nds.push(n0);
   nds.forEach(x => { x.nodeValue = toFaDigits(x.nodeValue); });
+  if(typeof post === 'function'){ try{ post(area); }catch(e){} }
   const rep = area.querySelector('table.of-rep'); if(!rep) return false;
   const signSrc = rep.querySelector('.of-rep-sign'), pg = rep.querySelector('.of-page'); if(!signSrc || !pg) return false;
   const probe = d.createElement('div'); probe.className = 'pv-sheet'; area.textContent = ''; area.appendChild(probe);
@@ -13926,6 +13952,30 @@ function contractFileTitle(type){
     return bits.join(' - ').replace(/[\\/:*?"<>|]/g,' ').replace(/\s+/g,' ').trim();
   }catch(e){ return ''; }
 }
+// v311: چاپ با صفحه‌هایی که خود برنامه می‌چیند؛ شمارهٔ صفحه و امضای هر صفحه متن عادی است و به قابلیت‌های جدید مرورگر (کادر حاشیهٔ @page) وابسته نیست
+function buildPrintSheets(type){
+  let frame = null, out = null;
+  try{
+    const pp = printUserPaper(), mm = v => v * 96 / 25.4, W = Math.round(mm(pp.w));
+    frame = document.createElement('iframe'); frame.setAttribute('aria-hidden','true');
+    frame.style.cssText = 'position:fixed;left:-99999px;top:0;width:' + W + 'px;height:' + Math.round(mm(pp.h)) + 'px;border:0;visibility:hidden';
+    document.body.appendChild(frame);
+    const d = frame.contentDocument; d.open(); d.write('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style id="pvcss"></style></head><body><div id="printArea"></div></body></html>'); d.close();
+    d.getElementById('pvcss').textContent = printFlatCss() + pvExtraCss();
+    const area = d.getElementById('printArea');
+    if(pvPaginateRepeat(d, area, type, localizePrintNumbers)) out = area.innerHTML;
+  }catch(e){ console.error(e); out = null; }
+  finally{ if(frame && frame.parentNode) frame.parentNode.removeChild(frame); }
+  return out;
+}
+function printSheetsCss(pp){
+  const side = printSideMm(pp.w);
+  return '@page{size:' + pp.w + 'mm ' + pp.h + 'mm;margin:0}'
+    + 'html,body{margin:0!important;padding:0!important;background:#fff!important}body>*:not(#printArea){display:none!important}#printArea{margin:0!important;padding:0!important;width:' + pp.w + 'mm!important}'
+    + '#printArea .pv-sheet{width:' + pp.w + 'mm;height:' + (pp.h - 0.8) + 'mm;box-sizing:border-box;padding:8mm ' + side + 'mm 14mm;margin:0;position:relative;overflow:hidden;break-after:page;page-break-after:always;background:#fff;direction:rtl}'
+    + '#printArea .pv-sheet:last-child{break-after:auto;page-break-after:auto}'
+    + '#printArea .pv-pageno{position:absolute;left:' + side + 'mm;bottom:5mm;font:11px Tahoma,Arial,sans-serif;color:#444;direction:rtl}';
+}
 // ارتفاع بلوک امضا (px) در عرض واقعی صفحهٔ چاپ؛ برای تصمیم دربارهٔ تکرار آن در هر صفحه
 function measureSignFooter(html){
   let frame = null, h = 0;
@@ -13944,22 +13994,20 @@ function measureSignFooter(html){
 }
 async function startPrintJob(mode){
   const paper0 = printUserPaper(); setActivePaper(paper0);
-  window.__printRepeatSign = true;
-  let officialPrintHTML = '';
-  try{ officialPrintHTML = buildContractPrintHTML(contractType); }finally{ window.__printRepeatSign = false; }
-  // اگر امضاکنندگان آن‌قدر زیاد باشند که بلوک امضا بیش از ~یک‌چهارم برگ شود (مرورگر فوتر بلندتر را قابل‌اعتماد تکرار نمی‌کند)، امضاها فقط در انتها چاپ می‌شوند (رفتار قبلی)
-  const _sh = measureSignFooter(officialPrintHTML);
-  if(_sh > PRINT_AVAIL_PX * 0.245){
+  let officialPrintHTML = '', _sheets = null;
+  if(contractType === 'mb' || contractType === 'ej'){ _sheets = buildPrintSheets(contractType); }
+  if(_sheets){ officialPrintHTML = _sheets; }
+  else{
     officialPrintHTML = buildContractPrintHTML(contractType);
-    toast('تعداد امضاکنندگان زیاد است؛ برای حفظ فضای متن، امضاها فقط در انتهای قرارداد چاپ شد', true);
+    if(contractType === 'mb' || contractType === 'ej') toast('تعداد امضاکنندگان زیاد است؛ برای حفظ فضای متن، امضاها فقط در انتهای قرارداد چاپ شد', true);
   }
   if(!assertContractOutputSafe(officialPrintHTML, 'چاپ')) return;
   const paper = printUserPaper();
   setActivePaper(paper);
   let dyn = document.getElementById('dynPageStyle');
   if(!dyn){ dyn = document.createElement('style'); dyn.id = 'dynPageStyle'; document.head.appendChild(dyn); }
-  dyn.textContent = '@media print{' + printPageRuleCss(paper) + '}';
-  fillPrintArea(officialPrintHTML);
+  dyn.textContent = '@media print{' + (_sheets ? printSheetsCss(paper) : printPageRuleCss(paper)) + '}';
+  if(_sheets){ const _pa = $('printArea'); if(_pa) _pa.innerHTML = officialPrintHTML; } else fillPrintArea(officialPrintHTML);
   closeModal();
   const _oldTitle = document.title; const _ft = contractFileTitle(contractType); if(_ft) document.title = _ft;
   const cleanup = () => { document.title = _oldTitle; clearPrintArea(); const d2 = document.getElementById('dynPageStyle'); if(d2) d2.remove(); setActivePaper({ key:'A4', w:210, h:297 }); window.removeEventListener('afterprint', cleanup); };
@@ -20560,7 +20608,7 @@ pwaUpdateNetStatus();
     setTimeout(function(){ try{ if(typeof loadDraft==='function') loadDraft(); }catch(e){} },80);
   };
   window.cxRenderHubs=function(){
-    try{ var a=$id('cxHub'); if(a) a.innerHTML=hubHTML(false); }catch(e){}
+    try{ var a=$id('cxHub'); if(a) a.innerHTML=hubHTML(true); }catch(e){}
     try{ var b=$id('cxHubDash'); if(b) b.innerHTML=hubHTML(true); }catch(e){}
   };
 
