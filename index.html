@@ -4754,13 +4754,11 @@ if(!window.CanvasRenderingContext2D || typeof CanvasRenderingContext2D.prototype
 const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
-const APP_VERSION = 'v337 — ۱۴۰۵/۰۹/۲۲ ساعت ۱۹:۱۵';
+try{ document.fonts.load('400 12px BNzC').catch(()=>{}); document.fonts.load('700 12px BNzC').catch(()=>{}); }catch(e){}   // v338: فونت چاپ از ابتدا بارگذاری شود
+const APP_VERSION = 'v339 — ۱۴۰۵/۰۹/۲۲ ساعت ۲۰:۱۵';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
-  { v:'v337', date:'۱۴۰۵/۰۹/۲۲ — ۱۹:۱۵', items:[
-    'مشکل چاپ وقتی فروشنده یا خریدار بیش از یک نفر است برطرف شد: دیگر انتهای صفحه و بلوک امضا بریده نمی‌شود.'
-  ]},
   { v:'v336', date:'۱۴۰۵/۰۹/۲۲ — ۱۵:۵۲', items:[
     'در جدول «مشخصات طرفین» چاپ و پیش‌نمایش، جای «تلفن» و «قدرالسهم» عوض شد: تلفن به جای قبلی قدرالسهم آمد و «قدرالسهم» حالا آخرین ردیف جدول است، تمام‌عرض با زمینهٔ خاکستری و کادر پررنگ.',
     'امضاها در همهٔ صفحات چاپ می‌آیند: وقتی امضاکنندگان زیاد بودند (مثلاً دو فروشنده + دو خریدار + شاهدها) قبلاً امضا فقط در آخرین صفحه چاپ می‌شد؛ حالا بلوک امضا فشرده (۴ ستون) می‌شود و در پایین هر صفحه می‌ماند. فقط اگر تعداد امضاکنندگان فوق‌العاده زیاد باشد، امضا فقط در انتها می‌آید و پیام آن نمایش داده می‌شود.'
@@ -13336,6 +13334,7 @@ function printFlatCss(){
   let css = '';
   const take = rules => { for(const r of rules){
     if(r.type === CSSRule.STYLE_RULE) css += r.cssText + '\n';
+    else if(r.type === CSSRule.FONT_FACE_RULE) css += r.cssText + '\n';   // v338: تعریف فونت‌ها (با size-adjust) هم همراه شود؛ وگرنه اندازه‌گیری صفحه‌بندی با چاپ واقعی فرق می‌کرد
     else if(r.type === CSSRule.MEDIA_RULE && /print/.test(r.media.mediaText)){ for(const rr of r.cssRules){ if(rr.type !== CSSRule.PAGE_RULE) css += rr.cssText + '\n'; } }
   } };
   for(const ss of document.styleSheets){ try{ take(ss.cssRules); }catch(e){} }
@@ -13621,7 +13620,7 @@ function contractFileTitle(type){
   }catch(e){ return ''; }
 }
 // v311: چاپ با صفحه‌هایی که خود برنامه می‌چیند؛ شمارهٔ صفحه و امضای هر صفحه متن عادی است و به قابلیت‌های جدید مرورگر (کادر حاشیهٔ @page) وابسته نیست
-function buildPrintSheets(type){
+async function buildPrintSheets(type){
   let frame = null, out = null;
   try{
     const pp = printUserPaper(), mm = v => v * 96 / 25.4, W = Math.round(mm(pp.w));
@@ -13631,6 +13630,12 @@ function buildPrintSheets(type){
     const d = frame.contentDocument; d.open(); d.write('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style id="pvcss"></style></head><body><div id="printArea"></div></body></html>'); d.close();
     d.getElementById('pvcss').textContent = printFlatCss() + pvExtraCss() + printSheetsCss(pp);   // v337: با همان قالب برگ چاپی، تا سرریز واقعی اندازه‌گیری شود
     const area = d.getElementById('printArea');
+    // v338: فونت‌های محلی (مثل بی‌نازنین) دیر بارگذاری می‌شوند؛ قبل از اندازه‌گیری صبر می‌کنیم تا ارتفاع‌ها با چاپ واقعی یکی باشد
+    try{
+      area.innerHTML = '<span style="font-family:BNzC">آ</span><b style="font-family:BNzC">آ</b>';
+      await Promise.race([Promise.all([d.fonts.load('400 12px BNzC').catch(()=>{}), d.fonts.load('700 12px BNzC').catch(()=>{})]).then(() => d.fonts.ready), new Promise(r => setTimeout(r, 1500))]);
+      await new Promise(r => setTimeout(r, 80));
+    }catch(e){}
     // v337: بعد از چیدن، سرریز هر برگ اندازه‌گیری می‌شود؛ اگر محتوا از لبهٔ برگ بیرون می‌زد با حاشیهٔ اطمینان بزرگ‌تر دوباره چیده می‌شود
     for(const ex of [0, 0.03, 0.06, 0.1, 0.15, 0.22]){
       window.__pvExtra = ex;
@@ -13671,7 +13676,7 @@ function measureSignFooter(html){
 async function startPrintJob(mode){
   const paper0 = printUserPaper(); setActivePaper(paper0);
   let officialPrintHTML = '', _sheets = null;
-  if(contractType === 'mb' || contractType === 'ej'){ _sheets = buildPrintSheets(contractType); }
+  if(contractType === 'mb' || contractType === 'ej'){ _sheets = await buildPrintSheets(contractType); }
   if(_sheets){ officialPrintHTML = _sheets; }
   else{
     officialPrintHTML = buildContractPrintHTML(contractType);
