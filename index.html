@@ -4754,10 +4754,13 @@ if(!window.CanvasRenderingContext2D || typeof CanvasRenderingContext2D.prototype
 const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
-const APP_VERSION = 'v336 — ۱۴۰۵/۰۹/۲۲ ساعت ۱۵:۵۲';
+const APP_VERSION = 'v337 — ۱۴۰۵/۰۹/۲۲ ساعت ۱۹:۱۵';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v337', date:'۱۴۰۵/۰۹/۲۲ — ۱۹:۱۵', items:[
+    'مشکل چاپ وقتی فروشنده یا خریدار بیش از یک نفر است برطرف شد: دیگر انتهای صفحه و بلوک امضا بریده نمی‌شود.'
+  ]},
   { v:'v336', date:'۱۴۰۵/۰۹/۲۲ — ۱۵:۵۲', items:[
     'در جدول «مشخصات طرفین» چاپ و پیش‌نمایش، جای «تلفن» و «قدرالسهم» عوض شد: تلفن به جای قبلی قدرالسهم آمد و «قدرالسهم» حالا آخرین ردیف جدول است، تمام‌عرض با زمینهٔ خاکستری و کادر پررنگ.',
     'امضاها در همهٔ صفحات چاپ می‌آیند: وقتی امضاکنندگان زیاد بودند (مثلاً دو فروشنده + دو خریدار + شاهدها) قبلاً امضا فقط در آخرین صفحه چاپ می‌شد؛ حالا بلوک امضا فشرده (۴ ستون) می‌شود و در پایین هر صفحه می‌ماند. فقط اگر تعداد امضاکنندگان فوق‌العاده زیاد باشد، امضا فقط در انتها می‌آید و پیام آن نمایش داده می‌شود.'
@@ -13475,7 +13478,7 @@ function pvPaginateRepeat(d, area, type, post){
   const signSrc = rep.querySelector('.of-rep-sign'), pg = rep.querySelector('.of-page'); if(!signSrc || !pg) return false;
   const probe = d.createElement('div'); probe.className = 'pv-sheet'; area.textContent = ''; area.appendChild(probe);
   probe.appendChild(pg);
-  const sgn = signSrc.cloneNode(true); sgn.classList.add('pv-signwrap'); probe.appendChild(sgn);
+  const sgn = d.createElement('div'); sgn.className = signSrc.className; sgn.innerHTML = signSrc.innerHTML; sgn.classList.add('pv-signwrap'); probe.appendChild(sgn);   // v337: به‌جای کلون td (که در چاپ حذف می‌شد) از div استفاده می‌شود تا کلاس‌ها و استایل امضا بماند
   const mh = el => { const cs = d.defaultView.getComputedStyle(el); return el.getBoundingClientRect().height + (parseFloat(cs.marginTop) || 0) + (parseFloat(cs.marginBottom) || 0); };
   let signH = mh(sgn);
   if(signH > PRINT_AVAIL_PX * 0.245){ sgn.classList.add('of-sign-compact'); signH = mh(sgn); }   // v336: امضاکنندگان زیاد ← بلوک امضا فشرده می‌شود (۴ ستون) تا باز هم در هر صفحه بیاید
@@ -13489,7 +13492,7 @@ function pvPaginateRepeat(d, area, type, post){
       [...ch.children].forEach(c => units.push({ t:'sec', host:ch, el:c, h:mh(c), headH:0, keep:c.classList.contains('of-explanation-title') }));
     } else units.push({ t:'el', host:null, el:ch, h:mh(ch), headH:0 });
   });
-  const cap = PRINT_AVAIL_PX - 24 - signH - 6;
+  const cap = PRINT_AVAIL_PX - 24 - signH - 6 - PRINT_AVAIL_PX * (window.__pvExtra == null ? 0.02 : window.__pvExtra);   // v337: حاشیهٔ اطمینان؛ بلوک امضای بلند دیگر از لبهٔ کاغذ بیرون نمی‌زند
   const pages = [[]]; let used = 0, lastHost = null;
   for(let i = 0; i < units.length; i++){
     const u = units[i], nx = u.keep && units[i + 1] ? units[i + 1] : null;
@@ -13626,9 +13629,17 @@ function buildPrintSheets(type){
     frame.style.cssText = 'position:fixed;left:-99999px;top:0;width:' + W + 'px;height:' + Math.round(mm(pp.h)) + 'px;border:0;visibility:hidden';
     document.body.appendChild(frame);
     const d = frame.contentDocument; d.open(); d.write('<!doctype html><html dir="rtl"><head><meta charset="utf-8"><style id="pvcss"></style></head><body><div id="printArea"></div></body></html>'); d.close();
-    d.getElementById('pvcss').textContent = printFlatCss() + pvExtraCss();
+    d.getElementById('pvcss').textContent = printFlatCss() + pvExtraCss() + printSheetsCss(pp);   // v337: با همان قالب برگ چاپی، تا سرریز واقعی اندازه‌گیری شود
     const area = d.getElementById('printArea');
-    if(pvPaginateRepeat(d, area, type, localizePrintNumbers)) out = area.innerHTML;
+    // v337: بعد از چیدن، سرریز هر برگ اندازه‌گیری می‌شود؛ اگر محتوا از لبهٔ برگ بیرون می‌زد با حاشیهٔ اطمینان بزرگ‌تر دوباره چیده می‌شود
+    for(const ex of [0, 0.03, 0.06, 0.1, 0.15, 0.22]){
+      window.__pvExtra = ex;
+      if(!pvPaginateRepeat(d, area, type, localizePrintNumbers)){ out = null; break; }
+      out = area.innerHTML;
+      const bad = [...area.querySelectorAll('.pv-sheet')].some(sh => sh.scrollHeight > sh.clientHeight + 1);
+      if(!bad) break;
+    }
+    window.__pvExtra = null;
   }catch(e){ console.error(e); out = null; }
   finally{ if(frame && frame.parentNode) frame.parentNode.removeChild(frame); }
   return out;
