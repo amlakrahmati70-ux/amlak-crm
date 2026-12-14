@@ -711,7 +711,9 @@ tr:last-child td { border-bottom:none; }
 }
 /* پیش‌نمایش صفحه‌به‌صفحهٔ چاپ */
 .contract-preview.pv-print{white-space:normal;padding:0;background:#cfd4da;line-height:normal;font-size:inherit;max-height:78vh;overflow:auto;position:relative}
-.pv-bar{position:sticky;top:0;z-index:5;display:flex;gap:6px;align-items:center;justify-content:center;padding:6px;background:rgba(255,255,255,.96);border-bottom:1px solid #bbb;font-size:12px}
+.pv-bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:6px 6px;align-items:center;justify-content:center;padding:6px;background:rgba(255,255,255,.96);border-bottom:1px solid #bbb;font-size:12px}
+.pv-bar span,.pv-bar select,.pv-bar label{white-space:nowrap}
+.pv-bar select{max-width:150px}
 .pv-bar button{padding:2px 10px;border:1px solid #999;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;font-size:12px}
 .pv-note{font-size:11px;color:#444;text-align:center;padding:5px 8px;background:#eef1f4}
 .pv-holder iframe{display:block}
@@ -782,6 +784,8 @@ tr:last-child td { border-bottom:none; }
   #printArea .p-table thead { display:table-header-group; }
   #printArea .p-table tr { page-break-inside:avoid; }
   #printArea .p-sign { page-break-inside:avoid; }
+  #printArea .p-table tbody tr:last-child { break-after:avoid; page-break-after:avoid; }
+  #printArea .p-table + .p-sign, #printArea .p-table + .p-sub + .p-sign { break-before:avoid; page-break-before:avoid; }
   #printArea .of-tail { break-inside:avoid; page-break-inside:avoid; }
   #printArea .of-tailhead { margin-bottom:0; }
   #printArea .of-tailrow { margin-top:-1px; border-top:0; }
@@ -4755,10 +4759,13 @@ const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
 try{ document.fonts.load('400 12px BNzC').catch(()=>{}); document.fonts.load('700 12px BNzC').catch(()=>{}); }catch(e){}   // v338: فونت چاپ از ابتدا بارگذاری شود
-const APP_VERSION = 'v340 — ۱۴۰۵/۰۹/۲۳ ساعت ۰۰:۳۰';
+const APP_VERSION = 'v343 — ۱۴۰۵/۰۹/۲۳ ساعت ۰۹:۵۰';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v343', date:'۱۴۰۵/۰۹/۲۳ — ۰۹:۵۰', items:[
+    'در پیش‌نمایش قرارداد می‌توانید «فاصلهٔ ردیف‌ها» را روی معمولی، فشرده یا خیلی فشرده بگذارید تا چاپ جمع‌وجورتر شود.'
+  ]},
   { v:'v340', date:'۱۴۰۵/۰۹/۲۳ — ۰۰:۳۰', items:[
     'در پیش‌نمایش قرارداد می‌توانید نوع فونت و اندازهٔ متن چاپ را انتخاب کنید.',
     '«قدرالسهم» هر نفر حالا کشوی انتخاب (۶ تا ۱ دانگ) دارد.'
@@ -13401,23 +13408,29 @@ function setUserPaper(key, w, h){
 }
 // ---------- v340: فونت و اندازهٔ متن قرارداد در چاپ و پیش‌نمایش ----------
 const PRINT_FONTS = {
-  default:{ label:'پیش‌فرض (بی‌نازنین؛ اگر نصب نبود تاهوما)', css:null },
+  default:{ label:'پیش‌فرض (بی‌نازنین)', css:null },
   tahoma:{ label:'تاهوما', css:'Tahoma,"Segoe UI",Arial,sans-serif' },
   vazir:{ label:'وزیرمتن', css:'"Vazirmatn",Tahoma,Arial,sans-serif' },
   arial:{ label:'آریال', css:'Arial,Tahoma,sans-serif' }
 };
+const PRINT_DENSITY = [['normal','معمولی'],['compact','فشرده'],['tight','خیلی فشرده']];
 const PRINT_FONT_SIZES = [[85,'ریز (۸۵٪)'],[92,'کمی ریز (۹۲٪)'],[100,'معمولی (۱۰۰٪)'],[108,'کمی بزرگ (۱۰۸٪)']];
 function printFontPref(){
   const sv = (DB && DB.settings && DB.settings.printFont) || {};
   const fam = PRINT_FONTS[sv.family] ? sv.family : 'default';
   const sz = PRINT_FONT_SIZES.some(x => x[0] === +sv.size) ? +sv.size : 100;
-  return { family:fam, size:sz };
+  const dn = PRINT_DENSITY.some(x => x[0] === sv.dense) ? sv.dense : 'normal';
+  return { family:fam, size:sz, dense:dn };
 }
 function printFontCss(){
   let f; try{ f = printFontPref(); }catch(e){ return ''; }
   let c = '';
   const fam = PRINT_FONTS[f.family].css;
   if(fam) c += '#printArea .of-page,#printArea .of-page *{font-family:' + fam + '!important}\n';
+  if(f.dense !== 'normal'){
+    const pad = f.dense === 'tight' ? '2px 6px' : '5px 7px', lh = f.dense === 'tight' ? '1.3' : '1.45';
+    c += '#printArea .of-page td,#printArea .of-page th{padding:' + pad + '!important;line-height:' + lh + '!important}\n#printArea .of-page tr{height:auto!important}\n';
+  }
   if(f.size !== 100) c += '#printArea .of-page{zoom:' + (f.size / 100) + '}\n';
   return c;
 }
@@ -13428,9 +13441,9 @@ function applyPrintFontStyle(){
     st.textContent = printFontCss();
   }catch(e){}
 }
-function setPrintFont(family, size){
+function setPrintFont(family, size, dense){
   DB.settings = DB.settings || {};
-  DB.settings.printFont = { family: PRINT_FONTS[family] ? family : 'default', size: +size || 100 };
+  DB.settings.printFont = { family: PRINT_FONTS[family] ? family : 'default', size: +size || 100, dense: PRINT_DENSITY.some(x => x[0] === dense) ? dense : 'normal' };
   try{ saveDB(); }catch(e){}
   applyPrintFontStyle();
 }
@@ -13529,7 +13542,8 @@ function pvPaperControlsHtml(){
   const pf = printFontPref();
   const fopts = Object.keys(PRINT_FONTS).map(k => `<option value="${k}" ${pf.family === k ? 'selected' : ''}>${PRINT_FONTS[k].label}</option>`).join('');
   const sopts = PRINT_FONT_SIZES.map(x => `<option value="${x[0]}" ${pf.size === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('');
-  return `<span style="margin-inline-start:8px">فونت:</span><select class="pv-font" style="width:auto;padding:2px 6px;font-size:12px">${fopts}</select><span style="margin-inline-start:6px">اندازه:</span><select class="pv-fsize" style="width:auto;padding:2px 6px;font-size:12px">${sopts}</select>`
+  const dopts = PRINT_DENSITY.map(x => `<option value="${x[0]}" ${pf.dense === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('');
+  return `<span style="margin-inline-start:8px">فونت:</span><select class="pv-font" style="width:auto;padding:2px 6px;font-size:12px">${fopts}</select><span style="margin-inline-start:6px">اندازه:</span><select class="pv-fsize" style="width:auto;padding:2px 6px;font-size:12px">${sopts}</select><span style="margin-inline-start:6px">فاصلهٔ ردیف‌ها:</span><select class="pv-dense" style="width:auto;padding:2px 6px;font-size:12px">${dopts}</select>`
     + `<span style="margin-inline-start:8px">کاغذ:</span><select class="pv-paper" style="width:auto;padding:2px 6px;font-size:12px">${opts}</select>`
     + `<span class="pv-cust" style="${cs}">عرض <input class="pv-cw" type="number" min="100" max="600" value="${cur.w}" style="width:62px;padding:2px 4px;font-size:12px"> × ارتفاع <input class="pv-ch" type="number" min="140" max="900" value="${cur.h}" style="width:62px;padding:2px 4px;font-size:12px"> میلی‌متر <button type="button" class="pv-apply" style="padding:2px 10px;border:1px solid #999;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;font-size:12px">اعمال</button></span>`;
 }
@@ -13611,11 +13625,11 @@ function renderPrintPreview(container, type){
     st = container._pv = { frame, holder, d, bar, scale: null, fit: 1, W, sig };
     const applyPaper = e => {
       const t = e.target;
-      if(t.classList.contains('pv-font') || t.classList.contains('pv-fsize')){
-        setPrintFont(bar.querySelector('.pv-font').value, bar.querySelector('.pv-fsize').value);
+      if(t.classList.contains('pv-font') || t.classList.contains('pv-fsize') || t.classList.contains('pv-dense')){
+        setPrintFont(bar.querySelector('.pv-font').value, bar.querySelector('.pv-fsize').value, bar.querySelector('.pv-dense').value);
         const box0 = $('printPreviewBox'), live0 = $('contractPreview');
         [container, box0, live0].forEach(c => { if(c && c._pv){ try{
-          const b2 = c._pv.bar; if(b2 && c !== container){ const a = b2.querySelector('.pv-font'), z = b2.querySelector('.pv-fsize'); if(a) a.value = bar.querySelector('.pv-font').value; if(z) z.value = bar.querySelector('.pv-fsize').value; }
+          const b2 = c._pv.bar; if(b2 && c !== container){ const a = b2.querySelector('.pv-font'), z = b2.querySelector('.pv-fsize'); if(a) a.value = bar.querySelector('.pv-font').value; if(z) z.value = bar.querySelector('.pv-fsize').value; const dd = b2.querySelector('.pv-dense'); if(dd) dd.value = bar.querySelector('.pv-dense').value; }
           c._pv.d.getElementById('pvcss').textContent = printFlatCss() + pvExtraCss();
           renderPrintPreview(c, c._pvType);
         }catch(er){} } });
