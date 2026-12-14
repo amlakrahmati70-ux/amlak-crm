@@ -4755,10 +4755,14 @@ const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
 try{ document.fonts.load('400 12px BNzC').catch(()=>{}); document.fonts.load('700 12px BNzC').catch(()=>{}); }catch(e){}   // v338: فونت چاپ از ابتدا بارگذاری شود
-const APP_VERSION = 'v339 — ۱۴۰۵/۰۹/۲۲ ساعت ۲۰:۱۵';
+const APP_VERSION = 'v340 — ۱۴۰۵/۰۹/۲۳ ساعت ۰۰:۳۰';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v340', date:'۱۴۰۵/۰۹/۲۳ — ۰۰:۳۰', items:[
+    'در پیش‌نمایش قرارداد می‌توانید نوع فونت و اندازهٔ متن چاپ را انتخاب کنید.',
+    '«قدرالسهم» هر نفر حالا کشوی انتخاب (۶ تا ۱ دانگ) دارد.'
+  ]},
   { v:'v336', date:'۱۴۰۵/۰۹/۲۲ — ۱۵:۵۲', items:[
     'در جدول «مشخصات طرفین» چاپ و پیش‌نمایش، جای «تلفن» و «قدرالسهم» عوض شد: تلفن به جای قبلی قدرالسهم آمد و «قدرالسهم» حالا آخرین ردیف جدول است، تمام‌عرض با زمینهٔ خاکستری و کادر پررنگ.',
     'امضاها در همهٔ صفحات چاپ می‌آیند: وقتی امضاکنندگان زیاد بودند (مثلاً دو فروشنده + دو خریدار + شاهدها) قبلاً امضا فقط در آخرین صفحه چاپ می‌شد؛ حالا بلوک امضا فشرده (۴ ستون) می‌شود و در پایین هر صفحه می‌ماند. فقط اگر تعداد امضاکنندگان فوق‌العاده زیاد باشد، امضا فقط در انتها می‌آید و پیام آن نمایش داده می‌شود.'
@@ -10927,6 +10931,29 @@ function openPartyDatePicker(type, groupKey, idx){
   jdPartyCtx = { type, groupKey, idx };
   openJDatePicker('cf_party_' + type + '_' + groupKey + '_' + idx + '_birth', partyDatePicked);
 }
+// v340: قدرالسهم به‌صورت کشوی انتخاب (۶ تا ۱ دانگ + مقدار دیگر)
+const DONG_OPTIONS = ['۶ دانگ','۵ دانگ','۴ دانگ','۳ دانگ','۲ دانگ','۱ دانگ'];
+function dongSelectHTML(id, val, type, groupKey, idx){
+  const v = String(val || '');
+  const extra = (v && !DONG_OPTIONS.includes(v)) ? `<option value="${esc(v)}" selected>${esc(v)}</option>` : '';
+  return `<select id="${id}" style="font-weight:800" data-prev="${esc(v)}" onchange="partyShareChange('${type}','${groupKey}',${idx},this)">`
+    + `<option value="" ${v ? '' : 'selected'}>— انتخاب (اختیاری) —</option>`
+    + DONG_OPTIONS.map(o => `<option value="${o}" ${v === o ? 'selected' : ''}>${o}</option>`).join('')
+    + extra + `<option value="__other">✏️ مقدار دیگر…</option></select>`;
+}
+async function partyShareChange(type, groupKey, idx, el){
+  let v = el.value;
+  if(v === '__other'){
+    const typed = await crmPrompt('قدرالسهم را بنویسید (مثلاً ۲٫۵ دانگ یا ۵ سهم از ۶):', { placeholder:'مثلاً ۳ دانگ', okText:'ثبت' });
+    const t = (typed == null ? '' : String(typed)).trim();
+    if(!t){ el.value = el.dataset.prev || ''; return; }
+    v = t;
+    if(![...el.options].some(o => o.value === v)){ const o = document.createElement('option'); o.value = v; o.textContent = v; el.insertBefore(o, el.querySelector('option[value="__other"]')); }
+    el.value = v;
+  }
+  el.dataset.prev = v;
+  updatePartyField(type, groupKey, idx, 'share', v);
+}
 function buildPartyGroupHTML(type, groupKey, label, heirMode){
   const arr = contractSelected[type][groupKey] || [];
   let html = `<div class="card" style="margin-bottom:12px"><h3 style="margin-bottom:10px">👤 ${esc(label)}</h3>`;
@@ -10947,7 +10974,7 @@ function buildPartyGroupHTML(type, groupKey, label, heirMode){
           ${k==='proxy'?`<div class="poa-f pf-full" data-poa="${idPfx}" ${!(p._poaOn!==undefined?p._poaOn:PARTY_POA_KEYS.some(k2=>p[k2]))?'style="display:none;grid-column:1/-1"':'style="grid-column:1/-1"'}><div style="font-weight:800;font-size:12.5px;color:var(--navy,#12395a);border-top:1px dashed var(--line);padding-top:8px;margin-top:2px">⚖️ مشخصات وکیل / قائم‌مقام</div></div>`:''}
           <div class="form-field${['address','proxy','poaCity'].includes(k)?' pf-full':''}${PARTY_POA_KEYS.includes(k)?' poa-f':''}" ${PARTY_POA_KEYS.includes(k)?`data-poa="${idPfx}"`:''} ${PARTY_POA_KEYS.includes(k)&&!(p._poaOn!==undefined?p._poaOn:PARTY_POA_KEYS.some(k2=>p[k2]))?'style="display:none"':''}>
             <label>${esc(partyFieldLabel(k, lbl, heirMode ? 'heirs' : groupKey))}</label>
-            <input type="text" ${DIGIT_ONLY_PARTY_FIELDS.includes(k) ? 'inputmode="numeric"' : ''} ${k === 'share' ? 'list="dangList" placeholder="مثلاً ۳ دانگ (اختیاری)"' : ''} id="${idPfx}${k}" value="${esc(p[k] || '')}" oninput="updatePartyField('${type}','${groupKey}',${idx},'${k}',this.value)">
+            <input type="text" ${DIGIT_ONLY_PARTY_FIELDS.includes(k) ? 'inputmode="numeric"' : ''} id="${idPfx}${k}" value="${esc(p[k] || '')}" oninput="updatePartyField('${type}','${groupKey}',${idx},'${k}',this.value)">
             ${k === 'national' ? `<small id="${idPfx}national_err" style="color:#c0392b;display:block;margin-top:2px">${p.national && !isValidNationalId(p.national) ? 'کد ملی واردشده معتبر نیست.' : ''}</small>` : ''}
           </div>`).join('')}
         ${poaCheckHTML(type, groupKey, idx, p, idPfx)}
@@ -10963,7 +10990,7 @@ function buildPartyGroupHTML(type, groupKey, label, heirMode){
         <div class="form-field"><label>وضعیت امضا</label><select onchange="setHeirExtra(${idx},'willSign',this.value)">${['امضا می‌کند','امضا نمی‌کند'].map(o=>`<option ${p.willSign===o?'selected':''}>${o}</option>`).join('')}</select></div>` : ''}
         ${heirMode ? '' : `<div class="form-field pf-full party-share-end" style="grid-column:1/-1;background:#f3f5f8;border:1px solid #e3e9f0;border-radius:10px;padding:8px 10px">
           <label style="font-weight:800">${esc(partyFieldLabel('share', 'قدرالسهم', groupKey))}</label>
-          <input type="text" list="dangList" placeholder="مثلاً ۳ دانگ (اختیاری)" style="font-weight:800" id="${idPfx}share" value="${esc(p.share || '')}" oninput="updatePartyField('${type}','${groupKey}',${idx},'share',this.value)">
+          ${dongSelectHTML(idPfx + 'share', p.share || '', type, groupKey, idx)}
         </div>`}
       </div>
     </div>`;
@@ -13337,7 +13364,7 @@ function printFlatCss(){
     else if(r.type === CSSRule.FONT_FACE_RULE) css += r.cssText + '\n';   // v338: تعریف فونت‌ها (با size-adjust) هم همراه شود؛ وگرنه اندازه‌گیری صفحه‌بندی با چاپ واقعی فرق می‌کرد
     else if(r.type === CSSRule.MEDIA_RULE && /print/.test(r.media.mediaText)){ for(const rr of r.cssRules){ if(rr.type !== CSSRule.PAGE_RULE) css += rr.cssText + '\n'; } }
   } };
-  for(const ss of document.styleSheets){ try{ take(ss.cssRules); }catch(e){} }
+  for(const ss of document.styleSheets){ try{ if(ss.ownerNode && ss.ownerNode.id === 'prFontCss') continue; take(ss.cssRules); }catch(e){} }
   return _printFlatCss = css;
 }
 // ---------- اندازهٔ کاغذ قرارداد (پیش‌فرض A4؛ قابل انتخاب) ----------
@@ -13358,6 +13385,7 @@ function printUserPaper(){
 function printSideMm(w){ return w < 170 ? 7 : 10; }
 let PRINT_PAPER = { key:'A4', w:210, h:297 }, PRINT_AVAIL_PX = 0, PRINT_FIT_PX = 0;
 function setActivePaper(pp){
+  try{ applyPrintFontStyle(); }catch(e){}
   PRINT_PAPER = { key:pp.key, w:pp.w, h:pp.h };
   PRINT_AVAIL_PX = (pp.h - 8 - 14) * 96 / 25.4 - 3;   // ارتفاع قابل‌چاپ یک برگ با حاشیهٔ بالا/پایین 8/14mm
   PRINT_FIT_PX = PRINT_AVAIL_PX * 0.95;               // ظرفیت مؤثر هر برگ؛ چون ردیف‌ها وسط برگ شکسته نمی‌شوند، کمی جا برای جابه‌جایی لازم است
@@ -13370,6 +13398,41 @@ function setUserPaper(key, w, h){
   DB.settings = DB.settings || {};
   DB.settings.printPaper = key === 'custom' ? { key:'custom', w:+w || 210, h:+h || 297 } : { key: PRINT_PAPERS[key] ? key : 'A4' };
   try{ saveDB(); }catch(e){}
+}
+// ---------- v340: فونت و اندازهٔ متن قرارداد در چاپ و پیش‌نمایش ----------
+const PRINT_FONTS = {
+  default:{ label:'پیش‌فرض (بی‌نازنین؛ اگر نصب نبود تاهوما)', css:null },
+  tahoma:{ label:'تاهوما', css:'Tahoma,"Segoe UI",Arial,sans-serif' },
+  vazir:{ label:'وزیرمتن', css:'"Vazirmatn",Tahoma,Arial,sans-serif' },
+  arial:{ label:'آریال', css:'Arial,Tahoma,sans-serif' }
+};
+const PRINT_FONT_SIZES = [[85,'ریز (۸۵٪)'],[92,'کمی ریز (۹۲٪)'],[100,'معمولی (۱۰۰٪)'],[108,'کمی بزرگ (۱۰۸٪)']];
+function printFontPref(){
+  const sv = (DB && DB.settings && DB.settings.printFont) || {};
+  const fam = PRINT_FONTS[sv.family] ? sv.family : 'default';
+  const sz = PRINT_FONT_SIZES.some(x => x[0] === +sv.size) ? +sv.size : 100;
+  return { family:fam, size:sz };
+}
+function printFontCss(){
+  let f; try{ f = printFontPref(); }catch(e){ return ''; }
+  let c = '';
+  const fam = PRINT_FONTS[f.family].css;
+  if(fam) c += '#printArea .of-page,#printArea .of-page *{font-family:' + fam + '!important}\n';
+  if(f.size !== 100) c += '#printArea .of-page{zoom:' + (f.size / 100) + '}\n';
+  return c;
+}
+function applyPrintFontStyle(){
+  try{
+    let st = document.getElementById('prFontCss');
+    if(!st){ st = document.createElement('style'); st.id = 'prFontCss'; document.head.appendChild(st); }
+    st.textContent = printFontCss();
+  }catch(e){}
+}
+function setPrintFont(family, size){
+  DB.settings = DB.settings || {};
+  DB.settings.printFont = { family: PRINT_FONTS[family] ? family : 'default', size: +size || 100 };
+  try{ saveDB(); }catch(e){}
+  applyPrintFontStyle();
 }
 // اگر یک «صفحهٔ قرارداد» کمی (حداکثر حدود یک‌سوم برگ) از برگ‌های کامل بیرون زده باشد، کمی کوچک می‌شود تا برگ آخرش پر شود و امضا در همان برگ بماند
 function fitOnePrintPage(pg){
@@ -13431,7 +13494,8 @@ function fitPrintPagesToA4(){
 }
 // پیش‌نمایش صفحه‌به‌صفحهٔ A4، دقیقاً با همان HTML و استایل چاپ (داخل iframe تا استایل برنامه روی آن اثر نگذارد)
 function pvDims(){ const mm = v => v * 96 / 25.4, side = printSideMm(PRINT_PAPER.w); return { W: Math.round(mm(PRINT_PAPER.w)), H: Math.round(mm(PRINT_PAPER.h)), side }; }
-function pvExtraCss(){
+function pvExtraCss(){ return pvExtraCss0() + printFontCss(); }
+function pvExtraCss0(){
   const d = pvDims();
   return `
 html,body{background:#cfd4da!important;margin:0!important;padding:0!important;height:auto!important;overflow:visible!important;display:block!important;width:${d.W}px!important;visibility:visible!important}
@@ -13462,7 +13526,11 @@ function pvPaperControlsHtml(){
   const cur = printUserPaper();
   const opts = Object.keys(PRINT_PAPERS).map(k => `<option value="${k}" ${cur.key === k ? 'selected' : ''}>${toFaDigits(PRINT_PAPERS[k].label)}</option>`).join('') + `<option value="custom" ${cur.key === 'custom' ? 'selected' : ''}>دلخواه…</option>`;
   const cs = cur.key === 'custom' ? '' : 'display:none';
-  return `<span style="margin-inline-start:8px">کاغذ:</span><select class="pv-paper" style="width:auto;padding:2px 6px;font-size:12px">${opts}</select>`
+  const pf = printFontPref();
+  const fopts = Object.keys(PRINT_FONTS).map(k => `<option value="${k}" ${pf.family === k ? 'selected' : ''}>${PRINT_FONTS[k].label}</option>`).join('');
+  const sopts = PRINT_FONT_SIZES.map(x => `<option value="${x[0]}" ${pf.size === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('');
+  return `<span style="margin-inline-start:8px">فونت:</span><select class="pv-font" style="width:auto;padding:2px 6px;font-size:12px">${fopts}</select><span style="margin-inline-start:6px">اندازه:</span><select class="pv-fsize" style="width:auto;padding:2px 6px;font-size:12px">${sopts}</select>`
+    + `<span style="margin-inline-start:8px">کاغذ:</span><select class="pv-paper" style="width:auto;padding:2px 6px;font-size:12px">${opts}</select>`
     + `<span class="pv-cust" style="${cs}">عرض <input class="pv-cw" type="number" min="100" max="600" value="${cur.w}" style="width:62px;padding:2px 4px;font-size:12px"> × ارتفاع <input class="pv-ch" type="number" min="140" max="900" value="${cur.h}" style="width:62px;padding:2px 4px;font-size:12px"> میلی‌متر <button type="button" class="pv-apply" style="padding:2px 10px;border:1px solid #999;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;font-size:12px">اعمال</button></span>`;
 }
 // v310: پیش‌نمایش هم‌شکل با چاپ — بلوک امضا در پایین هر صفحه؛ صفحه‌بندی با اندازه‌گیری ردیف‌ها (جدول‌ها مثل چاپ با سرتیتر تکرارشونده ادامه می‌یابند)
@@ -13516,7 +13584,7 @@ function pvPaginateRepeat(d, area, type, post){
       (u.t === 'row' ? curBody : curFrag).appendChild(u.el);
     });
     const sw = sgn.cloneNode(true);
-    if(pi < total - 1){ pgd.style.cssText = 'display:flex;flex-direction:column;min-height:' + Math.round(PRINT_AVAIL_PX - 24) + 'px'; sw.style.marginTop = 'auto'; }
+    if(pi < total - 1){ pgd.style.cssText = 'display:flex;flex-direction:column;min-height:' + Math.round((PRINT_AVAIL_PX - 24) / (printFontPref().size / 100)) + 'px'; sw.style.marginTop = 'auto'; }
     pgd.appendChild(sw);
     const tag = d.createElement('div'); tag.className = 'pv-pageno'; tag.textContent = toFaDigits(String(pi + 1)) + ' از ' + toFaDigits(String(total)); sheet.appendChild(tag);
     area.appendChild(sheet);
@@ -13542,7 +13610,18 @@ function renderPrintPreview(container, type){
     d.getElementById('pvcss').textContent = printFlatCss() + pvExtraCss();
     st = container._pv = { frame, holder, d, bar, scale: null, fit: 1, W, sig };
     const applyPaper = e => {
-      const t = e.target; if(!t.classList.contains('pv-paper') && !t.classList.contains('pv-apply')) return;
+      const t = e.target;
+      if(t.classList.contains('pv-font') || t.classList.contains('pv-fsize')){
+        setPrintFont(bar.querySelector('.pv-font').value, bar.querySelector('.pv-fsize').value);
+        const box0 = $('printPreviewBox'), live0 = $('contractPreview');
+        [container, box0, live0].forEach(c => { if(c && c._pv){ try{
+          const b2 = c._pv.bar; if(b2 && c !== container){ const a = b2.querySelector('.pv-font'), z = b2.querySelector('.pv-fsize'); if(a) a.value = bar.querySelector('.pv-font').value; if(z) z.value = bar.querySelector('.pv-fsize').value; }
+          c._pv.d.getElementById('pvcss').textContent = printFlatCss() + pvExtraCss();
+          renderPrintPreview(c, c._pvType);
+        }catch(er){} } });
+        return;
+      }
+      if(!t.classList.contains('pv-paper') && !t.classList.contains('pv-apply')) return;
       const sel = bar.querySelector('.pv-paper'), cw = bar.querySelector('.pv-cw'), ch = bar.querySelector('.pv-ch');
       if(t === sel && sel.value === 'custom'){ const cur = printUserPaper(); cw.value = cur.w; ch.value = cur.h; }
       const w = +cw.value, h = +ch.value;
@@ -20939,6 +21018,9 @@ const GUIDE_SECTIONS = [
 {id:'calc', ic:'🧮', t:'ماشین‌حساب املاک', intro:'محاسبه‌های سریع.',
  steps:['تبدیل رهن به اجاره و برعکس (بر اساس نرخ مرسوم).','قیمت هر متر یا قیمت کل.','کمیسیون و سهم مشاور و دفتر.'],
  tips:['نتیجه‌ها تقریبی‌اند و برای نرخ‌های مرسوم محاسبه می‌شوند.']},
+{id:'printhelp', ic:'🖨', t:'راهنمای چاپ قرارداد', intro:'چاپ درست قرارداد روی کاغذ A4 یا ذخیره به‌صورت PDF.',
+ steps:['قرارداد را آماده کنید و «👁 پیش‌نمایش» را بزنید. بالای پیش‌نمایش، «فونت»، «اندازه» و «کاغذ» را انتخاب کنید (پیش‌فرض: فونت پیش‌فرض، ۱۰۰٪، A4).','دکمهٔ «🖨 چاپ قرارداد» را بزنید تا پنجرهٔ چاپ مرورگر باز شود.','در پنجرهٔ چاپ: Paper size = A4، Margins = Default، Scale = Default (۱۰۰)، Pages per sheet = 1.','در بخش More settings: «Headers and footers» را خاموش و «Background graphics» را روشن کنید.','مقصد (Destination) را روی چاپگر بگذارید، یا «Save as PDF» برای ذخیرهٔ فایل. پایین هر صفحه «N از M» و امضاها باید دیده شود.'],
+ tips:['اگر کاغذ چاپگر A4 نیست، اندازهٔ کاغذ را هم در پیش‌نمایش و هم در پنجرهٔ چاپ یکسان کنید.','اگر امضا تنها در صفحهٔ بعد افتاد، اندازهٔ متن را یک پله کوچک‌تر کنید یا Margins را روی Default بگذارید.','چاپ مستقیم روی چاپگر در بعضی رایانه‌ها فونت متفاوتی می‌دهد؛ اول «Save as PDF» را امتحان کنید.','اگر بعد از به‌روزرسانی برنامه چاپ هنوز قدیمی است، کلیدهای Ctrl + Shift + R را بزنید.']},
 {id:'contract', ic:'📄', t:'قراردادها', intro:'مبایعه‌نامه و اجاره‌نامه با پیش‌نمایش زنده، چاپ و ذخیره.',
  steps:['نوع قرارداد را انتخاب کنید: «📄 مبایعه‌نامه» یا «📄 اجاره‌نامه».','طرفین، ملک، قیمت و تاریخ‌ها را پر کنید؛ بخشی از فیلدها از فایل و مشتری انتخاب‌شده خودکار پر می‌شود.','بندها را با تیک فعال یا غیرفعال کنید؛ پیش‌نمایش زندهٔ قرارداد کنار فرم است.','«🖨 چاپ قرارداد» نسخهٔ رسمی را آماده می‌کند؛ برای PDF در پنجرهٔ چاپ «ذخیره به‌صورت PDF» را بزنید.','«💾 ذخیره پیش‌نویس» قرارداد را نگه می‌دارد. «🗂 زونکن قراردادها» قراردادهای ذخیره‌شده را در دو پوشهٔ فروش و اجاره نشان می‌دهد؛ جستجو دارد و با «باز کردن» ادامه می‌دهید.','«🔁 تمدید و اصلاح» برای تمدید اجاره‌نامه یا اصلاح یک قرارداد قبلی است.'],
  tips:['پایان مدت اجاره‌نامه خودکار یادآوری می‌شود.','متن بندها حقوقی است؛ قبل از استفادهٔ رسمی، آن را با وکیل یا دفترخانه تطبیق دهید.','تاریخ‌ها شمسی‌اند.']},
@@ -21146,6 +21228,6 @@ function stShowFor(elId){ const el=document.getElementById(elId); const pane=el&
   setTimeout(place,300);setTimeout(place,1200);
 })();
 </script>
-<datalist id="dangList"><option value="۶ دانگ"><option value="۵ دانگ"><option value="۴ دانگ"><option value="۳ دانگ"><option value="۲ دانگ"><option value="۱ دانگ"></datalist>
+
 </body>
 </html>
