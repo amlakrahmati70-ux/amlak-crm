@@ -4759,10 +4759,14 @@ const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
 try{ document.fonts.load('400 12px BNzC').catch(()=>{}); document.fonts.load('700 12px BNzC').catch(()=>{}); }catch(e){}   // v338: فونت چاپ از ابتدا بارگذاری شود
-const APP_VERSION = 'v343 — ۱۴۰۵/۰۹/۲۳ ساعت ۰۹:۵۰';
+const APP_VERSION = 'v344 — ۱۴۰۵/۰۹/۲۳ ساعت ۱۳:۴۰';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v344', date:'۱۴۰۵/۰۹/۲۳ — ۱۳:۴۰', items:[
+    'در پیش‌نمایش قرارداد می‌توانید انتخاب کنید امضا در همهٔ صفحات چاپ شود یا فقط در صفحهٔ آخر.',
+    'کد ملی و تلفن شاهد حالا در یک سطر زیر نام او می‌آید و جای کمتری می‌گیرد.'
+  ]},
   { v:'v343', date:'۱۴۰۵/۰۹/۲۳ — ۰۹:۵۰', items:[
     'در پیش‌نمایش قرارداد می‌توانید «فاصلهٔ ردیف‌ها» را روی معمولی، فشرده یا خیلی فشرده بگذارید تا چاپ جمع‌وجورتر شود.'
   ]},
@@ -11753,7 +11757,9 @@ function renderContractWitnesses(type){
 function witnessSignHTML(vals, isMB){
   const one = (pre, label) => {
     const n = String(vals['wit'+pre+'Name']||'').trim(), id = String(vals['wit'+pre+'Nid']||'').trim(), ph = String(vals['wit'+pre+'Phone']||'').trim();
-    const sub = [n?`<span style="font-size:10px">${esc(n)}</span>`:'', id?`<span style="font-size:9px">کد ملی: ${esc(faNum(id))}</span>`:'', ph?`<span style="font-size:9px">تلفن: ${esc(faNum(ph))}</span>`:''].filter(Boolean).join('<br>');
+    const _ib = t => `<span style="display:inline-block;white-space:nowrap;margin:0 3px">${t}</span>`;
+    const idph = [id?_ib('کد ملی: '+esc(faNum(id))):'', ph?_ib('تلفن: '+esc(faNum(ph))):''].filter(Boolean).join(' ');
+    const sub = [n?`<span style="font-size:10px">${esc(n)}</span>`:'', idph?`<span style="font-size:8px;color:#444">${idph}</span>`:''].filter(Boolean).join('<br>');
     return `<div class="sig">${label}${sub?'<br>'+sub:''}</div>`;
   };
   return isMB ? one('Buyer','شاهد خریدار') + one('Seller','شاهد فروشنده') : one('Buyer','شاهد مستأجر') + one('Seller','شاهد موجر');
@@ -13413,6 +13419,8 @@ const PRINT_FONTS = {
   vazir:{ label:'وزیرمتن', css:'"Vazirmatn",Tahoma,Arial,sans-serif' },
   arial:{ label:'آریال', css:'Arial,Tahoma,sans-serif' }
 };
+function printSignMode(){ try{ return (DB && DB.settings && DB.settings.printSignMode === 'last') ? 'last' : 'all'; }catch(e){ return 'all'; } }
+function setPrintSignMode(v){ DB.settings = DB.settings || {}; DB.settings.printSignMode = v === 'last' ? 'last' : 'all'; try{ saveDB(); }catch(e){} }
 const PRINT_DENSITY = [['normal','معمولی'],['compact','فشرده'],['tight','خیلی فشرده']];
 const PRINT_FONT_SIZES = [[85,'ریز (۸۵٪)'],[92,'کمی ریز (۹۲٪)'],[100,'معمولی (۱۰۰٪)'],[108,'کمی بزرگ (۱۰۸٪)']];
 function printFontPref(){
@@ -13543,12 +13551,13 @@ function pvPaperControlsHtml(){
   const fopts = Object.keys(PRINT_FONTS).map(k => `<option value="${k}" ${pf.family === k ? 'selected' : ''}>${PRINT_FONTS[k].label}</option>`).join('');
   const sopts = PRINT_FONT_SIZES.map(x => `<option value="${x[0]}" ${pf.size === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('');
   const dopts = PRINT_DENSITY.map(x => `<option value="${x[0]}" ${pf.dense === x[0] ? 'selected' : ''}>${x[1]}</option>`).join('');
-  return `<span style="margin-inline-start:8px">فونت:</span><select class="pv-font" style="width:auto;padding:2px 6px;font-size:12px">${fopts}</select><span style="margin-inline-start:6px">اندازه:</span><select class="pv-fsize" style="width:auto;padding:2px 6px;font-size:12px">${sopts}</select><span style="margin-inline-start:6px">فاصلهٔ ردیف‌ها:</span><select class="pv-dense" style="width:auto;padding:2px 6px;font-size:12px">${dopts}</select>`
+  return `<span style="margin-inline-start:8px">فونت:</span><select class="pv-font" style="width:auto;padding:2px 6px;font-size:12px">${fopts}</select><span style="margin-inline-start:6px">اندازه:</span><select class="pv-fsize" style="width:auto;padding:2px 6px;font-size:12px">${sopts}</select><span style="margin-inline-start:6px">فاصلهٔ ردیف‌ها:</span><select class="pv-dense" style="width:auto;padding:2px 6px;font-size:12px">${dopts}</select><span style="margin-inline-start:6px">امضا:</span><select class="pv-sign" title="معمولاً امضای همهٔ صفحات توصیه می‌شود" style="width:auto;padding:2px 6px;font-size:12px"><option value="all" ${printSignMode() === 'all' ? 'selected' : ''}>در همهٔ صفحات</option><option value="last" ${printSignMode() === 'last' ? 'selected' : ''}>فقط صفحهٔ آخر</option></select>`
     + `<span style="margin-inline-start:8px">کاغذ:</span><select class="pv-paper" style="width:auto;padding:2px 6px;font-size:12px">${opts}</select>`
     + `<span class="pv-cust" style="${cs}">عرض <input class="pv-cw" type="number" min="100" max="600" value="${cur.w}" style="width:62px;padding:2px 4px;font-size:12px"> × ارتفاع <input class="pv-ch" type="number" min="140" max="900" value="${cur.h}" style="width:62px;padding:2px 4px;font-size:12px"> میلی‌متر <button type="button" class="pv-apply" style="padding:2px 10px;border:1px solid #999;border-radius:6px;background:#fff;cursor:pointer;font-family:inherit;font-size:12px">اعمال</button></span>`;
 }
 // v310: پیش‌نمایش هم‌شکل با چاپ — بلوک امضا در پایین هر صفحه؛ صفحه‌بندی با اندازه‌گیری ردیف‌ها (جدول‌ها مثل چاپ با سرتیتر تکرارشونده ادامه می‌یابند)
 function pvPaginateRepeat(d, area, type, post){
+  if(printSignMode() === 'last') return false;   // v344: کاربر «امضا فقط در صفحهٔ آخر» را انتخاب کرده
   window.__printRepeatSign = true; let html = '';
   try{ html = buildContractPrintHTML(type); }finally{ window.__printRepeatSign = false; }
   area.innerHTML = html;
@@ -13625,11 +13634,12 @@ function renderPrintPreview(container, type){
     st = container._pv = { frame, holder, d, bar, scale: null, fit: 1, W, sig };
     const applyPaper = e => {
       const t = e.target;
-      if(t.classList.contains('pv-font') || t.classList.contains('pv-fsize') || t.classList.contains('pv-dense')){
+      if(t.classList.contains('pv-font') || t.classList.contains('pv-fsize') || t.classList.contains('pv-dense') || t.classList.contains('pv-sign')){
+        setPrintSignMode(bar.querySelector('.pv-sign').value);
         setPrintFont(bar.querySelector('.pv-font').value, bar.querySelector('.pv-fsize').value, bar.querySelector('.pv-dense').value);
         const box0 = $('printPreviewBox'), live0 = $('contractPreview');
         [container, box0, live0].forEach(c => { if(c && c._pv){ try{
-          const b2 = c._pv.bar; if(b2 && c !== container){ const a = b2.querySelector('.pv-font'), z = b2.querySelector('.pv-fsize'); if(a) a.value = bar.querySelector('.pv-font').value; if(z) z.value = bar.querySelector('.pv-fsize').value; const dd = b2.querySelector('.pv-dense'); if(dd) dd.value = bar.querySelector('.pv-dense').value; }
+          const b2 = c._pv.bar; if(b2 && c !== container){ const a = b2.querySelector('.pv-font'), z = b2.querySelector('.pv-fsize'); if(a) a.value = bar.querySelector('.pv-font').value; if(z) z.value = bar.querySelector('.pv-fsize').value; const dd = b2.querySelector('.pv-dense'); if(dd) dd.value = bar.querySelector('.pv-dense').value; const sg = b2.querySelector('.pv-sign'); if(sg) sg.value = bar.querySelector('.pv-sign').value; }
           c._pv.d.getElementById('pvcss').textContent = printFlatCss() + pvExtraCss();
           renderPrintPreview(c, c._pvType);
         }catch(er){} } });
@@ -13773,7 +13783,7 @@ async function startPrintJob(mode){
   if(_sheets){ officialPrintHTML = _sheets; }
   else{
     officialPrintHTML = buildContractPrintHTML(contractType);
-    if(contractType === 'mb' || contractType === 'ej') toast('تعداد امضاکنندگان زیاد است؛ برای حفظ فضای متن، امضاها فقط در انتهای قرارداد چاپ شد', true);
+    if((contractType === 'mb' || contractType === 'ej') && printSignMode() !== 'last') toast('تعداد امضاکنندگان زیاد است؛ برای حفظ فضای متن، امضاها فقط در انتهای قرارداد چاپ شد', true);
   }
   if(!assertContractOutputSafe(officialPrintHTML, 'چاپ')) return;
   const paper = printUserPaper();
