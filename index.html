@@ -707,6 +707,7 @@ tr:last-child td { border-bottom:none; }
   /* قرارداد: فرم سمت راست، پیش‌نمایش چسبیده سمت چپ */
   #contractBody{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(340px,1fr);column-gap:16px;align-items:start}
   #contractBody > *{grid-column:1}
+  #contractBody > .card.cx-ren{grid-column:1 / -1 !important;grid-row:auto !important;position:static !important;max-height:none !important;overflow:visible !important}
   #contractBody > .card:last-child{grid-column:2;grid-row:1 / span 8;position:sticky;top:140px;max-height:calc(100vh - 160px);overflow:auto}
 }
 /* پیش‌نمایش صفحه‌به‌صفحهٔ چاپ */
@@ -1534,6 +1535,7 @@ html[data-theme="dark"] .lf-seg button.on{background:#223244;color:#fff}
 @media (min-width:1180px){
   #contractBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(400px,470px);column-gap:18px;align-items:start}
   #contractBody>*{grid-column:1;min-width:0}
+  #contractBody>.card.cx-ren{grid-column:1 / -1}
   #contractBody>.cx-pv-card{grid-column:2;grid-row:1 / span 40;position:sticky;top:calc(var(--cxhdr,0px) + 10px);max-height:calc(100vh - var(--cxhdr,0px) - 20px);overflow:auto;margin-bottom:0}
   #contractBody>.cx-pv-card .contract-preview{max-height:none}
   #contractBody .cx-nav{position:sticky;top:var(--cxhdr,0px);z-index:35;background:var(--bg,#f5f8fb);padding:8px 0;margin:0 0 6px;border-bottom:1px solid var(--line)}
@@ -4759,10 +4761,13 @@ const KEY = 'pro_crm_db_raw_empty_v1';
 // نسخه فعلی برنامه — هر بار فایل جدیدی روی گیت‌هاب جایگزین می‌شود، این مقدار باید عوض شود
 // تا کاربر با یک نگاه (تنظیمات ← درباره برنامه، یا toast لحظه بارگذاری) مطمئن شود نسخه جدید بارگذاری شده.
 try{ document.fonts.load('400 12px BNzC').catch(()=>{}); document.fonts.load('700 12px BNzC').catch(()=>{}); }catch(e){}   // v338: فونت چاپ از ابتدا بارگذاری شود
-const APP_VERSION = 'v344 — ۱۴۰۵/۰۹/۲۳ ساعت ۱۳:۴۰';
+const APP_VERSION = 'v347 — ۱۴۰۵/۰۹/۲۶ ساعت ۱۴:۵۰';
 const APP_BUILD_DATE = (APP_VERSION.match(/([۰-۹]{4}\/[۰-۹]{2}\/[۰-۹]{2})/) || [])[1] || '—';
 const APP_BUILD_TIME = (APP_VERSION.match(/ساعت\s*([۰-۹]{2}:[۰-۹]{2})/) || [])[1] || '—';
 const CHANGELOG = [
+  { v:'v345', date:'۱۴۰۵/۰۹/۲۶ — ۱۰:۱۰', items:[
+    'صفحهٔ «تمدید و اصلاح» در لپ‌تاپ حالا تمام‌عرض و خواناتر نمایش داده می‌شود.'
+  ]},
   { v:'v344', date:'۱۴۰۵/۰۹/۲۳ — ۱۳:۴۰', items:[
     'در پیش‌نمایش قرارداد می‌توانید انتخاب کنید امضا در همهٔ صفحات چاپ شود یا فقط در صفحهٔ آخر.',
     'کد ملی و تلفن شاهد حالا در یک سطر زیر نام او می‌آید و جای کمتری می‌گیرد.'
@@ -12995,7 +13000,7 @@ function renderRenewalScenarioTab(){
   const list = renewalEjContracts();
   const opts = list.map(c => `<option value="${c.id}">${esc(c.title)} — ${faDate((c.updated||c.created).slice(0,10))}</option>`).join('');
   body.innerHTML = `
-  <div class="card">
+  <div class="card cx-ren">
     <div class="card-header"><h3>🔁 تمدید و اصلاح قرارداد اجاره</h3><span class="chip gold">تشخیص خودکار سناریو</span></div>
     <p class="f-hint">اطلاعات قرارداد قبلی و جدید را وارد کنید (یا یک اجاره‌نامه ذخیره‌شده را انتخاب کنید تا خودکار پر شود)، سیستم نوع تغییر را تشخیص می‌دهد و متن رسمی تمدید/الحاقیه می‌سازد.</p>
     <div style="margin-bottom:14px"><label class="f-label">📂 بارگذاری از اجاره‌نامه ذخیره‌شده (اختیاری)</label>
@@ -13341,7 +13346,8 @@ function showContractNotice(next){
 const CONTRACT_NOTICE_TEXT = ["این بخش صرفاً ابزاری برای ثبت اطلاعات، تنظیم پیش\u200cنویس و چاپ توافقات طرفین است و به\u200cتنهایی به معنای ثبت رسمی یا دریافت کد رهگیری نیست.", "ثبت و تأیید نهایی قرارداد باید مطابق قوانین و از طریق سامانه\u200cها و مراجع قانونی مربوط انجام شود.", "مسئولیت بررسی اطلاعات، مدارک و مفاد قرارداد بر عهده طرفین و مشاور املاک مربوط است."];
 async function previewContractOutput(mode){
   if((mode === 'print' || mode === 'pdf') && !contractNoticeAccepted()){ showContractNotice(() => previewContractOutput(mode)); return; }
-  if(!(await validateContractForSave())) return;
+  const _reopen = window.__pvReopen; window.__pvReopen = false;   // v347: بازشدن مجدد بعد از چاپ، اعتبارسنجی/هشدار تکراری را دوباره نمی‌پرسد
+  if(!_reopen && !(await validateContractForSave())) return;
   const txt = buildContractText(contractType);
   const title = contractType === 'mb' ? 'مبایعه‌نامه' : 'اجاره‌نامه';
   const help = mode === 'pdf'
@@ -13355,7 +13361,7 @@ async function previewContractOutput(mode){
     <div class="btn-row" style="margin-top:12px">
       <button class="btn" onclick="startPrintJob('${mode}')">${mode === 'pdf' ? '📄 باز کردن پنجره PDF' : '🖨 چاپ قرارداد'}</button>
       <button class="btn btn-ghost" onclick="copyContractText()">📋 کپی متن</button>
-      <button class="btn btn-ghost" onclick="closeModal()">انصراف</button>
+      <button class="btn btn-ghost" onclick="closeModal()">✕ بستن پیش‌نمایش</button>
     </div>
   `, true);
   try{ renderPrintPreview($('printPreviewBox'), contractType); }
@@ -13795,6 +13801,11 @@ async function startPrintJob(mode){
   closeModal();
   const _oldTitle = document.title; const _ft = contractFileTitle(contractType); if(_ft) document.title = _ft;
   const cleanup = () => { document.title = _oldTitle; clearPrintArea(); const d2 = document.getElementById('dynPageStyle'); if(d2) d2.remove(); setActivePaper({ key:'A4', w:210, h:297 }); window.removeEventListener('afterprint', cleanup); };
+  window.addEventListener('afterprint', () => { setTimeout(() => {
+    toast(mode === 'pdf' ? '📄 دستور ذخیرهٔ PDF ارسال شد' : '🖨 دستور چاپ ارسال شد');
+    // v347: پیش‌نمایش دوباره باز می‌شود تا چاپ مجدد (نسخهٔ دوم، تغییر فونت/کاغذ) راحت باشد
+    try{ if((mode === 'print' || mode === 'pdf') && !($('modalBg') && $('modalBg').classList.contains('show')) ) window.__pvReopen = true; previewContractOutput(mode); }catch(e){ window.__pvReopen = false; console.error(e); }
+  }, 150); }, { once:true });
   window.addEventListener('afterprint', cleanup, { once:true });
   try {
     // قبل از چاپ، فونت و لوگو آماده شوند تا اندازه‌گیری و شکست خطوط تغییر نکند.
@@ -17986,6 +17997,7 @@ function printPropertiesOfficeSheet(style, mode, onlyOwn, skipCheck){
   document.body.classList.add('printing-office');
   const _undo = () => { document.body.classList.remove('printing-office'); window.removeEventListener('afterprint', _undo); };
   window.addEventListener('afterprint', _undo);
+  window.addEventListener('afterprint', () => { setTimeout(() => toast('🖨 دستور چاپ ارسال شد'), 150); }, { once:true });
   setTimeout(_undo, 60000);
   setActivePaper({ key:'A4', w:210, h:297 });
   fillPrintArea(html);
